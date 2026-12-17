@@ -1,0 +1,197 @@
+/* =========================================================================
+   Cord Digital — Article body styles (single source of truth)
+   -------------------------------------------------------------------------
+   Used by:
+     • frontend  : resources/views/frontend/news/show.blade.php
+                   resources/views/frontend/marketing_news/show.blade.php
+     • dashboard : resources/views/dashboard/news/{create,edit,news_edit}.blade.php
+                   resources/views/dashboard/marketing_news/{create,edit}.blade.php
+
+   The HTML itself is normalised by App\Support\ArticleHtml (pt sizes, Word /
+   Google-Docs leftovers), so the editor and the published page share exactly
+   the same markup. This file only adds the layout / spacing polish.
+   ========================================================================= */
+
+.news-content {
+  font-family: "Heebo", Tahoma, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #2f3237;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Safety net: never let pasted fonts / whitespace rules win */
+.news-content,
+.news-content * {
+  font-family: "Heebo", Tahoma, Arial, sans-serif !important;
+  white-space: normal !important;
+  font-variant: normal !important;
+  letter-spacing: normal !important;
+  text-indent: 0 !important;
+}
+
+/* ------------------------------------------------------------------
+   Typography
+   ------------------------------------------------------------------ */
+.news-content h2,
+.news-content h3,
+.news-content h4 {
+  margin: 26px 0 10px !important;
+  padding: 0 !important;
+  font-weight: 700 !important;
+}
+
+.news-content h2,
+.news-content h2 * {
+  font-size: 25px !important;
+  line-height: 1.55 !important;
+}
+
+.news-content h3,
+.news-content h3 * {
+  font-size: 20px !important;
+  line-height: 1.6 !important;
+}
+
+.news-content h4,
+.news-content h4 * {
+  font-size: 18px !important;
+  line-height: 1.65 !important;
+}
+
+.news-content p {
+  margin: 0 0 14px !important;
+}
+
+.news-content li p {
+  margin: 0 0 6px !important;
+}
+
+/* ------------------------------------------------------------------
+   Lists
+   ------------------------------------------------------------------ */
+.news-content ul,
+.news-content ol {
+  margin: 0 0 18px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-inline-start: 1.5em !important;
+  text-align: inherit !important;
+}
+
+.news-content li {
+  margin: 0 0 10px !important;
+  list-style-position: outside;
+}
+
+.news-content li:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ------------------------------------------------------------------
+   Media, tables, links, quotes
+   ------------------------------------------------------------------ */
+.news-content img {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 22px auto;
+  border-radius: 10px;
+}
+
+.news-content iframe,
+.news-content video {
+  max-width: 100% !important;
+}
+
+.news-content table {
+  width: 100% !important;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.news-content th,
+.news-content td {
+  border: 1px solid #e3e6ea !important;
+  padding: 10px 12px !important;
+  text-align: start;
+}
+
+.news-content a {
+  color: #c3622a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.news-content a:hover {
+  color: #062842;
+}
+
+.news-content hr {
+  border: 0;
+  border-top: 1px solid #e3e6ea;
+  margin: 26px 0;
+}
+
+.news-content blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-inline-start: 4px solid #c3622a;
+  background: #f8f9fa;
+  border-radius: 8px;
+  color: #4a4f56;
+}
+
+/* ------------------------------------------------------------------
+   RTL (Arabic pages)
+   ------------------------------------------------------------------ */
+html[lang="ar"] .news-content {
+  direction: rtl;
+  text-align: right;
+}
+
+html[lang="ar"] .news-content ul,
+html[lang="ar"] .news-content ol {
+  direction: rtl;
+}
+
+/* ------------------------------------------------------------------
+   Summernote editor — a real WYSIWYG preview
+   ------------------------------------------------------------------ */
+.note-editable.news-content {
+  background: #fff;
+  padding: 20px 24px !important;
+  min-height: 260px;
+  max-height: 70vh;
+  overflow-y: auto;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------
+   Mobile
+   ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  .news-content {
+    font-size: 16px;
+  }
+
+  .news-content h2,
+  .news-content h2 * {
+    font-size: 21px !important;
+  }
+
+  .news-content h3,
+  .news-content h3 * {
+    font-size: 18px !important;
+  }
+
+  .news-content ul,
+  .news-content ol {
+    padding-inline-start: 1.1em !important;
+  }
+
+  .note-editable.news-content {
+    padding: 14px 16px !important;
+  }
+}

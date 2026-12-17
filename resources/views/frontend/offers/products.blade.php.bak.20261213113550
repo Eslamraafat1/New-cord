@@ -1,0 +1,195 @@
+@extends('frontend.layouts.master')
+
+@section('title')
+    {{ app()->getLocale() == 'ar' ? $offer->meta_title_ar : $offer->meta_title_en }}
+@stop
+
+@section('meta')
+    <meta name="title" content="{{ app()->getLocale() == 'ar' ? $offer->meta_title_ar : $offer->meta_title_en }}">
+
+    <meta name="description" content="{{ app()->getLocale() == 'ar' ? $offer->meta_description_ar : $offer->meta_description_en }}">
+@stop
+
+@section('canonical')
+    @include('frontend.partials.canonical', ['override' => app()->getLocale() == 'ar'
+        ? route('front.offer.product.index.ar', ['slug' => $offer->slug_ar])
+        : route('front.offer.product.index', ['slug' => $offer->slug_en])])
+@stop
+
+@section('hreflang')
+    @include('frontend.partials.hreflang', ['hreflang' => [
+        'en' => route('front.offer.product.index', ['slug' => $offer->slug_en]),
+        'ar' => route('front.offer.product.index.ar', ['slug' => $offer->slug_ar]),
+    ]])
+@stop
+
+@section('language-toggle-url')
+    {{ app()->getLocale() == 'ar'
+        ? route('front.offer.product.index', ['slug' => $offer->slug_en])
+        : route('front.offer.product.index.ar', ['slug' => $offer->slug_ar]) }}
+@stop
+@section('content')
+    <!-- BEGIN :: Top Banner -->
+    <!-- You can add a banner here if needed -->
+    <!-- END :: Top Banner -->
+
+    <div class="single-blog">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="single-blog-desc text-center animatedBackground">
+                        <h1 class="text-dark new-space" title="{{ app()->getLocale() == 'ar' ? $offer->name_ar : $offer->name_en }}">
+                            {{ app()->getLocale() == 'ar' ? $offer->name_ar : $offer->name_en }}
+                        </h1>
+                        <p title="{{ app()->getLocale() == 'ar' ? $offer->name_ar : $offer->name_en }}">
+                            {!! app()->getLocale() == 'ar' ? $offer->description_ar : $offer->description_en !!}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="single-blog-img">
+                    @foreach($products as $product)
+                        <div class="col-md-12 mt-2 col-sm-6 mb-4 soma">
+                            <div class="product-grid gridd">
+                                <div class="product-image">
+                                    <img class="pic-doorrr" src="{{ asset($product->offer_product_image) }}" alt="{{ app()->getLocale() == 'ar' ? $offer->alt_image_ar : $offer->alt_image_en }}">
+                                </div>
+                                        <h2 class="new-arabic">
+                                        {{ app()->getLocale() == 'ar' ? $offer->name_ar : $offer->name_en }}
+                                        </h2>
+                                <p class="text-ar-news my-3 new-space">{!! app()->getLocale() == 'ar' ? $product->description_ar : $product->description_en !!}</p>
+                                <hr class="mouy"/>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+  
+
+     <div class="col-md-12">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        @foreach($products as $product)
+            @foreach($product->items as $index => $item)
+                <li class="nav-item">
+                    <a class="nav-link new-space {{ $loop->parent->first && $index === 0 ? 'active' : '' }}" 
+                       id="tab-{{ $index }}" 
+                       data-toggle="tab" 
+                       href="#content-{{ $index }}" 
+                       role="tab" 
+                       aria-controls="content-{{ $index }}" 
+                       aria-selected="{{ $loop->parent->first && $index === 0 ? 'true' : 'false' }}">
+                       <!-- Use null coalescing operator to avoid undefined array key error -->
+                       {{ app()->getLocale() === 'ar' ? ($item['title_ar'] ?? 'No Arabic title') : ($item['title_en'] ?? 'No English title') }}
+                    </a>
+                </li>
+            @endforeach
+        @endforeach
+    </ul>
+    
+
+    <div class="tab-content" id="myTabContent">
+        @foreach($products as $product)
+            @foreach($product->items as $index => $item)
+                <div class="tab-pane fade {{ $loop->parent->first && $index === 0 ? 'show active' : '' }}" 
+                     id="content-{{ $index }}" 
+                     role="tabpanel" 
+                     aria-labelledby="tab-{{ $index }}">
+                    <div class="col-md-12 method method-service">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="method-caption new-space">
+                                    <!-- Use null coalescing operator for content as well -->
+                                    <h2>{{ app()->getLocale() === 'ar' ? ($item['title_ar'] ?? 'No Arabic title') : ($item['title_en'] ?? 'No English title') }}</h2>
+                                    <p>{{ app()->getLocale() === 'ar' ? ($item['content_ar'] ?? 'No Arabic content') : ($item['content_en'] ?? 'No English content') }}</p>
+                                    <a class="ml-3 mr-3" href="tel:+201022088753">
+                                        <button class="btn btn-theme btn-radius btn-news">
+                                            <span>@lang('system.contactus')</span>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        @endforeach
+        
+    </div>
+
+</div>
+ @if (Request::is('ar/offer/products/8') || Request::is('offer/products/8'))
+    <a href="https://cordiana-sys.com/" class="btn btn-primary my-3" target="_blank" style="font-size: 1.2em; padding: 10px 20px; background-color: #0a2c46; color: #a64c47;">
+        @lang('messages.View')
+    </a>
+@endif
+            <div class="col-md-12 single-blog-desc">
+                <h2>@lang('system.inquiry')</h2>
+                <span class="line"></span>
+                <div class="col-md-12">
+                    <div class="contact-main contact-page ser-form">
+                        <section class="contact-1" data-bg-img="images/02.png">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-12 col-md-12">
+                                        <div class="contact-main visibility-0">
+                                            <form method="POST" action="{{ route('front.contact.us.store') }}" accept-charset="UTF-8" id="contact-form" name="contact" class="row">
+                                                @csrf   
+                                                <div class="messages"></div>
+                                                <div class="form-group col-md-6">
+                                                    <input type="text" name="name" class="form-control" id="name_field" aria-describedby="emailHelp" value="{{ old('name') }}" placeholder="@lang('system.name') :"/>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <input type="email" name="email" class="form-control" id="email_field" aria-describedby="emailHelp" placeholder="@lang('system.email')  :" value="{{ old('email') }}"/>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <input type="text" name="phone" class="form-control" id="phone_field" aria-describedby="phoneHelp" placeholder="@lang('system.phone') :" value="{{ old('phone') }}" list="browsers"/>
+                                                    <datalist id="browsers">         
+                                                        <option value="+20">Egypt</option>
+                                                        <option value="+966">Saudi Arabia</option>
+                                                    </datalist>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <select name="subject" required class="custom-select form-control">
+                                                        <option selected> @lang('system.services')</option>
+                                                         <option value="{{ __('messages.marketing') }}">{{ __('messages.marketing') }}</option>
+                                                            <option value="{{ __('messages.programming') }}">{{ __('messages.programming') }}</option>
+                                                            <option value="{{ __('messages.graphics') }}">{{ __('messages.graphics') }}</option>
+                                                            <option value="{{ __('messages.video_services') }}">{{ __('messages.video_services') }}</option>
+                                                            <option value="{{ __('messages.music_production') }}">{{ __('messages.music_production') }}</option>
+                                                            <option value="{{ __('messages.cordiana_system') }}">{{ __('messages.cordiana_system') }}</option>
+                                                            <option value="{{ __('messages.contracting') }}">{{ __('messages.contracting') }}</option>
+                                                     </select>
+                                                </div>
+                                                <div class="form-group col-md-12">
+                                                    <textarea class="form-control" placeholder="  @lang('system.message')" rows="3" name="message">{{ old('message') }}</textarea>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <button class="btn btn-theme btn-radius"><span>@lang('system.send')</span></button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+    <!--                                <div class="col-lg-5 col-md-5 ml-auto sm-mt-5">-->
+    <!--                                    <ul class="contact-info list-unstyled visibility-0">-->
+    <!--                                        <li class="mb-4"><i class="fas fa-map-marked-alt"></i><span>@lang('system.address')</span>-->
+    <!--                                            <p>{{ $settings['address'][app()->getLocale()] ?? '-' }}  </p>-->
+    <!--                                            <br>-->
+    <!--                                            <p>{{ $settings['address_usa'][app()->getLocale()] ?? '-' }}-->
+    <!--</p>-->
+    <!--                                        </li>-->
+    <!--                                        <li class="mb-4"><i class="fas fa-mail-bulk"></i><span> @lang('system.email')</span><a href="mailto:info@corddigital.com">{{ $settings['email'] ?? '' }}</a> </li>-->
+    <!--                                        <li class="mb-4" style="direction: initial;"><i class="fas fa-phone-volume" style="direction: rtl;"></i><span>@lang('system.phone')</span><a href="tel:+201022088753">{{ $settings['phone'] ?? '' }}</a> </li>-->
+    <!--                                    </ul>-->
+    <!--                                </div>-->
+                                </div>
+                            </div>
+                        </section>  
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

@@ -1,0 +1,136 @@
+<?php
+
+namespace App\Http\Controllers\Frontend\Sitemap;
+
+use App\Http\Controllers\Controller;
+use App\Models\News;
+use App\Models\Article;
+use App\Models\Product;
+use App\Models\Category;
+use App\Models\PageSetting;
+use App\Models\Package;
+use App\Models\MarketingNews;
+use App\Models\CaseStudy;
+
+
+class SitemapArGenerator extends Controller
+{
+       protected $sitemapContent = '';
+
+    public function addUrlToSitemap($link, $lastmod = null, $priority = '0.80')
+    {
+        // Default to the current timestamp if no lastmod is provided
+        $lastmod = $lastmod ?? now()->toAtomString();
+
+        $urlTemplate = '<url>
+            <loc>'.htmlspecialchars($link, ENT_XML1 | ENT_QUOTES, 'UTF-8').'</loc>
+            <lastmod>'.$lastmod.'</lastmod>
+            <priority>'.$priority.'</priority>
+        </url>';
+
+        $this->sitemapContent .= $urlTemplate . PHP_EOL;
+    }
+
+    public function generateSitemap()
+    {
+        // Start the sitemap file
+        $startFile = '<?xml version="1.0" encoding="UTF-8"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">';
+
+        $endFile = '</urlset>';
+        
+        
+        
+        // Add static routes
+        $this->addStaticRoutes();
+
+        // Add dynamic routes
+        $this->addDynamicRoutes();
+        
+        
+        
+
+        // Combine the start, content, and end
+        $sitemap = $startFile . PHP_EOL . $this->sitemapContent . $endFile;
+
+        
+        // Save the sitemap to a file or return it directly
+        return response($sitemap, 200, ['Content-Type' => 'application/xml']);
+        
+    }
+    
+    
+     /**
+     * Add static routes to the sitemap.
+     *
+     * @return void
+     */
+    protected function addStaticRoutes()
+    {
+        $staticRoutes = [
+            route('front.home.ar'),
+            route('front.about_us.page.ar'),
+            route('case.study.ar'),
+            route('front.contact.us.page.ar'),
+            route('privacyPolicy.page.ar'),
+        ];
+
+        foreach ($staticRoutes as $route) {
+            $this->addUrlToSitemap($route);
+        }
+    }
+    
+    
+     /**
+     * Add dynamic routes to the sitemap.
+     *
+     * @return void
+     */
+    protected function addDynamicRoutes()
+    {
+        // Add News
+        $news = News::where('is_published', 1)->get(['id', 'slug_ar', 'updated_at']);
+        foreach ($news as $item) {
+            $this->addUrlToSitemap(route('front.news.show.ar', $item->slug_ar), $item->updated_at->toAtomString());
+        }
+
+        // Add Articles
+        // Only published articles, linked by slug (the numeric URL resolves to a category page and redirects)
+        $articles = Article::where('is_published', 1)->get(['id', 'slug_ar', 'updated_at']);
+        foreach ($articles as $article) {
+            if (trim((string) $article->slug_ar) === '') {
+                continue;
+            }
+            $this->addUrlToSitemap(route('front.article.show.ar', $article->slug_ar), optional($article->updated_at)->toAtomString());
+        }
+
+        // Product categories index (the per-category product pages redirect to the home page, so they are not listed)
+        $this->addUrlToSitemap(route('front.product_categories.list.ar'));
+
+        // Case studies
+        $caseStudies = CaseStudy::where('is_published', 1)->whereNotNull('slug_ar')->where('slug_ar', '!=', '')->get(['id', 'slug_ar', 'updated_at']);
+        foreach ($caseStudies as $caseStudy) {
+            $this->addUrlToSitemap(route('case.study.show.ar', $caseStudy->slug_ar), optional($caseStudy->updated_at)->toAtomString());
+        }
+        
+        // Add Packages
+        // $this->addUrlToSitemap(route('front.pages.packages.ar'));
+        
+        
+        
+        // Add Certifications
+        $this->addUrlToSitemap(route('front.certifications.list.ar'));
+        
+        
+        // Add Offers
+        $this->addUrlToSitemap(route('front.offers.index.ar'));
+        
+        
+        // Add marketing_news
+        $this->addUrlToSitemap(route('front.marketing_news.index.ar'));
+        $news = MarketingNews::where('is_published', 1)->get(['id', 'slug_ar', 'updated_at']);
+        foreach ($news as $new) {
+            $this->addUrlToSitemap(route('front.marketing_news.show.ar', $new->slug_ar), $new->updated_at->toAtomString());
+        }
+    }
+}

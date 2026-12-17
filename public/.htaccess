@@ -1,0 +1,98 @@
+# --- Serve the WebP copy of JPG/PNG images when the browser supports WebP (originals stay untouched) ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteCond %{REQUEST_FILENAME} \.(jpe?g|png)$ [NC]
+    RewriteCond %{REQUEST_FILENAME}.webp -f
+    RewriteRule ^(.+)$ $1.webp [T=image/webp,L]
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpe?g|png)(\.webp)?$">
+        Header append Vary Accept
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+       # Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # --- Redirect old /public/index.php URLs to homepage (301) ---
+    RewriteCond %{THE_REQUEST} /public/index\.php [NC]
+    RewriteRule ^ / [R=301,L]
+
+    # --- Redirect any direct /public/ URL to homepage (except static assets) ---
+    RewriteCond %{THE_REQUEST} \s/public/ [NC]
+    RewriteCond %{THE_REQUEST} !\.(css|js|jpg|jpeg|png|gif|svg|ico|woff|woff2|ttf|eot|webp|mp4|pdf|json) [NC]
+    RewriteRule ^ / [R=301,L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder (using original URL to avoid exposing /public/)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{THE_REQUEST} \s(.+?)/[\s?] [NC]
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# --- Agent Discovery Link Headers (RFC 8288) ---
+<IfModule mod_headers.c>
+    Header always set Link "</.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/agent-card.json>; rel=\"agent-card\", </.well-known/mcp/server-card.json>; rel=\"mcp-server\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\", </auth.md>; rel=\"auth-doc\""
+    Header always set X-Robots-Tag "noai, noimageai"
+</IfModule>
+
+# --- CORS for .well-known agent discovery JSON files ---
+<IfModule mod_headers.c>
+    <FilesMatch "\.(json)$">
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, OPTIONS"
+        Header set Access-Control-Allow-Headers "Accept, Content-Type"
+    </FilesMatch>
+</IfModule>
+
+# --- Content-Type for extensionless .well-known files ---
+<IfModule mod_headers.c>
+    <FilesMatch "^(oauth-authorization-server|oauth-protected-resource|openid-configuration|api-catalog)$">
+        Header set Content-Type "application/json"
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, OPTIONS"
+        Header set Access-Control-Allow-Headers "Accept, Content-Type"
+    </FilesMatch>
+</IfModule>
+
+# --- Browser caching for static files (added for page speed) ---
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+    ExpiresByType font/woff "access plus 30 days"
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType text/javascript "access plus 1 day"
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpe?g|png|gif|webp|svg|ico|woff2?|css|js)$">
+        Header append Cache-Control "public"
+    </FilesMatch>
+</IfModule>
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

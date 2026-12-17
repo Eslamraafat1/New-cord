@@ -1,0 +1,113 @@
+<?php
+
+
+namespace App\Repositories\Leads;
+
+
+use App\Enums\GeneralEnums;
+use App\Models\Lead;
+use App\Repositories\EloquentRepositoryInterface;
+use App\Repositories\Repository;
+use Exception;
+use Illuminate\Database\Eloquent\Model;
+use phpDocumentor\Reflection\Types\Collection;
+
+class LeadsRepository extends Repository implements EloquentRepositoryInterface
+{
+    /**
+     * LeadsRepository.
+     *
+     * @param Lead $model
+     */
+    public function __construct(Lead $model)
+    {
+        parent::__construct($model);
+    }
+
+    /**
+     * List model.
+     *
+     * @return mixed
+     */
+    public function list()
+    {
+        //
+    }
+
+    /**
+     * Get model.
+     *
+     * @param int $perPage
+     * @return Collection
+     */
+    public function get($perPage = GeneralEnums::perPage)
+    {
+        return $this->model->orderBy('id', 'desc')->paginate($perPage);
+    }
+
+    /**
+     * Get specification model by key.
+     *
+     * @param int $key
+     * @return Model
+     */
+    public function find(int $key): Model
+    {
+        return $this->model->where('id', $key)->first();
+    }
+
+    /**
+     * Create new model.
+     *
+     * @param array $data
+     * @return bool
+     */
+    public function create(array $data): bool
+    {
+        try {
+            # save model.
+            $this->model->create($data);
+
+        } catch (\Exception $e){
+
+            dd($e);
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Update model.
+     *
+     * @param Model $model
+     * @param array $data
+     * @return bool
+     */
+    public function update(Model $model, array $data): bool
+    {
+        try {
+
+            # update model.
+            $model->update($data);
+
+        } catch (\Exception $e){
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Delete model.
+     *
+     * @param Model $model
+     * @return bool
+     * @throws Exception
+     */
+    public function delete(Model $model): bool
+    {
+        return $model->delete();
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "@popperjs/core": "^2.11.6",
+        "@vitejs/plugin-vue": "^4.0.0",
+        "axios": "^1.6.1",
+        "bootstrap": "^5.2.3",
+        "laravel-vite-plugin": "^0.8.0",
+        "sass": "^1.99.0",
+        "vite": "^4.5.14",
+        "vue": "^3.2.37"
+    },
+    "dependencies": {
+        "@tsparticles/engine": "^4.6.0",
+        "@tsparticles/slim": "^4.6.0",
+        "animejs": "^5.1.0",
+        "gsap": "^3.15.1",
+        "lenis": "^1.3.30",
+        "motion": "^15.0.3",
+        "split-type": "^0.3.4",
+        "three": "^0.187.0",
+        "vanilla-tilt": "^1.8.1"
+    }
+}

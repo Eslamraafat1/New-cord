@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Controllers\Frontend\Categories;
+
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Categories\CategoryStoreRequest;
+use App\Http\Requests\Categories\CategoryUpdateRequest;
+use App\Models\Category;
+use App\Repositories\Categories\CategoriesRepositories;
+use Illuminate\Http\RedirectResponse;
+
+class CategoriesController extends Controller
+{
+    
+        public function index()
+    {
+        $categories = Category::with(['articles' => function($query) {
+            $query->where('is_published', 1);
+        }])->get();
+    
+        return view('frontend.your_view', compact('categories'));
+    }
+    public function show($slug)
+    {
+        // Fetch the category by slug_en (English) or ID (Arabic)
+        $category = is_numeric($slug)
+            ? Category::findOrFail($slug)
+            : Category::where('slug_en', $slug)->firstOrFail();
+    
+        // Get all articles related to this category where is_published = 1
+        $articles = $category->articles()->where('is_published', 1)->paginate(10);
+    
+        // Pass the category and its articles to the view
+        return view('frontend.categories.show', compact('category', 'articles'));
+    }
+}

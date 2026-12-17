@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="{{ app()->getLocale() }}">
+
+<head><meta charset="utf-8">
+    <!-- Meta Data -->
+    <meta name="google-site-verification" content="h9JGGasHT1tcOVMjF1RkMDgN12uu8E4fljHhf9MyQ6g" />
+    <meta name="msvalidate.01" content="7FFD6D183C58B08AE72F7F5FFEA68C27" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {{-- Title: rendered from the @section('title') defined by each page --}}
+    @hasSection('title')
+        <title>@yield('title')</title>
+    @else
+        <title>{{ config('app.name', 'Cord Digital') }}</title>
+    @endif
+
+    {{-- Page meta (description, keywords, og tags) --}}
+    @yield('meta')
+
+    {{-- Exactly one canonical tag per page: page override, else self-referencing --}}
+    @hasSection('canonical')
+        @yield('canonical')
+    @else
+        @include('frontend.partials.canonical')
+    @endif
+
+    <!-- Fav Icon -->
+    <!--<link rel="shortcut icon" type="image/png" href="{{ isset($settings['fav_image']) ? asset( $settings['fav_image']) : '' }}">-->
+   <link href="https://corddigital.com/images/favicon.png" rel="icon">
+    <!-- font google -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/bootstrap/css/bootstrap.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/fontawesome/css/fontawesome-all.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/flaticon/css/flaticon.css') }}" type="text/css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/magnific-popup/magnific-popup.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/animate.css/css/animate.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/colornip/css/colornip.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/slick-carousel/css/slick.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/slick-carousel/css/slick-theme.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/material-design-icons/css/material-icons.css') }}">
+
+    <!-- Site Stylesheet -->
+   
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/all.css') }}" type="text/css">
+
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/ltr-new.css') . '?v=' . time() }}" type="text/css">
+
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+
+@hasSection('hreflang')
+    @yield('hreflang')
+@else
+    @include('frontend.partials.hreflang')
+@endif
+
+<!--sda-->
+
+      <!-- mobile meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Heebo|Tajawal&amp;display=swap" rel="stylesheet">
+    <!-- owl carousel -->
+    <link  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
+    <link  rel="stylesheet" href=" {{ asset('assets/owl.carousel.min.css') }}">
+    <link  rel="stylesheet" href="{{ asset('assets/owl.theme.default.min.css') }}">
+  <!-- RTL CSS for Arabic -->
+  @if(app()->getLocale() == 'ar')
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/rtl.css') }}" type="text/css">
+
+
+    @endif
+ @stack('styles')
+    @include('frontend.partials.seo-meta')
+    @yield('schema')
+
+</head>
+
+<body id="home-version-1" class="home-version-1" data-style="default">
+
+<div id="site">
+
+<header>
+    <!-- Header Top Area -->
+    <div class="header-toparea">
+        <div class="container">
+            <div class="row justify-content-between">
+                <div class="col-lg-8">
+                    <ul class="header-topcontact">
+                        <li class="navbar-phone">
+                            <i class="zmdi zmdi-phone"></i> 
+                            {{ app()->getLocale() == 'ar' ? 'الهاتف ' : 'Phone' }}  :
+                            <a  rel="nofollow" class="letter" dir="ltr" style="unicode-bidi: embed;" href="tel:{{ $settings['phone'] ?? '-' }}">
+                                {{ $settings['phone'] ?? '-' }}
+                            </a>
+                        </li>
+                        
+                        <li class="pr-3 mobile-nav ml-5">
+                            <!--<i class="zmdi zmdi-email"></i>   -->
+                         <!--<span class="mx-2 d-none d-md-block">|</span>    -->
+                            <a  class="letter" target="_blank" rel="nofollow" href="https://art.corddigital.com/cord-art/public/">
+                                {{ __('Our Art Samples') }}
+                            </a>
+                        </li>
+                        <li class="pr-3 mobile-nav new-link-ar">
+                            <!--<i class="zmdi zmdi-email"></i>   -->
+                         <!--<span class="mx-2 d-none d-md-block">|</span>    -->
+                            <a class="letter" target="_blank" rel="nofollow" href="https://cordiana-sys.com/">
+                                Cordiana System
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+              <div class="col-lg-4">
+    <form id="mc-form" class="group top-search" action="{{ route('search') }}" method="POST" role="search">
+        @csrf
+        <input type="text" name="q" pattern="[^'\x22]+" required class="email input-sm" id="mc-email" placeholder="{{ app()->getLocale() == 'ar' ? ' ابحث' : 'Search' }}" required>
+        <input class="btn" type="submit" name="subscribe" value="{{ app()->getLocale() == 'ar' ? ' ابحث' : 'Search' }}">
+    </form>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header navbar-->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url('/') }}">
+                <img src="{{ isset($settings['logo_image']) ? asset( $settings['logo_image']) : '' }}" class="lazyload" alt="{{ __('Cord Digital Logo cord') }}">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav m-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route(app()->getLocale() == 'en' ? 'front.home' : 'front.home.ar') }}">
+                        {{ app()->getLocale() == 'ar' ? 'الرئيسية' : 'Home' }} <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        {{ app()->getLocale() == 'ar' ? 'الشركة' : 'Company' }} <i class="fas fa-angle-down  drop-down-nav"></i>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="{{ route(app()->getLocale() == 'ar' ? 'front.about_us.page.ar' : 'front.about_us.page') }}">
+                            {{ app()->getLocale() == 'ar' ? ' عن الشركة' : 'About ' }} 
+                            </a>
+                            <a class="dropdown-item" href="{{ route(app()->getLocale() == 'ar' ? 'front.partner.page.ar' : 'front.partner.page') }}">
+                            {{ app()->getLocale() == 'ar' ? 'الإدارة' : 'Top Management' }} 
+                            </a>
+                            <a class="dropdown-item" href="{{ route(app()->getLocale() == 'ar' ? 'case.study.ar' : 'case.study') }}">
+                            {{ app()->getLocale() == 'ar' ? 'دراسات الحالة' : 'Case Studies' }}
+                            </a>
+                            <a class="dropdown-item" href="{{ route(app()->getLocale() == 'ar' ? 'front.methodology.page.ar' : 'front.methodology.page.en') }}">
+                            {{ app()->getLocale() == 'ar' ? 'منهجية' : 'Methodology' }} 
+                            </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownServices" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        {{ app()->getLocale() == 'ar' ? 'خدمات' : 'Services' }}  <i class="fas fa-angle-down drop-down-nav"></i>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownServices">
+                            @foreach($offers as $offer)
+                              <a class="dropdown-item" href="{{ route(app()->getLocale() === 'ar' ? 'front.offer.product.index.ar' : 'front.offer.product.index', ['slug' => $offer->slug]) }}">
+    {{ app()->getLocale() === 'ar' ? $offer->name_ar : $offer->name_en }}
+</a>
+
+                            @endforeach
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownNews" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            {{ app()->getLocale() == 'ar' ? 'الأخبار' : 'News' }} <i class="fas fa-angle-down drop-down-nav"></i>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownNews">
+                            <a class="dropdown-item" href="{{ route(app()->getLocale() == 'ar' ? 'front.news.index.ar' : 'front.news.index') }}">
+                                {{ app()->getLocale() == 'ar' ? 'اخبار كورد' : 'Our News' }}
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="{{ route(app()->getLocale() == 'ar' ? 'front.marketing_news.index.ar' : 'front.marketing_news.index') }}">
+                                {{ app()->getLocale() == 'ar' ? 'اخبار التسويق' : 'Marketing News' }}
+                            </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownWork" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        {{ app()->getLocale() == 'ar' ? 'سابقة الأعمال' : 'Portfolio' }}  <i class="fas fa-angle-down drop-down-nav"  ></i>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownWork">
+                            @foreach($categories as $category)
+                                <a class="dropdown-item" href="{{ app()->getLocale() == 'ar'
+                                    ? route('category.show.ar', $category->slug_ar ?: $category->id)
+                                    : route('category.show', $category->slug_en) }}">
+                                    {{ app()->getLocale() == 'ar' ? $category->name_ar : $category->name_en }}
+                                </a>
+                            @endforeach
+                                                    {{-- <a class="dropdown-item" href="{{ route(app()->getLocale() == 'ar' ? 'case.study.ar' : 'case.study') }}">
+                                {{ app()->getLocale() == 'ar' ? 'دراسات الحالة' : 'Case Studies' }}
+                            </a> --}}
+</div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route(app()->getLocale() == 'ar' ? 'front.contact.us.page.ar' : 'front.contact.us.page') }}">
+                        {{ app()->getLocale() == 'ar' ? ' اتصل بنا' : 'Contact Us' }}
+                        </a>
+                    </li>
+                   <li class="nav-item btn btn-sm btn-theme btn-lang">
+    <a id="language-toggle" style="font-size: 16px; font-weight: bold;" class="nav-link mostafa" 
+        href="@hasSection('language-toggle-url')@yield('language-toggle-url')@else{{ Request::is('ar/Services/*') || Request::is('Services/*')
+            ? (app()->getLocale() == 'ar' 
+                ? route('front.offer.product.index', ['slug' => $offer->slug_en]) 
+                : route('front.offer.product.index.ar', ['slug' => $offer->slug_ar]))
+            : (app()->getLocale() == 'ar' 
+                ? url(substr(Request::path(), 3)) 
+                : url('ar/' . Request::path())) }}@endif">
+        {{ app()->getLocale() == 'ar' ? 'English' : 'عربي' }}
+    </a>
+</li>
+
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- //navbar -->
+    
+    <img src="https://corddigital.com/images/google-partner2.png" width="100" height="100" style="position:absolute; top:0; left:0;" id="prntnr" alt="g.f-partner" />
+</header>
+
+
+    <!-- END :: navbar menu -->
+
+    @yield('content')
+
+    <footer class="footer white-bg pos-r o-hidden bg-contain" style="background-image: url(https://corddigital.com/images/01.png)">
+        <div class="round-p-animation"></div>
+        <div class="primary-footer">
+            <div class="container-fluid p-0">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="ht-theme-info bg-contain bg-pos-r height-footer dark-bg text-white" >
+                            <div class="footer-logo mb-2">
+                                <img src="{{ isset($settings['icon_image']) ? asset( $settings['icon_image']) : '' }}" class="img-center lazyload" alt="cord">
+                            </div>
+                            <p class="mb-3">  
+
+                            <!--<p dir="RTL"><strong class="footer-font ">{{ $settings['about_us_footer'][app()->getLocale()] ?? '-' }}</strong></p>-->
+                            <!--<p dir="RTL"><strong class="footer-font">f</strong></p>-->
+                            <p class="show-en" style="text-align:left">Cord Digital is the way to <strong>Communicate Globalize.</strong><br>
+                            <strong>Communicate</strong> (Feasibility Studies , Business Plans , Digital Marketing, Web Apps , Visuals , Music Production)<br>
+                            <strong>Globalize</strong> (Outsourcing servcies , collborating wih ESMO company in Italy).</p>
+                            
+                            
+                            
+                            
+                            
+                            
+                            <p class="show-ar" dir="RTL">كورد ديجيتال هى بوابتين&nbsp;<strong>التواصل</strong>&nbsp;<strong>والعولمة</strong></p>
+                           <p class="show-ar" dir="RTL"><strong>&nbsp;التواصل</strong>&nbsp;(، درلسات الجدوى ، الخطط التسويقية ،&nbsp;التسويق الالكترونى ،&nbsp;&nbsp;برمجة المواقع وتطبيقات الهاتف ،&nbsp;الجرافيكس والتصوير ،&nbsp;الفيديو والملتيمديا ،&nbsp;تاليف موسيقي ).</p>
+                           <p class="show-ar" dir="RTL">&nbsp;<strong>العولمة</strong>&nbsp;( تقديم الخدمات التجارية وتسهيل فتح اسواق في الاتحاد الاوروبي بالتعاون مع شركة " &nbsp;ESMO &nbsp; " الايطالية، احدى شركاء الاتحاد الاوروبي )&nbsp;</p>
+                           
+                            
+                            
+                            <!--<p dir="RTL">&nbsp;</p> </p>-->
+							<a class="btn-simple" href=" {{ route(app()->getLocale() == 'ar' ? 'front.about_us.page.ar' : 'front.about_us.page') }}">
+							<span>   {{ app()->getLocale() == 'ar' ? ' المزيد ' : 'More' }}: <i class="fas fa-long-arrow-alt-right"></i></span></a>
+                            <div class="social-icons social-border circle social-hover mt-5">
+                                <h4 class="title">    {{ app()->getLocale() == 'ar' ? ' تابعنا ' : 'Follow us' }}:
+                                </h4>
+                                <ul class="list-inline">
+                                    <li class="social-facebook"><a   rel="nofollow"   target="_blank" href="{{ $settings['facebook'] ?? '-' }}">
+                                        <i class="fab fa-facebook-f new-icon"></i></a>
+                                    </li>
+                                    <li class="social-twitter"><a  rel="nofollow" target="_blank" href="{{ $settings['twitter'] ?? '-' }}">
+                                        <i class="fab fa-x-twitter new-icon"></i></a>
+                                    </li>
+                                    
+                                    <li class="social-linkedin"><a rel="nofollow"  target="_blank" href=" {{ $settings['linkedin'] ?? '-' }}">
+                                        <i class="fab fa-linkedin-in new-icon"></i></a>
+                                    </li>
+                                    <li class="social-instagram"><a rel="nofollow"  target="_blank" href="{{ $settings['instagram'] ?? '-' }}">
+                                        <i class="fab fa-instagram new-icon"></i></a>
+                                    </li>
+                                    <li class="social-youtube"><a  rel="nofollow" target="_blank" href="{{ $settings['youtube'] ?? '-' }}">
+                                        <i class="fab fa-youtube new-icon"></i></a>
+                                    </li>
+                                    <li class="social-pinterest mt-p"><a  rel="nofollow" target="_blank" href=" {{ $settings['pinterest'] ?? '-' }}">
+                                        <i class="fab fa-pinterest new-icon"></i></a>
+                                    </li>
+                                    <li class="social-behance mt-p"><a  rel="nofollow" target="_blank" href=" {{ $settings['behance'] ?? '-' }}">
+                                        <i class="fab fa-behance new-icon"></i></a>
+                                    </li>
+                                    
+                                 <li class="social-tiktok"><a  rel="nofollow" target="_blank" href="{{ $settings['tiktok'] ?? '-' }}">
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-tiktok new-icon" viewBox="0 0 16 16">
+                                      <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/>
+                                    </svg>
+                                    </li>
+                                    
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8 py-8 md-px-5 footer-link">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 footer-list">
+                                
+                                <h4 class="title">   {{ app()->getLocale() == 'ar' ? 'روابط وخدمات' : 'Useful Links' }}    </h4>
+                                <div class="row">
+
+                <div class="col-sm-6">
+                    
+                    <ul class="list-unstyled">
+                        
+						  <li class="nav-item">
+                            <a class="nav-link sasa" href="{{ route(app()->getLocale() == 'ar' ? 'front.about_us.page.ar' : 'front.about_us.page') }}"> {{ app()->getLocale() == 'ar' ? '  الشركة' : 'Company' }}   </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sasa" href="{{ route(app()->getLocale() == 'ar' ? 'front.partner.page.ar' : 'front.partner.page') }}"> {{ app()->getLocale() == 'ar' ? '  الإدارة' : ' Top Management  ' }}   </a>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link sasa" href="{{ route(app()->getLocale() == 'ar' ? 'front.news.index.ar' : 'front.news.index') }}" > 
+                            {{ app()->getLocale() == 'ar' ? ' اخبار كورد ' : ' Our News' }} 	</a>
+						</li>
+						
+						<a target="_blank" rel="nofollow" href="https://art.corddigital.com/cord-art/public/" class="sasa-btn" style="font-size: 13px;" >
+						    <i class="fas fa-external-link-alt"></i>
+						    {{ app()->getLocale() == 'ar' ? ' شاهد اعمالنا الفنية' : ' Our Art ' }}			    
+						    
+						    
+						    </a>
+
+
+</ul>
+</div>
+
+<div class="col-sm-6">
+  <ul class="list-unstyled">
+    <li class="nav-item" >
+									   <a class="dropdown-item sasa" href="{{ route(app()->getLocale() == 'ar' ? 'case.study.ar' : 'case.study') }}"> 
+                     {{ app()->getLocale() == 'ar' ? ' دراسات الحالة' : ' Case Studies' }} </a>
+                                   <!-- <li class="nav-item"> -->
+						
+                            <!-- <a class="nav-link sasa" href="#" > 
+				الانظمة
+						</a> -->
+						<!-- </li> -->
+              <li class="nav-item   ">
+
+                          <a class="dropdown-item" href="{{ route(app()->getLocale() == 'ar' ? 'careers.page.ar' : 'careers.page') }}">    {{ app()->getLocale() == 'ar' ? '  توظيف' : ' Careers' }}   </a>
+                        </li>
+              <!--<li class="nav-item   ">-->
+
+              <!--            <a class="dropdown-item" href="#">    {{ app()->getLocale() == 'ar' ? '  الانظمة ' : ' Packages' }}   </a>-->
+              <!--          </li>-->
+
+                                      <li class="nav-item   ">
+                            <a  class="nav-link" href="{{ route(app()->getLocale() == 'ar' ? 'front.contact.us.page.ar' : 'front.contact.us.page') }}">    {{ app()->getLocale() == 'ar' ? ' اتصل بنا' : ' Contact ' }}    </a>
+                          </li>
+                                            </ul>
+                                        
+                                      <ul class="list-unstyled">
+
+									 <a rel="nofollow" target="_blank" href="https://art.corddigital.com/cord-art/public/category/Composing-Soundtracks" class="sasa-btn new-space" style="font-size: 13px;" >
+						    <i class="fas fa-external-link-alt"></i>
+                {{ app()->getLocale() == 'ar' ? ' مزيكا حصريا من اعمالنا	' : '  Our Exclusive Music ' }}				    
+						    
+						    
+						    </a>
+
+								
+									 
+									  
+									  <div class="footer-logohossam">
+ <p>
+    
+    <br>
+     
+</p>
+
+   
+
+</div>
+									  </ul>
+</div>
+<!--<div class="text-center">-->
+<a href="https://cordiana-sys.com/" target="_blank" rel="nofollow">
+<img src="{{ asset('assets/frontend/images/cordiana.png') }}" class="navbar-brand-img-5" style="    filter: drop-shadow(2px 4px 6px black);" alt="cordiana" >
+</a>
+<!--</div>-->
+
+   </div>
+                            </div>
+                            <div class=" col-lg-6 col-md-6 sm-mt-6">
+                               
+                                <h4 class="title">{{ app()->getLocale() == 'ar' ? ' اتصل بنا ' : ' Contact ' }}  </h4>
+                                <ul class="media-icon list-unstyled footer-contact-list" style="margin-left: 1.5rem;">
+                                    <li>
+                                        <span class="mb-0 title-branch new-space">{{ app()->getLocale() == 'ar' ? ' فرعنا في مصر: ' : ' Our Branch in Egypt' }}</p>
+                                    </li>
+                                    <li class="footer-li-main">
+                                        <span class="title-details new-space"> 
+                                        {{ app()->getLocale() == 'ar' ? 'العنوان  ' : 'Address ' }} :
+                                            <a rel="nofollow" href="https://www.google.com/maps/place/Cord+Digital+%7C+%D8%B4%D8%B1%D9%83%D8%A9+%D8%AA%D8%B3%D9%88%D9%8A%D9%82+%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A+%7C+%D9%88%D9%83%D8%A7%D9%84%D8%A9+%D8%A7%D8%B9%D9%84%D8%A7%D9%86%D9%8A%E2%80%AD/@30.0603,31.192102,15z/data=!4m6!3m5!1s0x145840c792ed5471:0x2fce18eb7e30c90b!8m2!3d30.0603!4d31.192102!16s%2Fg%2F11c3tpq9np?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-details">{{ $settings['address'][app()->getLocale()] ?? '-' }}
+                                            </a>
+                                        </span>
+                                        
+                                        <span class="title-details new-space">
+                                        {{ app()->getLocale() == 'ar' ? ' البريد الإلكتروني ' : ' E-mail' }}:
+                                            <a rel="nofollow" href="mailto:{{ $settings['email'] ?? '-' }}" class="text-details"> {{ $settings['email'] ?? '-' }}</a>
+                                        </span>
+                                        
+                                        <span class="title-details new-space">
+                                        {{ app()->getLocale() == 'ar' ? ' موبايل ' : 'Mobile ' }}:
+                                            <a rel="nofollow" href="tel: {{ $settings['phone'] ?? '' }}" class="text-details"> {{ $settings['phone'] ?? '' }}</a>
+                                        </span>
+                                        
+                                        <span class="title-details new-space">
+                                        {{ app()->getLocale() == 'ar' ? '  هاتف ارضي' : ' Land Line' }}:
+								            <a rel="nofollow" href="tel: {{ $settings['land_line'] ?? '' }}" class="text-details"> {{ $settings['land_line'] ?? '' }}</a>
+                                        </span>
+                                    </li>
+                                    
+                                 
+                                    <li>
+                                        <span class="mb-0 sasa title-branch new-space">{{ app()->getLocale() == 'ar' ? '  فرعنا في الولايات المتحده الأمريكية' : ' Our Branch In USA' }}:</p>
+                                    </li>
+                                    <li class="footer-li-main">
+                                        <span class="title-details new-space">
+                                        {{ app()->getLocale() == 'ar' ? '  العنوان ' : ' Address' }}:
+                                            <a rel="nofollow" href="https://www.google.com/maps/place/Cord+Digital+US/@46.7699292,-130.1798503,3z/data=!4m6!3m5!1s0x8bc91092004c98c3:0x40f937c2fee093bb!8m2!3d46.423669!4d-129.9427086!16s%2Fg%2F11w9fj92n8?entry=ttu&g_ep=EgoyMDI0MDkxOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" class="text-details">{{ $settings['address_usa'][app()->getLocale()] ?? '-' }}
+                                            </a>
+                                        </span>
+                                        <span class="title-details new-space">
+                                        {{ app()->getLocale() == 'ar' ? ' البريد الإلكتروني ' : ' E-mail' }}:
+                                            <a rel="nofollow" href="mailto:{{ $settings['email_usa'] ?? '' }}" class="text-details"> {{ $settings['email_usa'] ?? '' }}</a>
+                                        </span>
+                                        <span class="title-details new-space">
+                                        {{ app()->getLocale() == 'ar' ? ' هاتف ' : 'Mobile' }}:
+                                            <a rel="nofollow" href="tel: {{ $settings['phone_usa'] ?? '' }}" class="text-details"> {{ $settings['phone_usa'] ?? '' }}</a>
+                                        </span>
+                                    </li>
+                                </ul>
+                                
+                                
+                                <div class="footer-logohossam">
+                                    
+                                    <p>
+    
+    <br class="sasa3">
+    <br class="sasa3">
+     
+</p>
+
+
+
+
+</div>
+
+                            </div>
+                        </div>
+                        
+                        <!--new row sasa-->
+                        
+                        <div class="row new-sasa" style="justify-content: space-around;">
+                            <div class="old-sasa">
+                                						<!--<a   rel="nofollow" href="https://www.google.com/partners/agency?id=6695294026" target="_blank">-->
+                           <img src="{{ isset($settings['google_image']) ? asset( $settings['google_image']) : '' }}" style="width:150px;height:150px"/ alt="google_partner">
+                                  <!--</a>-->
+                            </div>
+                             
+                             <div class="old-sasa">
+                                <img src="{{ isset($settings['facebook_partner']) ? asset( $settings['facebook_partner']) : '' }}"  class="img-center lazyload " alt="facebook_partner" style="width:150px;height:150px ">
+                            </div>
+                            
+                            <div class="old-sasa">
+                                <img src="{{ isset($settings['united_nation']) ? asset( $settings['united_nation']) : '' }}"  class="img-center lazyload " alt="un_partner" style="width:150px;height:150px ">
+                            </div>
+                           
+                            <div class="old-sasa">
+                                <img src="{{ isset($settings['women_image']) ? asset( $settings['women_image']) : '' }}"  class="img-center lazyload " alt="women_partner" style="width:150px;height:150px ">
+                            </div>
+                            
+                        </div>
+						
+						<!-- end new --> 
+
+                        <div class="row mt-5">
+                            <div class="col-lg-10 col-md-12 mr-auto">
+                                <div class="align-items-center white-bg box-shadow px-3 py-3 radius d-md-flex justify-content-between">
+                                    <div class="subscribe-form sm-mt-2">
+                                        <form action="{{ route('front.leads.store') }}" method="post" id="mc-form" class="group new-style-5">
+                                             @csrf
+                                                <input
+                                                    type="email"
+                                                    name="email"
+                                                    class="form-control"
+                                                    id="mc-email"
+                                                    aria-describedby="emailHelp"
+                                                    placeholder=" @lang('system.email') "
+                                                required
+                                                />
+
+                                                @error('email')
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                @enderror
+                                        <input   class="btn btn-theme show-en" type="submit" name="subscribe" value="NewsLetter">
+                                        <input   class="btn btn-theme show-ar" type="submit" name="subscribe" value="تابعنا">
+                                </form>
+            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        <div class="secondary-footer">
+            <div class="container">
+                <div class="ml-2">
+                    <div class="row align-items-center">
+                        <div class="col-md-12"> <span style="text-transform: capitalize;letter-spacing: 2px;">  {{ app()->getLocale() == 'ar' ? ' 
+                        جميع الحقوق محفوظة  | ©
+                        
+                        ' : 'All Rights Reserved | © ' }}Cord Digital </span></div>
+                    </div> 
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <div class="ask-form none">
+        <div class="ask-close text-left">
+            <i class="fas fa-times"></i>
+        </div>
+        
+          				   <form method="POST" action="https://corddigital.com/orders" accept-charset="UTF-8" class="row"><input name="_token" type="hidden" value="yw0B2kk973iGShggbrE0oBY04O3wwN0rBc78rxcU">
+
+                             <div class="messages"> </div>
+                            <div class="form-group col-md-6">
+                                <input id="form_name" type="text" name="title"  class="form-control" placeholder=" الاسم  " required="required"  data-error="Name is required.">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <input id="form_email" type="email"   name="email"  class="form-control" placeholder=" @lang('system.email')"   required="required" data-error="Valid email is required.">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <input  type="tel" name="phone"  class="form-control" placeholder=" الهاتف "   required="required" data-error="Phone is required">
+                                <datalist id="form_phone">
+                                     <option value="+40">
+                                     <option value="+50">
+                                     <option value="Chrome">
+                                     <option value="Opera">
+                                       <option value="Safari">
+                                 </datalist>
+                                <div class="help-block with-errors"></div>
+                            </div>
+                            
+                            <div class="form-group col-md-6">
+                                <input id="form_name" type="text" name="name" class="form-control" placeholder="Website (Optional)">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                            <div class="form-group col-md-12">
+                                <select name="product" required class="custom-select">
+                                      <option selected  value="	التسويق الإلكتروني "  >اختار الخدمة</option>
+                                      
+                                      	  
+ 	 	
+ 	                                    <option value="	خدمات التسويق الالكتروني "> خدمات التسويق الالكتروني </option>
+
+
+                                
+											 									 
+ 	 	
+ 	                                    <option value="	برمجة المواقع وتطبيقات الهاتف "> برمجة المواقع وتطبيقات الهاتف </option>
+
+
+                                
+											 									 
+ 	 	
+ 	                                    <option value="	برامج كورديانا "> برامج كورديانا </option>
+
+
+                                
+											 									 
+ 	 	
+ 	                                    <option value="	خدمات التصاميم والتصوير الفوتوغرافي "> خدمات التصاميم والتصوير الفوتوغرافي </option>
+
+
+                                
+											 									 
+ 	 	
+ 	                                    <option value="	خدمات الفيديو "> خدمات الفيديو </option>
+
+
+                                
+											 									 
+ 	 	
+ 	                                    <option value="	انتاج موسيقي "> انتاج موسيقي </option>
+
+
+                                
+											 									 
+ 	 	
+ 	                                    <option value="	التعاقد الخارجي وحقوق الامتياز "> التعاقد الخارجي وحقوق الامتياز </option>
+
+
+                                
+											 									 								
+                                 </select>
+                            </div>
+                            <div class="form-group col-md-12">
+                                <textarea id="form_message"   name="body" class="form-control" placeholder=" الرساله "   rows="4" required="required" data-error="Please,leave us a message."></textarea>
+                                <div class="help-block with-errors"></div>
+                            </div>
+                            <div class="col-md-12">
+                                <button class="btn btn-theme btn-radius"><span>     ارسل    </span></button>
+                            </div>
+                        </form>
+
+    </div>
+
+   <div class="chat" >
+       <div id="show" class="full-chat">
+           <a href="https://m.me/corddigital" target="_bkank" class="btn-share social-item-1 messenger" rel="noopener noreferrer nofollow">
+             <i class="fab fa-facebook-messenger new-icon-3 messenger"></i>
+            </a>
+            
+            <a href="https://wa.me/{{ $settings['whatsapp'] ?? '-' }}" style="text-decoration: none;" target="_blank" class="btn-share social-item-2 whatsapp" rel="noopener noreferrer nofollow">
+                <i class="fab fa-whatsapp new-icon-6"></i>
+            </a>
+       </div>
+        <i class="fas fa-comments new-icon-3 text-white icon-chat-master rounded-circle" id="chat"></i>
+    </div>
+
+
+
+    {{--<a href="#top" class="to-top"><img class="lazyload" src="https://corddigital.com/images/top.png" alt="Cord Digital"></a>
+
+    <!-- back to top -->
+    <a href="#" class="backtotop">
+    <i class="fas fa-angle-double-up pt-2"></i>
+</a>--}}
+    <!-- back to top -->
+</div>
+<!-- /#site -->
+
+<!-- Dependency Scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+  $("#chat").click(function(){
+    $("#show").animate({
+      height: 'toggle'
+    });
+  });
+});
+</script>
+
+<script src="{{ asset('assets/frontend/dependencies/jquery/jquery.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/popper.js/popper.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/bootstrap/js/bootstrap.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/magnific-popup/js/jquery.magnific-popup.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/isotope-layout/js/isotope.pkgd.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/slick-carousel/js/slick.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/imagesloaded/js/imagesloaded.pkgd.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/colornip/colornip.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/jquery.countdown/js/jquery.countdown.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/gmap3/gmap3.min.js') }}"></script>
+<script src="{{ asset('assets/frontend/dependencies/headroom/js/headroom.js') }}"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBsBrMPsyNtpwKXPPpG54XwJXnyobfMAIc"></script>
+
+<!-- Site Scripts -->
+<!-- start animation -->
+<script src="https://unpkg.com/scrollreveal"></script>
+<script>
+    ScrollReveal().reveal('.widget_desc , .widget_logo , .widget_social , .pasicc ',{ origin: 'bottom' , delay: 500  });
+</script>
+<!-- end animation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script src="{{ asset('assets/frontend/js/middle.js') }}"></script>
+<script src="{{ asset('assets/frontend/js/app.js') }}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<!--<script src="{{asset('assets/frontend/dependencies/owl.carousel/js/owl.carousel.min.js')}}"></script>-->
+
+<script src="{{ asset('assets/owl.carousel.min.js') }}"></script>
+
+  <script>
+        $(document).ready(function(){(function($){$.fn.countTo=function(options){options=options||{};return $(this).each(function(){var settings=$.extend({},$.fn.countTo.defaults,{from:$(this).data('from'),to:$(this).data('to'),speed:$(this).data('speed'),refreshInterval:$(this).data('refresh-interval'),decimals:$(this).data('decimals')},options);var loops=Math.ceil(settings.speed/settings.refreshInterval),increment=(settings.to-settings.from)/loops;var self=this,$self=$(this),loopCount=0,value=settings.from,data=$self.data('countTo')||{};$self.data('countTo',data);if(data.interval){clearInterval(data.interval)}
+        data.interval=setInterval(updateTimer,settings.refreshInterval);render(value);function updateTimer(){value+=increment;loopCount++;render(value);if(typeof(settings.onUpdate)=='function'){settings.onUpdate.call(self,value)}
+        if(loopCount>=loops){$self.removeData('countTo');clearInterval(data.interval);value=settings.to;if(typeof(settings.onComplete)=='function'){settings.onComplete.call(self,value)}}}
+        function render(value){var formattedValue=settings.formatter.call(self,value,settings);$self.html(formattedValue)}})};$.fn.countTo.defaults={from:0,to:0,speed:1000,refreshInterval:100,decimals:0,formatter:formatter,onUpdate:null,onComplete:null};function formatter(value,settings){return value.toFixed(settings.decimals)}}(jQuery));jQuery(function($){$('.count-number').data('countToOptions',{formatter:function(value,options){return value.toFixed(options.decimals).replace(/\B(?=(?:\d{3})+(?!\d))/g,',')}});$('.count-number').each(count);function count(options){var $this=$(this);options=$.extend({},options||{},$this.data('countToOptions')||{});$this.countTo(options)}});jQuery(function($){$(".social-open-menu").click(function(){$("#social-share.popsOpen.minDetOpen .social-itens").toggleClass("hidden");$("#social-share.popsOpen.minDetOpen .social-itens").toggleClass("open");$(".social-itens").toggleClass("open");$(".social-itens").toggleClass("hidden");$("#social-share").toggleClass("popsOpen");$("#social-share").removeClass("minDetOpen")});$(".expandDetails").click(function(){$("#social-share").addClass("minDetOpen");$(".social-itens").removeClass("open");$(".social-itens").addClass("hidden")});$("#social-share .minidetails button").click(function(){$("#social-share").removeClass("minDetOpen");$(".social-itens").toggleClass("open");$(".social-itens").toggleClass("hidden")})});$('.gallery-carousel').owlCarousel({loop:!0,margin:0,items:4,nav:!0,navText:["<i class='fas fa-arrow-left'></i>","<i class='fas fa-arrow-right'></i>"],dots:!1,responsive:{0:{items:1},600:{items:1},1000:{items:4}}});$(".ask-form").click(function(e){if($(e.target).closest(".ask-form form").length===0){$(".ask-form").addClass("none")}});$(".ask-us").click(function(e){$(".ask-form").toggleClass("none")});jQuery(function($){$('.gallery-carousel .item img').click(function(){var imgSrc=$(this).attr('src');$('.img-src').attr("src",imgSrc);$('.popup-overlay').toggleClass('none');$('.popup-overlay').addClass('animated fadeInDown');$('.img-src').addClass('animated zoomIn delay-1s')})});jQuery(function($){$('.popup-overlay').click(function(){$('.popup-overlay').toggleClass('none')})});if($("#lazy-img").length){var waypoint=new Waypoint({element:document.getElementById('lazy-img'),handler:function(){var imgEl=document.getElementsByTagName("img");for(var i=0;i<imgEl.length;i++){if(imgEl[i].getAttribute("data-src")){imgEl[i].setAttribute("src",imgEl[i].getAttribute("data-src"));imgEl[i].removeAttribute("data-src")}}},offset:'50%'})}
+        $(".filter-btn").click(function(){var value=$(this).attr("data-filter");if(value=="all"){$(".filter").removeClass("hide")}
+        else{$(".filter").not("."+value).addClass("hide");$(".filter").filter("."+value).removeClass("hide")}
+        $("ul .filter-btn").click(function(){$(this).addClass("active").siblings().removeClass("active")})});document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'})})});if($('.to-top').length){var scrollTrigger=100,backToTop=function(){var scrollTop=$(window).scrollTop();if(scrollTop>scrollTrigger){$('.to-top').addClass('show')}else{$('.to-top').removeClass('show')}};backToTop();$(window).on('scroll',function(){backToTop()});$('.to-top').on('click',function(e){e.preventDefault();$('html,body').animate({scrollTop:0},1000)})}})
+    </script>
+<script>
+    @if($errors->any())
+        toastr.error('@lang('messages.have_some_errors')')
+    @endif
+
+    @if(\Session::has('failed'))
+        toastr.error('{{ \Session::get('failed') }}')
+    @endif
+
+    @if(\Session::has('success'))
+        toastr.success('{{ \Session::get('success') }}')
+    @endif
+</script>
+
+<script>
+  $(document).ready(function () {
+    // Toggle the visibility of social items on button click
+    $('.social-open-menu .btn-share').click(function () {
+        $('.social-itens').toggle();
+    });
+});
+</script>
+
+
+
+    <!-- main js files -->
+    <script src="{{ asset('assets/TweenLite.min.js') }}"></script>
+    <script src="{{ asset('assets/EasePack.min.js') }}"></script>
+    <script src="{{ asset('assets/main.js') }}"></script>
+
+ 
+<script>
+    !function(a,b){var c=b(a,a.document);a.lazySizes=c,"object"==typeof module&&module.exports&&(module.exports=c)}(window,function(a,b){"use strict";if(b.getElementsByClassName){var c,d,e=b.documentElement,f=a.Date,g=a.HTMLPictureElement,h="addEventListener",i="getAttribute",j=a[h],k=a.setTimeout,l=a.requestAnimationFrame||k,m=a.requestIdleCallback,n=/^picture$/i,o=["load","error","lazyincluded","_lazyloaded"],p={},q=Array.prototype.forEach,r=function(a,b){return p[b]||(p[b]=new RegExp("(\\s|^)"+b+"(\\s|$)")),p[b].test(a[i]("class")||"")&&p[b]},s=function(a,b){r(a,b)||a.setAttribute("class",(a[i]("class")||"").trim()+" "+b)},t=function(a,b){var c;(c=r(a,b))&&a.setAttribute("class",(a[i]("class")||"").replace(c," "))},u=function(a,b,c){var d=c?h:"removeEventListener";c&&u(a,b),o.forEach(function(c){a[d](c,b)})},v=function(a,d,e,f,g){var h=b.createEvent("CustomEvent");return e||(e={}),e.instance=c,h.initCustomEvent(d,!f,!g,e),a.dispatchEvent(h),h},w=function(b,c){var e;!g&&(e=a.picturefill||d.pf)?(c&&c.src&&!b[i]("srcset")&&b.setAttribute("srcset",c.src),e({reevaluate:!0,elements:[b]})):c&&c.src&&(b.src=c.src)},x=function(a,b){return(getComputedStyle(a,null)||{})[b]},y=function(a,b,c){for(c=c||a.offsetWidth;c<d.minSize&&b&&!a._lazysizesWidth;)c=b.offsetWidth,b=b.parentNode;return c},z=function(){var a,c,d=[],e=[],f=d,g=function(){var b=f;for(f=d.length?e:d,a=!0,c=!1;b.length;)b.shift()();a=!1},h=function(d,e){a&&!e?d.apply(this,arguments):(f.push(d),c||(c=!0,(b.hidden?k:l)(g)))};return h._lsFlush=g,h}(),A=function(a,b){return b?function(){z(a)}:function(){var b=this,c=arguments;z(function(){a.apply(b,c)})}},B=function(a){var b,c=0,e=d.throttleDelay,g=d.ricTimeout,h=function(){b=!1,c=f.now(),a()},i=m&&g>49?function(){m(h,{timeout:g}),g!==d.ricTimeout&&(g=d.ricTimeout)}:A(function(){k(h)},!0);return function(a){var d;(a=a===!0)&&(g=33),b||(b=!0,d=e-(f.now()-c),0>d&&(d=0),a||9>d?i():k(i,d))}},C=function(a){var b,c,d=99,e=function(){b=null,a()},g=function(){var a=f.now()-c;d>a?k(g,d-a):(m||e)(e)};return function(){c=f.now(),b||(b=k(g,d))}};!function(){var b,c={lazyClass:"lazyload",loadedClass:"lazyloaded",loadingClass:"lazyloading",preloadClass:"lazypreload",errorClass:"lazyerror",autosizesClass:"lazyautosizes",srcAttr:"data-src",srcsetAttr:"data-srcset",sizesAttr:"data-sizes",minSize:40,customMedia:{},init:!0,expFactor:1.5,hFac:.8,loadMode:2,loadHidden:!0,ricTimeout:0,throttleDelay:125};d=a.lazySizesConfig||a.lazysizesConfig||{};for(b in c)b in d||(d[b]=c[b]);a.lazySizesConfig=d,k(function(){d.init&&F()})}();var D=function(){var g,l,m,o,p,y,D,F,G,H,I,J,K,L,M=/^img$/i,N=/^iframe$/i,O="onscroll"in a&&!/(gle|ing)bot/.test(navigator.userAgent),P=0,Q=0,R=0,S=-1,T=function(a){R--,a&&a.target&&u(a.target,T),(!a||0>R||!a.target)&&(R=0)},U=function(a,c){var d,f=a,g="hidden"==x(b.body,"visibility")||"hidden"!=x(a.parentNode,"visibility")&&"hidden"!=x(a,"visibility");for(F-=c,I+=c,G-=c,H+=c;g&&(f=f.offsetParent)&&f!=b.body&&f!=e;)g=(x(f,"opacity")||1)>0,g&&"visible"!=x(f,"overflow")&&(d=f.getBoundingClientRect(),g=H>d.left&&G<d.right&&I>d.top-1&&F<d.bottom+1);return g},V=function(){var a,f,h,j,k,m,n,p,q,r=c.elements;if((o=d.loadMode)&&8>R&&(a=r.length)){f=0,S++,null==K&&("expand"in d||(d.expand=e.clientHeight>500&&e.clientWidth>500?500:370),J=d.expand,K=J*d.expFactor),K>Q&&1>R&&S>2&&o>2&&!b.hidden?(Q=K,S=0):Q=o>1&&S>1&&6>R?J:P;for(;a>f;f++)if(r[f]&&!r[f]._lazyRace)if(O)if((p=r[f][i]("data-expand"))&&(m=1*p)||(m=Q),q!==m&&(y=innerWidth+m*L,D=innerHeight+m,n=-1*m,q=m),h=r[f].getBoundingClientRect(),(I=h.bottom)>=n&&(F=h.top)<=D&&(H=h.right)>=n*L&&(G=h.left)<=y&&(I||H||G||F)&&(d.loadHidden||"hidden"!=x(r[f],"visibility"))&&(l&&3>R&&!p&&(3>o||4>S)||U(r[f],m))){if(ba(r[f]),k=!0,R>9)break}else!k&&l&&!j&&4>R&&4>S&&o>2&&(g[0]||d.preloadAfterLoad)&&(g[0]||!p&&(I||H||G||F||"auto"!=r[f][i](d.sizesAttr)))&&(j=g[0]||r[f]);else ba(r[f]);j&&!k&&ba(j)}},W=B(V),X=function(a){s(a.target,d.loadedClass),t(a.target,d.loadingClass),u(a.target,Z),v(a.target,"lazyloaded")},Y=A(X),Z=function(a){Y({target:a.target})},$=function(a,b){try{a.contentWindow.location.replace(b)}catch(c){a.src=b}},_=function(a){var b,c=a[i](d.srcsetAttr);(b=d.customMedia[a[i]("data-media")||a[i]("media")])&&a.setAttribute("media",b),c&&a.setAttribute("srcset",c)},aa=A(function(a,b,c,e,f){var g,h,j,l,o,p;(o=v(a,"lazybeforeunveil",b)).defaultPrevented||(e&&(c?s(a,d.autosizesClass):a.setAttribute("sizes",e)),h=a[i](d.srcsetAttr),g=a[i](d.srcAttr),f&&(j=a.parentNode,l=j&&n.test(j.nodeName||"")),p=b.firesLoad||"src"in a&&(h||g||l),o={target:a},p&&(u(a,T,!0),clearTimeout(m),m=k(T,2500),s(a,d.loadingClass),u(a,Z,!0)),l&&q.call(j.getElementsByTagName("source"),_),h?a.setAttribute("srcset",h):g&&!l&&(N.test(a.nodeName)?$(a,g):a.src=g),f&&(h||l)&&w(a,{src:g})),a._lazyRace&&delete a._lazyRace,t(a,d.lazyClass),z(function(){(!p||a.complete&&a.naturalWidth>1)&&(p?T(o):R--,X(o))},!0)}),ba=function(a){var b,c=M.test(a.nodeName),e=c&&(a[i](d.sizesAttr)||a[i]("sizes")),f="auto"==e;(!f&&l||!c||!a[i]("src")&&!a.srcset||a.complete||r(a,d.errorClass)||!r(a,d.lazyClass))&&(b=v(a,"lazyunveilread").detail,f&&E.updateElem(a,!0,a.offsetWidth),a._lazyRace=!0,R++,aa(a,b,f,e,c))},ca=function(){if(!l){if(f.now()-p<999)return void k(ca,999);var a=C(function(){d.loadMode=3,W()});l=!0,d.loadMode=3,W(),j("scroll",function(){3==d.loadMode&&(d.loadMode=2),a()},!0)}};return{_:function(){p=f.now(),c.elements=b.getElementsByClassName(d.lazyClass),g=b.getElementsByClassName(d.lazyClass+" "+d.preloadClass),L=d.hFac,j("scroll",W,!0),j("resize",W,!0),a.MutationObserver?new MutationObserver(W).observe(e,{childList:!0,subtree:!0,attributes:!0}):(e[h]("DOMNodeInserted",W,!0),e[h]("DOMAttrModified",W,!0),setInterval(W,999)),j("hashchange",W,!0),["focus","mouseover","click","load","transitionend","animationend","webkitAnimationEnd"].forEach(function(a){b[h](a,W,!0)}),/d$|^c/.test(b.readyState)?ca():(j("load",ca),b[h]("DOMContentLoaded",W),k(ca,2e4)),c.elements.length?(V(),z._lsFlush()):W()},checkElems:W,unveil:ba}}(),E=function(){var a,c=A(function(a,b,c,d){var e,f,g;if(a._lazysizesWidth=d,d+="px",a.setAttribute("sizes",d),n.test(b.nodeName||""))for(e=b.getElementsByTagName("source"),f=0,g=e.length;g>f;f++)e[f].setAttribute("sizes",d);c.detail.dataAttr||w(a,c.detail)}),e=function(a,b,d){var e,f=a.parentNode;f&&(d=y(a,f,d),e=v(a,"lazybeforesizes",{width:d,dataAttr:!!b}),e.defaultPrevented||(d=e.detail.width,d&&d!==a._lazysizesWidth&&c(a,f,e,d)))},f=function(){var b,c=a.length;if(c)for(b=0;c>b;b++)e(a[b])},g=C(f);return{_:function(){a=b.getElementsByClassName(d.autosizesClass),j("resize",g)},checkElems:g,updateElem:e}}(),F=function(){F.i||(F.i=!0,E._(),D._())};return c={cfg:d,autoSizer:E,loader:D,init:F,uP:w,aC:s,rC:t,hC:r,fire:v,gW:y,rAF:z}}});
+</script>
+
+
+
+
+<!-- WebMCP: Expose site tools to AI agents -->
+<script>
+if (document.modelContext && document.modelContext.registerTool) {
+    document.modelContext.registerTool({
+        name: "get_services",
+        description: "Get list of digital marketing services offered by CORD Digital",
+        inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
+        execute: async function(params) {
+            var lang = (params && params.lang) || "en";
+            var resp = await fetch("/" + lang + "/categories");
+            return { content: await resp.text() };
+        }
+    });
+    document.modelContext.registerTool({
+        name: "get_articles",
+        description: "Get latest articles and marketing insights from CORD Digital",
+        inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
+        execute: async function(params) {
+            var lang = (params && params.lang) || "en";
+            var resp = await fetch("/" + lang + "/articles");
+            return { content: await resp.text() };
+        }
+    });
+    document.modelContext.registerTool({
+        name: "get_case_studies",
+        description: "Get portfolio case studies from CORD Digital",
+        inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
+        execute: async function(params) {
+            var lang = (params && params.lang) || "en";
+            var resp = await fetch("/" + lang + "/case-study");
+            return { content: await resp.text() };
+        }
+    });
+    document.modelContext.registerTool({
+        name: "contact_form",
+        description: "Get the contact page for CORD Digital agency",
+        inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
+        execute: async function(params) {
+            var lang = (params && params.lang) || "en";
+            var resp = await fetch("/" + lang + "/contact-us");
+            return { content: await resp.text() };
+        }
+    });
+}
+</script>
+
+
+@stack('js')
+
+</body>
+
+</html>

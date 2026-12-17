@@ -1,0 +1,30 @@
+# Local secrets and machine-specific environment
+.env
+.env.*
+!.env.example
+/.vercel/
+/.deploy-staging/
+
+# Dependencies and generated assets (built inside the deployment image)
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/.sucuriquarantine/
+
+# Local databases, exports, archives and previews
+*.sql
+*.sqlite
+*.db
+*.zip
+/careers-check.png
+/public/preview.html
+
+# Laravel runtime state
+/storage/logs/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitignore
