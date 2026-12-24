@@ -6,8 +6,9 @@
          session. Later page loads hide it before first paint and arrive through a
          cross-document View Transition instead, with no artificial delay. --}}
     {{-- A cross-document transition the browser skips (slow arrival) rejects its promises;
-         handle them so a skipped animation is not reported as an uncaught error. --}}
-    <script>try{if(sessionStorage.getItem('cord-loaded'))document.documentElement.classList.add('cord-seen')}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){})}})</script>
+         handle them on both the outgoing (pageswap) and incoming (pagereveal) page so a
+         skipped animation is not reported as an uncaught error. --}}
+    <script>try{if(sessionStorage.getItem('cord-loaded'))document.documentElement.classList.add('cord-seen')}catch(e){}function cvt(e){var v=e.viewTransition,n=function(){};if(v){v.ready.catch(n);v.finished.catch(n);if(v.updateCallbackDone)v.updateCallbackDone.catch(n)}}addEventListener('pagereveal',cvt);addEventListener('pageswap',cvt)</script>
     {{-- First render (and the View Transition's "new" snapshot) waits for the page body to be parsed. --}}
     <link rel="expect" href="#page-content" blocking="render">
     <style>

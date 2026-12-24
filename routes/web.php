@@ -73,7 +73,7 @@ foreach ([
    Route::get('_______corddigital', function(){
        return redirect()->route('front.home');
    });
-Route::post('/search', [SearchController::class, 'search'])->name('search');
+Route::post('/search', [SearchController::class, 'search'])->middleware('locale:en')->name('search');
 
 /*
 |--------------------------------------------------------------------------

@@ -31,6 +31,15 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions \
     && rm -f /tmp/cord-build.sqlite \
     && chown -R www-data:www-data storage bootstrap/cache
 
+# Demo content (public pages only: no contact submissions, leads, users or CVs)
+# used by deploy/start.sh when no external database is configured.
+RUN gunzip -c deploy/demo/cord-demo.sqlite.gz > database/cord-demo.sqlite \
+    && mkdir -p public/storage \
+    && cp -r deploy/demo/storage/. public/storage/ \
+    && rm -rf deploy/demo \
+    && sed -i 's/\r$//' deploy/start.sh \
+    && chmod 755 deploy/start.sh
+
 COPY Caddyfile /etc/frankenphp/Caddyfile
 ENV PORT=80 \
     APP_ENV=production \
@@ -41,4 +50,4 @@ ENV PORT=80 \
     QUEUE_CONNECTION=sync
 
 USER www-data
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
+CMD ["/app/deploy/start.sh"]

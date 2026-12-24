@@ -22,9 +22,14 @@ class SearchController extends Controller
         $altImageField = 'alt_image_' . $locale;
 
         // Search in News table with flexible LIKE conditions
-        $newsResults = News::where($titleField, 'LIKE', '%' . $query . '%')
-                        ->orWhere($descriptionField, 'LIKE', '%' . $query . '%')
-                        ->orWhere($contentField, 'LIKE', '%' . $query . '%')
+        // Only published items are searchable (their detail pages 404 otherwise).
+        $matches = function ($q) use ($titleField, $descriptionField, $contentField, $query) {
+            $q->where($titleField, 'LIKE', '%' . $query . '%')
+              ->orWhere($descriptionField, 'LIKE', '%' . $query . '%')
+              ->orWhere($contentField, 'LIKE', '%' . $query . '%');
+        };
+
+        $newsResults = News::where('is_published', 1)->where($matches)
                         ->get([
                             $titleField . ' as title',
                             $descriptionField . ' as description',
@@ -36,9 +41,7 @@ class SearchController extends Controller
                         ]);
 
         // Search in MarketingNews table with flexible LIKE conditions
-        $marketingNewsResults = MarketingNews::where($titleField, 'LIKE', '%' . $query . '%')
-                        ->orWhere($descriptionField, 'LIKE', '%' . $query . '%')
-                        ->orWhere($contentField, 'LIKE', '%' . $query . '%')
+        $marketingNewsResults = MarketingNews::where('is_published', 1)->where($matches)
                         ->get([
                             $titleField . ' as title',
                             $descriptionField . ' as description',
@@ -50,7 +53,9 @@ class SearchController extends Controller
                         ]);
 
         // Merge results and set the URL for each item based on the type and language
-        $results = $newsResults->merge($marketingNewsResults)->map(function ($item) use ($locale) {
+        // toBase(): the rows carry no primary key, so an Eloquent merge would key
+        // every row by null and collapse all hits into a single result.
+        $results = $newsResults->toBase()->merge($marketingNewsResults->toBase())->map(function ($item) use ($locale) {
             // Dynamically generate URLs for both languages
             $basePath = $locale === 'ar' ? '/ar' : '';
             $item->url = url($basePath . '/' . $item->type . '/' . $item->slug);
