@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from './three-lite';
 
 /** Lightweight, visibility-aware Three.js wirefield for the real hero image. */
 export function initThreeHero(host, { isMobile = false } = {}) {
@@ -72,7 +72,9 @@ export function initThreeHero(host, { isMobile = false } = {}) {
     pointer.targetX = (event.clientX / Math.max(1, window.innerWidth) - 0.5) * 0.72;
     pointer.targetY = (event.clientY / Math.max(1, window.innerHeight) - 0.5) * -0.42;
   };
+  let visible = false;
   const onScroll = () => {
+    if (!visible) return;
     const rect = host.getBoundingClientRect();
     rig.position.y = THREE.MathUtils.clamp(rect.top / Math.max(1, window.innerHeight), -0.65, 0.65) * 0.45;
   };
@@ -91,26 +93,28 @@ export function initThreeHero(host, { isMobile = false } = {}) {
   resizeObserver.observe(host);
   resize();
 
-  let visible = false;
+  // The loop only exists while the hero is on screen and the tab is visible, and
+  // it draws at ~30 fps (the drift is slow), scaling each step by elapsed time.
   let frame = 0;
-  const visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
-  visibilityObserver.observe(host);
-
-  const render = (time = 0) => {
+  let running = false;
+  let last = 0;
+  const render = (time) => {
     frame = requestAnimationFrame(render);
-    if (!visible || document.hidden) return;
-    pointer.x += (pointer.targetX - pointer.x) * 0.035;
-    pointer.y += (pointer.targetY - pointer.y) * 0.035;
+    if (time - last < 30) return;
+    const step = last ? Math.min((time - last) / 16.7, 4) : 1;
+    last = time;
+    pointer.x += (pointer.targetX - pointer.x) * 0.035 * step;
+    pointer.y += (pointer.targetY - pointer.y) * 0.035 * step;
     rig.rotation.y = pointer.x + Math.sin(time * 0.00016) * 0.08;
     rig.rotation.x = pointer.y + Math.cos(time * 0.00013) * 0.05;
-    form.rotation.x += 0.0007;
-    form.rotation.y += 0.0011;
-    ring.rotation.z += 0.00035;
+    form.rotation.x += 0.0007 * step;
+    form.rotation.y += 0.0011 * step;
+    ring.rotation.z += 0.00035 * step;
     for (let i = 0; i < particleCount; i += 1) {
       const p = i * 3;
-      positions[p] += velocities[p];
-      positions[p + 1] += velocities[p + 1];
-      positions[p + 2] += velocities[p + 2];
+      positions[p] += velocities[p] * step;
+      positions[p + 1] += velocities[p + 1] * step;
+      positions[p + 2] += velocities[p + 2] * step;
       if (Math.abs(positions[p]) > 6) velocities[p] *= -1;
       if (Math.abs(positions[p + 1]) > 3.5) velocities[p + 1] *= -1;
       if (Math.abs(positions[p + 2]) > 2) velocities[p + 2] *= -1;
@@ -118,10 +122,25 @@ export function initThreeHero(host, { isMobile = false } = {}) {
     geometry.attributes.position.needsUpdate = true;
     renderer.render(scene, camera);
   };
-  frame = requestAnimationFrame(render);
+  const update = () => {
+    const shouldRun = visible && !document.hidden;
+    if (shouldRun === running) return;
+    running = shouldRun;
+    cancelAnimationFrame(frame);
+    if (running) {
+      last = 0;
+      onScroll();
+      frame = requestAnimationFrame(render);
+    }
+  };
+  const visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
+  visibilityObserver.observe(host);
+  document.addEventListener('visibilitychange', update);
 
   const cleanup = () => {
+    running = false;
     cancelAnimationFrame(frame);
+    document.removeEventListener('visibilitychange', update);
     resizeObserver.disconnect();
     visibilityObserver.disconnect();
     window.removeEventListener('pointermove', onPointerMove);
@@ -135,6 +154,7 @@ export function initThreeHero(host, { isMobile = false } = {}) {
     renderer.dispose();
     layer.remove();
   };
-  window.addEventListener('pagehide', cleanup, { once: true });
+  // A page kept in the back/forward cache comes back as is, so only tear down on discard.
+  window.addEventListener('pagehide', (event) => { if (!event.persisted) cleanup(); });
   return { renderer, scene, cleanup };
 }

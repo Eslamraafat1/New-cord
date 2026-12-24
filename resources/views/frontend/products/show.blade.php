@@ -1,59 +1,30 @@
 @extends('frontend.layouts.master')
 
-@section('title', 'المنتجات')
+@section('title', $product->name ?: (app()->getLocale() == 'ar' ? 'المنتجات' : 'Products'))
+
+@push('studio-styles')
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-pages.css')) }}">
+@endpush
 
 @section('content')
-    <!-- BEGIN :: page header section -->
-    <section class="breadcrumb_area_two">
-        <div class="breadcrumb_inner"  style="background-color: #222d3e3d;">
-            <div class="vigo_container_two">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="page_header">
-                            <h1>المنتجات</h1>
-                        </div>
-                        <div class="breadcrumb_text">
-                            <p><a href="{{ url('/') }}">الصفحة الرئيسية</a> | <span> {{ $product->name }} </span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    @php($isAr = app()->getLocale() == 'ar')
+    <header class="editorial-hero">
+        <div class="editorial-hero__inner">
+            <a class="story-hero__back" href="{{ route($isAr ? 'front.products.list.ar' : 'front.products.list', $product->category_id ?? $category->id) }}"><span aria-hidden="true">{{ $isAr ? '→' : '←' }}</span> {{ $isAr ? 'كل المنتجات' : 'All products' }}</a>
+            <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'المنتجات' : 'PRODUCTS' }}</span>
+            <h1>{{ $product->name }}</h1>
         </div>
-    </section>
-    <!-- END :: page header section -->
+    </header>
 
-    <!-- BEGIN :: products section -->
-    <section class="ingredeint_section ingredeint2_section">
-        <div class="vigo_container_two">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="ingredient_slider_main">
-                        <div class="ingredient_slider_two">
-                            <div>
-                                <div class="ingredient-img">
-                                    <img src="{{ $product->product_image }}" alt="">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="ingredient_slider_detail">
-                        <h4 class="product_title">{{ $product->name }}</h4>
-                        <div class="product_desc woocommerce-product-details__short-description">
-                            <p>{!! $product->description !!}</p>
-                        </div>
-                        <form action="javascript:void(0);" class="product-cart" method="post">
-                            <div class="ingredient_slider_btn">
-                                <a href="{{ route('front.leads.index') }}" class="single_add_to_cart_button">
-                                    اعلن معنا
-                                </a>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
+    <section class="product-sheet" aria-label="{{ $product->name }}">
+        <figure class="product-sheet__media">
+            <img src="{{ $product->product_image }}" alt="{{ $product->name }}" loading="lazy" decoding="async">
+        </figure>
+        <div class="product-sheet__body">
+            <span class="polish-tag"><i></i>{{ $isAr ? 'تفاصيل المنتج' : 'PRODUCT DETAILS' }}</span>
+            <h2 class="product-sheet__title">{{ $product->name }}</h2>
+            <div class="product-sheet__desc">{!! $product->description !!}</div>
+            <a class="polish-btn polish-btn--solid" href="{{ url($isAr ? '/ar/Contact' : '/Contact') }}"><span>{{ $isAr ? 'اعلن معنا' : 'Advertise with us' }}</span><i aria-hidden="true">↗</i></a>
         </div>
     </section>
-    <!-- END :: products section -->
 @endsection

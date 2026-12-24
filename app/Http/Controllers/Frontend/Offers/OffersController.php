@@ -75,14 +75,21 @@ public function products($slug)
      * @param OfferProduct $product
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
      */
-    public function show($offerId)
+    public function show($productId)
 {
-    $offer = Offer::find($offerId);
-    if(!$offer){
-            return redirect('/');
-        }
-    $products = $offer->products()->paginate(10); // Adjust the pagination if needed
+    $product = OfferProduct::with('offer')->find($productId);
+    $offer = $product?->offer;
 
-    return view('frontend.offer.show', compact('offer', 'products'));
+    if (! $offer) {
+        abort(404);
+    }
+
+    // The product detail view does not exist; send visitors to the canonical
+    // service page instead of throwing "Call to undefined method products()".
+    $locale = app()->getLocale();
+    $route = $locale === 'ar' ? 'front.offer.product.index.ar' : 'front.offer.product.index';
+    $slug = $locale === 'ar' ? $offer->slug_ar : $offer->slug_en;
+
+    return redirect()->route($route, ['slug' => $slug], 301);
 }
 }

@@ -1,4 +1,6 @@
-import * as THREE from 'three';
+import * as THREE from './three-lite';
+
+window.THREE = window.THREE || THREE;
 
 /** Lightweight pointer-reactive network for the contact section. */
 export function initContactScene({ isMobile = false } = {}) {
@@ -73,16 +75,15 @@ export function initContactScene({ isMobile = false } = {}) {
   resizeObserver.observe(host);
   resize();
 
+  // The loop is scheduled only while the section is on screen and the tab is visible.
   let visible = false;
+  let running = false;
   let frame = 0;
   let priorTime = 0;
-  const visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
-  visibilityObserver.observe(host);
 
   const render = (time) => {
     frame = requestAnimationFrame(render);
-    if (!visible || document.hidden) return;
-    const dt = Math.min((time - priorTime) / 1000 || 0.016, 0.04);
+    const dt = priorTime ? Math.min((time - priorTime) / 1000, 0.04) : 0.016;
     priorTime = time;
     const limitX = width.value / 2;
     const limitY = height / 2;
@@ -127,9 +128,25 @@ export function initContactScene({ isMobile = false } = {}) {
     lineGeometry.setDrawRange(0, vertexCount);
     renderer.render(scene, camera);
   };
-  frame = requestAnimationFrame(render);
+  const update = () => {
+    const shouldRun = visible && !document.hidden;
+    if (shouldRun === running) return;
+    running = shouldRun;
+    cancelAnimationFrame(frame);
+    if (running) {
+      priorTime = 0;
+      frame = requestAnimationFrame(render);
+    }
+  };
+  const visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
+  visibilityObserver.observe(host);
+  document.addEventListener('visibilitychange', update);
 
-  window.addEventListener('pagehide', () => {
+  // A page kept in the back/forward cache comes back as is, so only tear down on discard.
+  window.addEventListener('pagehide', (event) => {
+    if (event.persisted) return;
+    running = false;
+    document.removeEventListener('visibilitychange', update);
     cancelAnimationFrame(frame);
     resizeObserver.disconnect();
     visibilityObserver.disconnect();

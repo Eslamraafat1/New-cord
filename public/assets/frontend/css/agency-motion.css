@@ -9,9 +9,8 @@
 html{scroll-behavior:auto;scroll-padding-top:110px}
 body{background:#f5f7f6}
 
-/* Keep VanillaTilt's specular pass subtle so it never becomes a white panel. */
-.js-tilt-glare{z-index:2!important;border-radius:inherit;pointer-events:none!important;mix-blend-mode:screen;}
-.js-tilt-glare-inner{border-radius:inherit;pointer-events:none!important;}
+/* Glare can obscure card text, including on pages with a cached script. */
+.js-tilt-glare,.js-tilt-glare-inner{display:none!important;pointer-events:none!important;}
 
 /* Subtle film grain texture */
 body:before{

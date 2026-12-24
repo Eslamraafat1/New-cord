@@ -2,6 +2,34 @@
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 
 <head><meta charset="utf-8">
+    {{-- One loading experience: the branded loader (partials.loader) plays once per
+         session. Later page loads hide it before first paint and arrive through a
+         cross-document View Transition instead, with no artificial delay. --}}
+    {{-- A cross-document transition the browser skips (slow arrival) rejects its promises;
+         handle them so a skipped animation is not reported as an uncaught error. --}}
+    <script>try{if(sessionStorage.getItem('cord-loaded'))document.documentElement.classList.add('cord-seen')}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){})}})</script>
+    {{-- First render (and the View Transition's "new" snapshot) waits for the page body to be parsed. --}}
+    <link rel="expect" href="#page-content" blocking="render">
+    <style>
+    @view-transition{navigation:auto}
+    .cx-header{view-transition-name:cx-header}
+    ::view-transition{background:#041b2d}
+    ::view-transition-old(root){animation:cord-vt-out .42s cubic-bezier(.65,0,.35,1) both}
+    ::view-transition-new(root){animation:cord-vt-in .72s cubic-bezier(.16,1,.3,1) .05s both}
+    ::view-transition-group(cx-header){animation-duration:.42s}
+    /* Arriving pages hold their content under a navy veil (below the header) until the
+       motion bundle has set its entrance states (html.cord-motion), so nothing shows,
+       hides, then animates in. The veil lifts by itself after 2s if scripts fail. */
+    #site::after{content:"";position:fixed;inset:0;z-index:899;background:#041b2d;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+    html.cord-seen:not(.cord-motion) #site::after{opacity:1;visibility:visible;transition:none;animation:cord-unveil .3s 2s forwards}
+    @keyframes cord-unveil{to{opacity:0;visibility:hidden}}
+    @keyframes cord-vt-out{to{opacity:0;transform:translateY(-2.5%) scale(.97)}}
+    @keyframes cord-vt-in{from{clip-path:inset(100% 0 0 0 round 28px 28px 0 0);transform:translateY(6%)}to{clip-path:inset(0 0 0 0 round 0);transform:none}}
+    .cord-nav-progress{position:fixed;inset:0 0 auto;height:2px;z-index:2147483601;pointer-events:none;opacity:0;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#c3622a,#f0a46c);box-shadow:0 0 14px rgba(240,164,108,.7)}
+    [dir=rtl] .cord-nav-progress{transform-origin:100% 50%}
+    html.is-navigating .cord-nav-progress{opacity:1;transform:scaleX(.88);transition:opacity .2s .15s,transform 7s cubic-bezier(.08,.82,.17,1) .15s}
+    @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html.is-navigating .cord-nav-progress{transform:scaleX(1);transition:opacity .2s .15s}}
+    </style>
     <!-- Meta Data -->
     <meta name="google-site-verification" content="h9JGGasHT1tcOVMjF1RkMDgN12uu8E4fljHhf9MyQ6g" />
     <meta name="msvalidate.01" content="7FFD6D183C58B08AE72F7F5FFEA68C27" />
@@ -28,33 +56,29 @@
     <!-- Fav Icon -->
     <!--<link rel="shortcut icon" type="image/png" href="{{ isset($settings['fav_image']) ? asset( $settings['fav_image']) : '' }}">-->
    <link href="https://corddigital.com/images/favicon.png" rel="icon">
-    <!-- font google -->
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/bootstrap/css/bootstrap.min.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/fontawesome/css/fontawesome-all.min.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/flaticon/css/flaticon.css') }}" type="text/css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/magnific-popup/magnific-popup.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/animate.css/css/animate.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/colornip/css/colornip.min.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/slick-carousel/css/slick.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/slick-carousel/css/slick-theme.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/material-design-icons/css/material-icons.css') }}">
-
-    <!-- Site Stylesheet -->
-   
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/all.css') }}" type="text/css">
-
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/ltr-new.css') . '?v=' . time() }}" type="text/css">
-
-   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-
+    <!-- Fonts: one request for all families used by the theme -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    @php
+        // Page-specific legacy libraries load only where their markup exists. The packages
+        // page keeps its static owl markup but studio-design.css lays it out as a stack,
+        // so it ships no carousel (and no jQuery).
+        $usesOwl = request()->routeIs('front.home', 'front.home.ar');
+        // portfolio-detail.css only styles the article (portfolio) detail pages.
+        $usesPortfolioDetail = request()->routeIs('front.article.show', 'front.article.show.ar');
+        $hasFlash = (isset($errors) && $errors->any()) || session('failed') || session('error') || session('success');
+    @endphp
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/bootstrap/css/bootstrap.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/all.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/ltr-new.css') . '?v=' . filemtime(public_path('assets/frontend/css/ltr-new.css')) }}" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    @if($hasFlash)
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css">
+    @endif
 
 @hasSection('hreflang')
     @yield('hreflang')
@@ -62,353 +86,386 @@
     @include('frontend.partials.hreflang')
 @endif
 
-<!--sda-->
-
-      <!-- mobile meta -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Google fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Heebo|Tajawal&amp;display=swap" rel="stylesheet">
-    <!-- owl carousel -->
-    <link  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
-    <link  rel="stylesheet" href=" {{ asset('assets/owl.carousel.min.css') }}">
-    <link  rel="stylesheet" href="{{ asset('assets/owl.theme.default.min.css') }}">
-  <!-- RTL CSS for Arabic -->
-  @if(app()->getLocale() == 'ar')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/rtl.css') }}" type="text/css">
-
-
+    @if($usesOwl)
+        <link rel="stylesheet" href="{{ asset('assets/owl.carousel.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/owl.theme.default.min.css') }}">
+    @endif
+    @if(app()->getLocale() == 'ar')
+        <link rel="stylesheet" href="{{ asset('assets/frontend/css/rtl.css') }}" type="text/css">
     @endif
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/creative-overrides.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-system.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/project-concierge.css') . '?v=' . filemtime(public_path('assets/frontend/css/project-concierge.css')) }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-motion.css') . '?v=' . filemtime(public_path('assets/frontend/css/agency-motion.css')) }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/agency-pages.css')) }}" type="text/css">
     @vite('resources/css/app.css')
  @stack('styles')
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-design.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-design.css')) }}" type="text/css">
+    @if($usesPortfolioDetail)
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/portfolio-detail.css') . '?v=' . filemtime(public_path('assets/frontend/css/portfolio-detail.css')) }}" type="text/css">
+    @endif
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-touches.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-touches.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-header.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-header.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/cord-forms.css') . '?v=' . filemtime(public_path('assets/frontend/css/cord-forms.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-polish.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-polish.css')) }}" type="text/css">
+    {{-- Page-scoped stylesheets that must win over studio-design.css (push from the page template). --}}
+    @stack('studio-styles')
     @include('frontend.partials.seo-meta')
     @yield('schema')
+    {{-- Module scripts are deferred: declaring the bundle here starts its download
+         with the stylesheets while it still runs after the document is parsed. --}}
+    @vite('resources/js/app.js')
 
 </head>
 
-<body id="home-version-1" class="home-version-1" data-style="default">
+<body id="home-version-1" class="home-version-1 studio-site" data-style="default">
+<a class="skip-link" href="#page-content" data-skip-link>{{ app()->getLocale() == 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content' }}</a>
+@include('frontend.partials.loader')
 
 <div id="site">
 
-<header class="site-header">
-    <div class="header-toparea site-utility">
-        <div class="site-utility__inner">
-            <a class="utility-phone" rel="nofollow" dir="ltr" href="tel:{{ $settings['phone'] ?? '-' }}">
-                <span>{{ app()->getLocale() == 'ar' ? 'الهاتف ' : 'Phone' }} :</span>
-                <strong>{{ $settings['phone'] ?? '-' }}</strong>
+@php
+    $hdrAr = app()->getLocale() == 'ar';
+@endphp
+<header class="cx-header" data-cx-header>
+    {{-- Utility strip: live studio clocks (updated by touches.js via data-omap-*), phone,
+         sister sites, partner badge and the trigger for the site-wide search palette. --}}
+    <div class="cx-strip" data-cx-strip>
+        <div class="cx-strip__inner">
+            <div class="cx-strip__clocks" aria-hidden="true">
+                <span class="cx-clock" data-omap-sky="Africa/Cairo"><i class="cx-clock__live"></i><span class="cx-clock__city">{{ $hdrAr ? 'القاهرة' : 'CAIRO' }}</span><i class="cx-clock__sky"></i><b dir="ltr" data-omap-clock="Africa/Cairo" data-format="short">--:--</b></span>
+                <span class="cx-clock__wire"><i></i></span>
+                <span class="cx-clock" data-omap-sky="America/New_York"><span class="cx-clock__city">{{ $hdrAr ? 'نيويورك' : 'NEW YORK' }}</span><i class="cx-clock__sky"></i><b dir="ltr" data-omap-clock="America/New_York" data-format="short">--:--</b></span>
+            </div>
+            <a class="cx-strip__phone" rel="nofollow" href="tel:{{ $settings['phone'] ?? '-' }}">
+                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                <span class="sr-only">{{ $hdrAr ? 'الهاتف' : 'Phone' }}</span>
+                <strong dir="ltr">{{ $settings['phone'] ?? '-' }}</strong>
             </a>
-            <div class="utility-links">
-                <a target="_blank" rel="nofollow" href="https://art.corddigital.com/cord-art/public/">{{ __('Our Art Samples') }}</a>
+            <div class="cx-strip__links">
+                <a target="_blank" rel="nofollow" href="https://art.corddigital.com/cord-art/public/">{{ $hdrAr ? 'نماذج أعمالنا الفنية' : __('Our Art Samples') }} <span aria-hidden="true">↗</span></a>
                 <a target="_blank" rel="nofollow" href="https://cordiana-sys.com/">Cordiana System <span aria-hidden="true">↗</span></a>
             </div>
-            <form id="mc-form" class="site-search" action="{{ route('search') }}" method="POST" role="search">
-                @csrf
-                <input type="text" name="q" pattern="[^'\x22]+" required id="mc-email" placeholder="{{ app()->getLocale() == 'ar' ? ' ابحث' : 'Search' }}" aria-label="{{ app()->getLocale() == 'ar' ? ' ابحث' : 'Search' }}">
-                <button type="submit" name="subscribe" value="{{ app()->getLocale() == 'ar' ? ' ابحث' : 'Search' }}" aria-label="{{ app()->getLocale() == 'ar' ? ' ابحث' : 'Search' }}"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-            </form>
+            <button type="button" class="cx-strip__find" data-cx-find aria-haspopup="dialog" aria-controls="cx-finder" aria-keyshortcuts="/" aria-label="{{ $hdrAr ? 'ابحث في الموقع' : 'Search the site' }}" data-try="{{ $hdrAr ? 'جرّب «{q}»' : 'Try “{q}”' }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+                <span class="cx-strip__find-text" aria-hidden="true">{{ $hdrAr ? 'ابحث في الموقع…' : 'Search the site…' }}</span>
+                <kbd aria-hidden="true">/</kbd>
+            </button>
+            <span class="cx-strip__partner"><img src="https://corddigital.com/images/google-partner2.png" width="100" height="100" class="site-partner-ribbon" id="prntnr" alt="{{ $hdrAr ? 'شريك جوجل' : 'Google Partner' }}" loading="lazy" decoding="async"></span>
         </div>
     </div>
 
-    <nav class="site-dock" aria-label="{{ app()->getLocale() == 'ar' ? 'التنقل الرئيسي' : 'Main navigation' }}">
-        <a class="site-dock__brand" href="{{ url('/') }}" aria-label="{{ __('Cord Digital Logo cord') }}">
-            <img src="{{ isset($settings['logo_image']) ? asset( $settings['logo_image']) : '' }}" class="lazyload" alt="{{ __('Cord Digital Logo cord') }}">
+    <div class="cx-bar" data-cx-bar>
+        <a class="cx-brand" href="{{ route($hdrAr ? 'front.home.ar' : 'front.home') }}" aria-label="{{ __('Cord Digital Logo cord') }}">
+            <img src="{{ isset($settings['logo_image']) ? asset($settings['logo_image']) : '' }}" alt="{{ __('Cord Digital Logo cord') }}" width="150" height="40" decoding="async">
         </a>
-        <button class="site-dock__toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="{{ __('Toggle navigation') }}"><span></span><span></span></button>
 
-        <div class="site-dock__content" id="site-navigation">
-            <a class="dock-link" href="{{ route(app()->getLocale() == 'en' ? 'front.home' : 'front.home.ar') }}">{{ app()->getLocale() == 'ar' ? 'الرئيسية' : 'Home' }}</a>
+        <nav class="cx-nav" id="site-navigation" aria-label="{{ $hdrAr ? 'التنقل الرئيسي' : 'Main navigation' }}" data-cx-nav>
+            <div class="cx-nav__list">
+                <a class="cx-link" href="{{ route(app()->getLocale() == 'en' ? 'front.home' : 'front.home.ar') }}" style="--n: 0">
+                    <b class="cx-num" aria-hidden="true">01</b><span class="cx-roll" data-text="{{ $hdrAr ? 'الرئيسية' : 'Home' }}">{{ $hdrAr ? 'الرئيسية' : 'Home' }}</span>
+                </a>
 
-            <details class="dock-menu">
-                <summary>{{ app()->getLocale() == 'ar' ? 'الشركة' : 'Company' }} <i class="fas fa-angle-down" aria-hidden="true"></i></summary>
-                <div class="dock-menu__panel">
-                    <a href="{{ route(app()->getLocale() == 'ar' ? 'front.about_us.page.ar' : 'front.about_us.page') }}">{{ app()->getLocale() == 'ar' ? ' عن الشركة' : 'About ' }}</a>
-                    <a href="{{ route(app()->getLocale() == 'ar' ? 'front.partner.page.ar' : 'front.partner.page') }}">{{ app()->getLocale() == 'ar' ? 'الإدارة' : 'Top Management' }}</a>
-                    <a href="{{ route(app()->getLocale() == 'ar' ? 'case.study.ar' : 'case.study') }}">{{ app()->getLocale() == 'ar' ? 'دراسات الحالة' : 'Case Studies' }}</a>
-                    <a href="{{ route(app()->getLocale() == 'ar' ? 'front.methodology.page.ar' : 'front.methodology.page.en') }}">{{ app()->getLocale() == 'ar' ? 'منهجية' : 'Methodology' }}</a>
+                <div class="cx-item" style="--n: 1">
+                    <button class="cx-trigger" type="button" aria-expanded="false">
+                        <b class="cx-num" aria-hidden="true">02</b><span class="cx-roll" data-text="{{ $hdrAr ? 'الشركة' : 'Company' }}">{{ $hdrAr ? 'الشركة' : 'Company' }}</span><i class="cx-caret" aria-hidden="true"></i>
+                    </button>
+                    <div class="cx-panel" data-label="{{ $hdrAr ? 'الشركة' : 'Company' }}" data-cx-group="company">
+                        <div class="cx-panel__grid">
+                            <a href="{{ route($hdrAr ? 'front.about_us.page.ar' : 'front.about_us.page') }}"><b>01</b>{{ $hdrAr ? 'عن الشركة' : 'About' }}<i aria-hidden="true">↗</i></a>
+                            <a href="{{ route($hdrAr ? 'front.partner.page.ar' : 'front.partner.page') }}"><b>02</b>{{ $hdrAr ? 'الإدارة' : 'Top Management' }}<i aria-hidden="true">↗</i></a>
+                            <a href="{{ route($hdrAr ? 'case.study.ar' : 'case.study') }}"><b>03</b>{{ $hdrAr ? 'دراسات الحالة' : 'Case Studies' }}<i aria-hidden="true">↗</i></a>
+                            <a href="{{ route($hdrAr ? 'front.methodology.page.ar' : 'front.methodology.page.en') }}"><b>04</b>{{ $hdrAr ? 'منهجية' : 'Methodology' }}<i aria-hidden="true">↗</i></a>
+                        </div>
+                    </div>
                 </div>
-            </details>
 
-            <details class="dock-menu">
-                <summary>{{ app()->getLocale() == 'ar' ? 'خدمات' : 'Services' }} <i class="fas fa-angle-down" aria-hidden="true"></i></summary>
-                <div class="dock-menu__panel">
-                    @foreach($offers as $offer)
-                        <a href="{{ route(app()->getLocale() === 'ar' ? 'front.offer.product.index.ar' : 'front.offer.product.index', ['slug' => $offer->slug]) }}">{{ app()->getLocale() === 'ar' ? $offer->name_ar : $offer->name_en }}</a>
-                    @endforeach
+                <div class="cx-item" style="--n: 2">
+                    <button class="cx-trigger" type="button" aria-expanded="false">
+                        <b class="cx-num" aria-hidden="true">03</b><span class="cx-roll" data-text="{{ $hdrAr ? 'خدمات' : 'Services' }}">{{ $hdrAr ? 'خدمات' : 'Services' }}</span><i class="cx-caret" aria-hidden="true"></i>
+                    </button>
+                    <div class="cx-panel cx-panel--wide" data-label="{{ $hdrAr ? 'خدمات' : 'Services' }}" data-cx-group="services">
+                        <div class="cx-panel__grid">
+                            @foreach($offers as $offer)
+                                <a href="{{ route(app()->getLocale() === 'ar' ? 'front.offer.product.index.ar' : 'front.offer.product.index', ['slug' => $offer->slug]) }}"><b>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</b>{{ app()->getLocale() === 'ar' ? $offer->name_ar : $offer->name_en }}<i aria-hidden="true">↗</i></a>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
-            </details>
 
-            <details class="dock-menu">
-                <summary>{{ app()->getLocale() == 'ar' ? 'الأخبار' : 'News' }} <i class="fas fa-angle-down" aria-hidden="true"></i></summary>
-                <div class="dock-menu__panel">
-                    <a href="{{ route(app()->getLocale() == 'ar' ? 'front.news.index.ar' : 'front.news.index') }}">{{ app()->getLocale() == 'ar' ? 'اخبار كورد' : 'Our News' }}</a>
-                    <a href="{{ route(app()->getLocale() == 'ar' ? 'front.marketing_news.index.ar' : 'front.marketing_news.index') }}">{{ app()->getLocale() == 'ar' ? 'اخبار التسويق' : 'Marketing News' }}</a>
+                <div class="cx-item" style="--n: 3">
+                    <button class="cx-trigger" type="button" aria-expanded="false">
+                        <b class="cx-num" aria-hidden="true">04</b><span class="cx-roll" data-text="{{ $hdrAr ? 'الأخبار' : 'News' }}">{{ $hdrAr ? 'الأخبار' : 'News' }}</span><i class="cx-caret" aria-hidden="true"></i>
+                    </button>
+                    <div class="cx-panel" data-label="{{ $hdrAr ? 'الأخبار' : 'News' }}" data-cx-group="news">
+                        <div class="cx-panel__grid">
+                            <a href="{{ route($hdrAr ? 'front.news.index.ar' : 'front.news.index') }}"><b>01</b>{{ $hdrAr ? 'اخبار كورد' : 'Our News' }}<i aria-hidden="true">↗</i></a>
+                            <a href="{{ route($hdrAr ? 'front.marketing_news.index.ar' : 'front.marketing_news.index') }}"><b>02</b>{{ $hdrAr ? 'اخبار التسويق' : 'Marketing News' }}<i aria-hidden="true">↗</i></a>
+                        </div>
+                    </div>
                 </div>
-            </details>
 
-            <details class="dock-menu">
-                <summary>{{ app()->getLocale() == 'ar' ? 'سابقة الأعمال' : 'Portfolio' }} <i class="fas fa-angle-down" aria-hidden="true"></i></summary>
-                <div class="dock-menu__panel">
-                    @foreach($categories as $category)
-                        <a href="{{ app()->getLocale() == 'ar' ? route('category.show.ar', $category->slug_ar ?: $category->id) : route('category.show', $category->slug_en) }}">{{ app()->getLocale() == 'ar' ? $category->name_ar : $category->name_en }}</a>
-                    @endforeach
+                <div class="cx-item" style="--n: 4">
+                    <button class="cx-trigger" type="button" aria-expanded="false">
+                        <b class="cx-num" aria-hidden="true">05</b><span class="cx-roll" data-text="{{ $hdrAr ? 'سابقة الأعمال' : 'Portfolio' }}">{{ $hdrAr ? 'سابقة الأعمال' : 'Portfolio' }}</span><i class="cx-caret" aria-hidden="true"></i>
+                    </button>
+                    <div class="cx-panel cx-panel--wide" data-label="{{ $hdrAr ? 'سابقة الأعمال' : 'Portfolio' }}" data-cx-group="work">
+                        <div class="cx-panel__grid">
+                            @foreach($categories as $category)
+                                <a href="{{ $hdrAr ? route('category.show.ar', $category->slug_ar ?: $category->id) : route('category.show', $category->slug_en) }}"><b>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</b>{{ $hdrAr ? $category->name_ar : $category->name_en }}<i aria-hidden="true">↗</i></a>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
-            </details>
+            </div>
 
-            <a class="dock-link dock-link--contact" href="{{ route(app()->getLocale() == 'ar' ? 'front.contact.us.page.ar' : 'front.contact.us.page') }}">{{ app()->getLocale() == 'ar' ? ' اتصل بنا' : 'Contact Us' }} <span aria-hidden="true">↗</span></a>
-            <a id="language-toggle" class="dock-language" href="@hasSection('language-toggle-url')@yield('language-toggle-url')@else{{ Request::is('ar/Services/*') || Request::is('Services/*') ? (app()->getLocale() == 'ar' ? route('front.offer.product.index', ['slug' => $offer->slug_en]) : route('front.offer.product.index.ar', ['slug' => $offer->slug_ar])) : (app()->getLocale() == 'ar' ? url(substr(Request::path(), 3)) : url('ar/' . Request::path())) }}@endif">{{ app()->getLocale() == 'ar' ? 'English' : 'عربي' }}</a>
+            <div class="cx-nav__foot">
+                <a class="cx-nav__phone" rel="nofollow" dir="ltr" href="tel:{{ $settings['phone'] ?? '-' }}">{{ $settings['phone'] ?? '-' }}</a>
+                <a target="_blank" rel="nofollow" href="https://art.corddigital.com/cord-art/public/">{{ $hdrAr ? 'نماذج أعمالنا الفنية' : __('Our Art Samples') }} <span aria-hidden="true">↗</span></a>
+                <a target="_blank" rel="nofollow" href="https://cordiana-sys.com/"><bdi>Cordiana System</bdi> <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+
+        <div class="cx-actions">
+            <button class="cx-find" type="button" data-cx-find aria-haspopup="dialog" aria-controls="cx-finder" aria-keyshortcuts="/" aria-label="{{ $hdrAr ? 'ابحث في الموقع' : 'Search the site' }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+            </button>
+            <a id="language-toggle" class="cx-lang" hreflang="{{ $hdrAr ? 'en' : 'ar' }}" title="{{ $hdrAr ? 'English' : 'عربي' }}" href="@hasSection('language-toggle-url'){!! trim($__env->yieldContent('language-toggle-url')) !!}@else{{ \App\Support\LocaleUrl::alternate() }}@endif"><span>{{ $hdrAr ? 'EN' : 'ع' }}</span></a>
+            <a class="cx-cta magnetic-link" href="{{ route($hdrAr ? 'front.contact.us.page.ar' : 'front.contact.us.page') }}">
+                <span class="cx-roll" data-text="{{ $hdrAr ? 'اتصل بنا' : 'Contact Us' }}">{{ $hdrAr ? 'اتصل بنا' : 'Contact Us' }}</span>
+                <i class="cx-cta__arrow" aria-hidden="true">↗</i>
+            </a>
+            <button class="cx-burger" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="{{ __('Toggle navigation') }}" data-cx-burger><span></span><span></span></button>
         </div>
-    </nav>
-    <img src="https://corddigital.com/images/google-partner2.png" width="100" height="100" class="site-partner-ribbon" id="prntnr" alt="g.f-partner">
+    </div>
+
+    {{-- Site search palette (resources/js/animations/headerSearch.js): instant results over the
+         site's own pages, plus a full-text news & articles search through the form below.
+         Opened from [data-cx-find] triggers or the "/" key; rendered in the top layer. --}}
+    @php
+        $finderT = fn (string $en, string $ar) => $hdrAr ? $ar : $en;
+        $finderAction = $hdrAr && \Illuminate\Support\Facades\Route::has('search.ar') ? route('search.ar') : route('search');
+        $finderI18n = [
+            'all' => $finderT('All', 'الكل'),
+            'groups' => [
+                'quick' => $finderT('Jump to', 'انتقل إلى'),
+                'recent' => $finderT('Recent searches', 'عمليات بحث سابقة'),
+                'services' => $finderT('Services', 'الخدمات'),
+                'work' => $finderT('Portfolio', 'سابقة الأعمال'),
+                'company' => $finderT('Company', 'الشركة'),
+                'news' => $finderT('News', 'الأخبار'),
+                'pages' => $finderT('Pages', 'الصفحات'),
+                'contact' => $finderT('Get in touch', 'تواصل معنا'),
+                'elsewhere' => $finderT('Elsewhere', 'مواقع أخرى'),
+                'articles' => $finderT('News & articles', 'الأخبار والمقالات'),
+            ],
+            'clear' => $finderT('Clear', 'مسح'),
+            'searchNews' => $finderT('Search news & articles for “{q}”', 'ابحث في الأخبار والمقالات عن «{q}»'),
+            'searchNewsHint' => $finderT('Across Cord News and Marketing News', 'في أخبار كورد وأخبار التسويق'),
+            'searching' => $finderT('Searching…', 'جارٍ البحث…'),
+            'noMatch' => $finderT('No pages match “{q}”', 'لا توجد صفحات تطابق «{q}»'),
+            'external' => $finderT('Opens in a new tab', 'يفتح في نافذة جديدة'),
+            'here' => $finderT('You are here', 'أنت هنا'),
+            'call' => $finderT('Call', 'اتصل'),
+            'idle' => $finderT('Type to search, or jump straight in', 'اكتب للبحث أو انتقل مباشرة'),
+            'one' => $finderT('1 result', 'نتيجة واحدة'),
+            'two' => $finderT('2 results', 'نتيجتان'),
+            'few' => $finderT('{n} results', '{n} نتائج'),
+            'many' => $finderT('{n} results', '{n} نتيجة'),
+            'zero' => $finderT('No results', 'لا نتائج'),
+            'echo' => $finderT('Search', 'ابحث'),
+        ];
+    @endphp
+    <dialog class="cx-finder" id="cx-finder" aria-labelledby="cx-finder-title" data-cx-finder>
+        <div class="cx-finder__scrim" data-finder-close></div>
+        <div class="cx-finder__panel" data-finder-panel>
+            <p class="sr-only" id="cx-finder-title">{{ $finderT('Search Cord Digital', 'البحث في كورد ديجيتال') }}</p>
+            <form id="mc-form" class="cx-finder__form" action="{{ $finderAction }}" method="POST" role="search">
+                @csrf
+                <svg class="cx-finder__glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+                <input type="text" name="q" pattern="[^'\x22]+" required id="mc-email" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                       role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="cx-finder-list" aria-describedby="cx-finder-status"
+                       placeholder="{{ $finderT('Search pages, services, work…', 'ابحث عن صفحة أو خدمة…') }}" aria-label="{{ $finderT('Search', 'ابحث') }}">
+                <button type="submit" class="sr-only" name="subscribe" value="{{ $finderT('Search', 'ابحث') }}" tabindex="-1">{{ $finderT('Search', 'ابحث') }}</button>
+                <button type="button" class="cx-finder__close" data-finder-close aria-label="{{ $finderT('Close search', 'إغلاق البحث') }}"><kbd>Esc</kbd><span>{{ $finderT('Cancel', 'إلغاء') }}</span></button>
+            </form>
+            <div class="cx-finder__chips" role="group" aria-label="{{ $finderT('Filter results', 'تصفية النتائج') }}" data-finder-chips></div>
+            <div class="cx-finder__body" data-finder-body data-lenis-prevent>
+                <span class="cx-finder__hl" aria-hidden="true" data-finder-hl></span>
+                <div class="cx-finder__list" id="cx-finder-list" role="listbox" aria-label="{{ $finderT('Results', 'النتائج') }}" data-finder-list></div>
+            </div>
+            <div class="cx-finder__foot">
+                <span class="cx-finder__keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> {{ $finderT('to navigate', 'للتنقل') }} <kbd>↵</kbd> {{ $finderT('to open', 'للفتح') }} <kbd>Esc</kbd> {{ $finderT('to close', 'للإغلاق') }}</span>
+                <p class="cx-finder__status" id="cx-finder-status" role="status" aria-live="polite" data-finder-status></p>
+            </div>
+            <span class="cx-finder__echo" aria-hidden="true" data-finder-echo>{{ $finderT('Search', 'ابحث') }}</span>
+        </div>
+        <script type="application/json" data-finder-i18n>@json($finderI18n)</script>
+    </dialog>
 </header>
 
 
     <!-- END :: navbar menu -->
 
-    <div id="page-content">
+    <div id="page-content" tabindex="-1">
         @yield('content')
     </div>
 
     @include('frontend.partials.site-footer')
     <style>
-    /* ask-form layout fix (popup "اطلب الآن") */
-    .ask-form form {
-        left: 50% !important;
-        right: auto !important;
-        margin: 0 !important;
-        transform: translateX(-50%) !important;
-        width: 90%;
-        max-width: 760px;
-        max-height: 80vh;
-        overflow-y: auto;
-        padding-bottom: 10px;
-    }
-    .ask-form form .form-group {
-        margin-bottom: 12px;
-    }
-    .ask-form .btn {
-        width: 100%;
-    }
-    @media only screen and (max-width: 768px) {
-        .ask-form form {
-            width: 92%;
-            top: 6%;
-            max-height: 86vh;
-        }
-        .ask-close i {
-            margin: 10px 0 0 15px;
-            font-size: 26px;
-        }
+    /* .btn:hover (ltr-new.css / rtl.css) plays "jello"; keyframes kept from the dropped animate.css. */
+    @keyframes jello {
+        from, 11.1%, to { transform: translate3d(0, 0, 0); }
+        22.2% { transform: skewX(-12.5deg) skewY(-12.5deg); }
+        33.3% { transform: skewX(6.25deg) skewY(6.25deg); }
+        44.4% { transform: skewX(-3.125deg) skewY(-3.125deg); }
+        55.5% { transform: skewX(1.5625deg) skewY(1.5625deg); }
+        66.6% { transform: skewX(-.78125deg) skewY(-.78125deg); }
+        77.7% { transform: skewX(.390625deg) skewY(.390625deg); }
+        88.8% { transform: skewX(-.1953125deg) skewY(-.1953125deg); }
     }
 </style>
 
-<div class="ask-form none">
-        <div class="ask-close text-left">
-            <i class="fas fa-times"></i>
+    {{-- Quick contact: Messenger / WhatsApp links slide open above the toggle. --}}
+    <div class="chat">
+        <div id="show" class="full-chat">
+            <a href="https://m.me/corddigital" target="_blank" class="btn-share social-item-1 messenger" rel="noopener noreferrer nofollow" aria-label="{{ $hdrAr ? 'راسلنا على ماسنجر' : 'Message us on Messenger' }}">
+                <i class="fab fa-facebook-messenger new-icon-3 messenger" aria-hidden="true"></i>
+            </a>
+            <a href="https://wa.me/{{ $settings['whatsapp'] ?? '-' }}" style="text-decoration: none;" target="_blank" class="btn-share social-item-2 whatsapp" rel="noopener noreferrer nofollow" aria-label="{{ $hdrAr ? 'راسلنا على واتساب' : 'Message us on WhatsApp' }}">
+                <i class="fab fa-whatsapp new-icon-6" aria-hidden="true"></i>
+            </a>
         </div>
-
-        <form method="POST" action="{{ route(app()->getLocale() === 'ar' ? 'front.contact.us.store.ar' : 'front.contact.us.store') }}" accept-charset="UTF-8" class="row">
-            @csrf
-
-            <div class="messages"> </div>
-
-            <div class="form-group col-md-6">
-                <input id="form_name" type="text" name="name" class="form-control" value="{{ old('name') }}" placeholder="{{ app()->getLocale() === 'ar' ? 'الاسم' : 'Name' }}" required="required" maxlength="50" data-error="Name is required.">
-                <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="form-group col-md-6">
-                <input id="form_email" type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="@lang('system.email')" required="required" maxlength="150" data-error="Valid email is required.">
-                <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="form-group col-md-6">
-                <input id="form_phone" type="tel" name="phone" class="form-control" value="{{ old('phone') }}" placeholder="{{ app()->getLocale() === 'ar' ? 'الهاتف' : 'Phone' }}" required="required" maxlength="25" data-error="Phone is required">
-                <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="form-group col-md-6">
-                <select name="subject" required class="custom-select">
-                    <option value="" selected>{{ app()->getLocale() === 'ar' ? 'اختار الخدمة' : 'Select a service' }}</option>
-                    @foreach($offers as $offer)
-                        <option value="{{ app()->getLocale() === 'ar' ? $offer->name_ar : $offer->name_en }}" {{ old('subject') === (app()->getLocale() === 'ar' ? $offer->name_ar : $offer->name_en) ? 'selected' : '' }}>{{ app()->getLocale() === 'ar' ? $offer->name_ar : $offer->name_en }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="form-group col-md-12">
-                <textarea id="form_message" name="message" class="form-control" placeholder="{{ app()->getLocale() === 'ar' ? 'الرسالة' : 'Message' }}" rows="4" required="required" data-error="Please, leave us a message.">{{ old('message') }}</textarea>
-                <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="col-md-12">
-                <button type="submit" class="btn btn-theme btn-radius"><span>{{ app()->getLocale() === 'ar' ? 'ارسل' : 'Send' }}</span></button>
-            </div>
-        </form>
-
+        <button type="button" class="text-white icon-chat-master rounded-circle" id="chat" aria-expanded="false" aria-controls="show" aria-label="{{ $hdrAr ? 'تواصل معنا عبر ماسنجر أو واتساب' : 'Chat with us on Messenger or WhatsApp' }}"><i class="fas fa-comments" aria-hidden="true"></i></button>
     </div>
-
-   <div class="chat" >
-       <div id="show" class="full-chat">
-           <a href="https://m.me/corddigital" target="_bkank" class="btn-share social-item-1 messenger" rel="noopener noreferrer nofollow">
-             <i class="fab fa-facebook-messenger new-icon-3 messenger"></i>
-            </a>
-            
-            <a href="https://wa.me/{{ $settings['whatsapp'] ?? '-' }}" style="text-decoration: none;" target="_blank" class="btn-share social-item-2 whatsapp" rel="noopener noreferrer nofollow">
-                <i class="fab fa-whatsapp new-icon-6"></i>
-            </a>
-       </div>
-        <i class="fas fa-comments new-icon-3 text-white icon-chat-master rounded-circle" id="chat"></i>
-    </div>
-
-
-
-    {{--<a href="#top" class="to-top"><img class="lazyload" src="https://corddigital.com/images/top.png" alt="Cord Digital"></a>
-
-    <!-- back to top -->
-    <a href="#" class="backtotop">
-    <i class="fas fa-angle-double-up pt-2"></i>
-</a>--}}
-    <!-- back to top -->
 </div>
 <!-- /#site -->
 
-<!-- Dependency Scripts -->
-<script src="{{ asset('assets/frontend/dependencies/jquery/jquery.min.js') }}"></script>
-<script>
-$(document).ready(function(){
-  $("#chat").click(function(){
-    $("#show").animate({
-      height: 'toggle'
-    });
-  });
-});
-</script>
+@include('frontend.partials.project-concierge')
 
-<script src="{{ asset('assets/frontend/dependencies/popper.js/popper.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/bootstrap/js/bootstrap.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/magnific-popup/js/jquery.magnific-popup.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/isotope-layout/js/isotope.pkgd.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/slick-carousel/js/slick.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/imagesloaded/js/imagesloaded.pkgd.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/colornip/colornip.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/jquery.countdown/js/jquery.countdown.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/gmap3/gmap3.min.js') }}"></script>
-<script src="{{ asset('assets/frontend/dependencies/headroom/js/headroom.js') }}"></script>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBsBrMPsyNtpwKXPPpG54XwJXnyobfMAIc"></script>
-
-<!-- Site Scripts -->
-<!-- start animation -->
-<script src="https://unpkg.com/scrollreveal"></script>
-<script>
-    ScrollReveal().reveal('.widget_desc , .widget_logo , .widget_social , .pasicc ',{ origin: 'bottom' , delay: 500  });
-</script>
-<!-- end animation -->
-
-<script src="{{ asset('assets/frontend/js/middle.js') }}"></script>
-<script src="{{ asset('assets/frontend/js/app.js') . '?v=' . filemtime(public_path('assets/frontend/js/app.js')) }}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-<!--<script src="{{asset('assets/frontend/dependencies/owl.carousel/js/owl.carousel.min.js')}}"></script>-->
-
-<script src="{{ asset('assets/owl.carousel.min.js') }}"></script>
-
-  <script>
-        $(document).ready(function(){(function($){$.fn.countTo=function(options){options=options||{};return $(this).each(function(){var settings=$.extend({},$.fn.countTo.defaults,{from:$(this).data('from'),to:$(this).data('to'),speed:$(this).data('speed'),refreshInterval:$(this).data('refresh-interval'),decimals:$(this).data('decimals')},options);var loops=Math.ceil(settings.speed/settings.refreshInterval),increment=(settings.to-settings.from)/loops;var self=this,$self=$(this),loopCount=0,value=settings.from,data=$self.data('countTo')||{};$self.data('countTo',data);if(data.interval){clearInterval(data.interval)}
-        data.interval=setInterval(updateTimer,settings.refreshInterval);render(value);function updateTimer(){value+=increment;loopCount++;render(value);if(typeof(settings.onUpdate)=='function'){settings.onUpdate.call(self,value)}
-        if(loopCount>=loops){$self.removeData('countTo');clearInterval(data.interval);value=settings.to;if(typeof(settings.onComplete)=='function'){settings.onComplete.call(self,value)}}}
-        function render(value){var formattedValue=settings.formatter.call(self,value,settings);$self.html(formattedValue)}})};$.fn.countTo.defaults={from:0,to:0,speed:1000,refreshInterval:100,decimals:0,formatter:formatter,onUpdate:null,onComplete:null};function formatter(value,settings){return value.toFixed(settings.decimals)}}(jQuery));jQuery(function($){$('.count-number').data('countToOptions',{formatter:function(value,options){return value.toFixed(options.decimals).replace(/\B(?=(?:\d{3})+(?!\d))/g,',')}});$('.count-number').each(count);function count(options){var $this=$(this);options=$.extend({},options||{},$this.data('countToOptions')||{});$this.countTo(options)}});jQuery(function($){$(".social-open-menu").click(function(){$("#social-share.popsOpen.minDetOpen .social-itens").toggleClass("hidden");$("#social-share.popsOpen.minDetOpen .social-itens").toggleClass("open");$(".social-itens").toggleClass("open");$(".social-itens").toggleClass("hidden");$("#social-share").toggleClass("popsOpen");$("#social-share").removeClass("minDetOpen")});$(".expandDetails").click(function(){$("#social-share").addClass("minDetOpen");$(".social-itens").removeClass("open");$(".social-itens").addClass("hidden")});$("#social-share .minidetails button").click(function(){$("#social-share").removeClass("minDetOpen");$(".social-itens").toggleClass("open");$(".social-itens").toggleClass("hidden")})});$('.gallery-carousel').owlCarousel({loop:!0,margin:0,items:4,nav:!0,navText:["<i class='fas fa-arrow-left'></i>","<i class='fas fa-arrow-right'></i>"],dots:!1,responsive:{0:{items:1},600:{items:1},1000:{items:4}}});$(".ask-form").click(function(e){if($(e.target).closest(".ask-form form").length===0){$(".ask-form").addClass("none")}});$(".ask-us").click(function(e){$(".ask-form").toggleClass("none")});jQuery(function($){$('.gallery-carousel .item img').click(function(){var imgSrc=$(this).attr('src');$('.img-src').attr("src",imgSrc);$('.popup-overlay').toggleClass('none');$('.popup-overlay').addClass('animated fadeInDown');$('.img-src').addClass('animated zoomIn delay-1s')})});jQuery(function($){$('.popup-overlay').click(function(){$('.popup-overlay').toggleClass('none')})});if($("#lazy-img").length&&typeof Waypoint!=='undefined'){var waypoint=new Waypoint({element:document.getElementById('lazy-img'),handler:function(){var imgEl=document.getElementsByTagName("img");for(var i=0;i<imgEl.length;i++){if(imgEl[i].getAttribute("data-src")){imgEl[i].setAttribute("src",imgEl[i].getAttribute("data-src"));imgEl[i].removeAttribute("data-src")}}},offset:'50%'})}
-        $(".filter-btn").click(function(){var value=$(this).attr("data-filter");if(value=="all"){$(".filter").removeClass("hide")}
-        else{$(".filter").not("."+value).addClass("hide");$(".filter").filter("."+value).removeClass("hide")}
-        $("ul .filter-btn").click(function(){$(this).addClass("active").siblings().removeClass("active")})});document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){var href=this.getAttribute('href');if(!href||href==='#')return;var target=document.querySelector(href);if(!target)return;e.preventDefault();target.scrollIntoView({behavior:'smooth'})})});if($('.to-top').length){var scrollTrigger=100,backToTop=function(){var scrollTop=$(window).scrollTop();if(scrollTop>scrollTrigger){$('.to-top').addClass('show')}else{$('.to-top').removeClass('show')}};backToTop();$(window).on('scroll',function(){backToTop()});$('.to-top').on('click',function(e){e.preventDefault();$('html,body').animate({scrollTop:0},1000)})}})
+{{-- Legacy jQuery stack: only the owl carousels (home hero, packages) and toastr
+     flash messages still need it, so other pages ship no jQuery at all.
+     New code must stay framework-free. --}}
+@if($usesOwl || $hasFlash)
+    <script src="{{ asset('assets/frontend/dependencies/jquery/jquery.min.js') }}"></script>
+@endif
+@if($usesOwl)
+    <script src="{{ asset('assets/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('assets/main.js') . '?v=' . filemtime(public_path('assets/main.js')) }}"></script>
+@endif
+@if($hasFlash)
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"></script>
+    <script>
+        @if($errors->any())
+            toastr.error(@json(__('messages.have_some_errors')));
+        @endif
+        @if(session('failed') || session('error'))
+            toastr.error(@json(session('failed') ?: session('error')));
+        @endif
+        @if(session('success'))
+            toastr.success(@json(session('success')));
+        @endif
     </script>
-<script>
-    @if($errors->any())
-        toastr.error('@lang('messages.have_some_errors')')
-    @endif
-
-    @if(\Session::has('failed') || \Session::has('error'))
-        toastr.error('{{ \Session::has('failed') ? \Session::get('failed') : \Session::get('error') }}')
-    @endif
-
-    @if(\Session::has('success'))
-        toastr.success('{{ \Session::get('success') }}')
-    @endif
-</script>
+@endif
 
 <script>
-  $(document).ready(function () {
-    // Toggle the visibility of social items on button click
-    $('.social-open-menu .btn-share').click(function () {
-        $('.social-itens').toggle();
-    });
-});
+    (function () {
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Messenger / WhatsApp quick links slide open above the chat button.
+        var chat = document.getElementById('chat'), links = document.getElementById('show'), open = false;
+        if (chat && links) chat.addEventListener('click', function () {
+            open = !open;
+            chat.setAttribute('aria-expanded', String(open));
+            links.getAnimations().forEach(function (a) { a.cancel(); });
+            links.style.display = 'block';
+            var h = links.scrollHeight + 'px';
+            links.style.overflow = 'hidden';
+            links.animate({ height: open ? ['0px', h] : [h, '0px'] }, { duration: reduced ? 0 : 400, easing: 'ease-in-out' })
+                .onfinish = function () { links.style.overflow = ''; if (!open) links.style.display = ''; };
+        });
+
+        // Native lazy loading for legacy data-src images (replaces lazysizes and its
+        // document-wide MutationObserver). The browser fetches on-screen lazy images
+        // as soon as it lays the page out; only the first one (the home hero slide)
+        // is fetched eagerly. Nothing is measured, so parsing never forces a layout.
+        document.querySelectorAll('img.lazyload[data-src]').forEach(function (img, i) {
+            img.loading = i ? 'lazy' : 'eager';
+            if (!i) img.fetchPriority = 'high';
+            img.decoding = 'async';
+            img.src = img.getAttribute('data-src');
+            img.classList.remove('lazyload');
+        });
+    })();
 </script>
 
+@php
+    $locale = app()->getLocale();
+    $webmcp = [
+        'services' => [
+            'en' => route('front.product_categories.list'),
+            'ar' => route('front.product_categories.list.ar'),
+        ],
+        'articles' => [
+            'en' => route('front.articles.index'),
+            'ar' => route('front.articles.index.ar'),
+        ],
+        'caseStudies' => [
+            'en' => route('case.study'),
+            'ar' => route('case.study.ar'),
+        ],
+        'contact' => [
+            'en' => route('front.contact.us.page'),
+            'ar' => route('front.contact.us.page.ar'),
+        ],
+    ];
+    $cordSite = [
+        'locale' => $locale,
+        'urls' => [
+            'home' => $locale === 'ar' ? route('front.home.ar') : route('front.home'),
+            'services' => $locale === 'ar' ? route('front.offers.index.ar') : route('front.offers.index'),
+            'categories' => $locale === 'ar' ? route('front.product_categories.list.ar') : route('front.product_categories.list'),
+            'portfolio' => $locale === 'ar' ? route('front.articles.index.ar') : route('front.articles.index'),
+            'caseStudies' => $locale === 'ar' ? route('case.study.ar') : route('case.study'),
+            'packages' => $locale === 'ar' ? route('frontend.pages.packages.ar') : route('frontend.pages.packages'),
+            'contact' => $locale === 'ar' ? route('front.contact.us.page.ar') : route('front.contact.us.page'),
+        ],
+        'phone' => $settings['phone'] ?? '',
+        'whatsapp' => $settings['whatsapp'] ?? '',
+    ];
+@endphp
 
-
-    <!-- main js files -->
-    <script src="{{ asset('assets/TweenLite.min.js') }}"></script>
-    <script src="{{ asset('assets/EasePack.min.js') }}"></script>
-    <script src="{{ asset('assets/main.js') }}"></script>
-
- 
 <script>
-    !function(a,b){var c=b(a,a.document);a.lazySizes=c,"object"==typeof module&&module.exports&&(module.exports=c)}(window,function(a,b){"use strict";if(b.getElementsByClassName){var c,d,e=b.documentElement,f=a.Date,g=a.HTMLPictureElement,h="addEventListener",i="getAttribute",j=a[h],k=a.setTimeout,l=a.requestAnimationFrame||k,m=a.requestIdleCallback,n=/^picture$/i,o=["load","error","lazyincluded","_lazyloaded"],p={},q=Array.prototype.forEach,r=function(a,b){return p[b]||(p[b]=new RegExp("(\\s|^)"+b+"(\\s|$)")),p[b].test(a[i]("class")||"")&&p[b]},s=function(a,b){r(a,b)||a.setAttribute("class",(a[i]("class")||"").trim()+" "+b)},t=function(a,b){var c;(c=r(a,b))&&a.setAttribute("class",(a[i]("class")||"").replace(c," "))},u=function(a,b,c){var d=c?h:"removeEventListener";c&&u(a,b),o.forEach(function(c){a[d](c,b)})},v=function(a,d,e,f,g){var h=b.createEvent("CustomEvent");return e||(e={}),e.instance=c,h.initCustomEvent(d,!f,!g,e),a.dispatchEvent(h),h},w=function(b,c){var e;!g&&(e=a.picturefill||d.pf)?(c&&c.src&&!b[i]("srcset")&&b.setAttribute("srcset",c.src),e({reevaluate:!0,elements:[b]})):c&&c.src&&(b.src=c.src)},x=function(a,b){return(getComputedStyle(a,null)||{})[b]},y=function(a,b,c){for(c=c||a.offsetWidth;c<d.minSize&&b&&!a._lazysizesWidth;)c=b.offsetWidth,b=b.parentNode;return c},z=function(){var a,c,d=[],e=[],f=d,g=function(){var b=f;for(f=d.length?e:d,a=!0,c=!1;b.length;)b.shift()();a=!1},h=function(d,e){a&&!e?d.apply(this,arguments):(f.push(d),c||(c=!0,(b.hidden?k:l)(g)))};return h._lsFlush=g,h}(),A=function(a,b){return b?function(){z(a)}:function(){var b=this,c=arguments;z(function(){a.apply(b,c)})}},B=function(a){var b,c=0,e=d.throttleDelay,g=d.ricTimeout,h=function(){b=!1,c=f.now(),a()},i=m&&g>49?function(){m(h,{timeout:g}),g!==d.ricTimeout&&(g=d.ricTimeout)}:A(function(){k(h)},!0);return function(a){var d;(a=a===!0)&&(g=33),b||(b=!0,d=e-(f.now()-c),0>d&&(d=0),a||9>d?i():k(i,d))}},C=function(a){var b,c,d=99,e=function(){b=null,a()},g=function(){var a=f.now()-c;d>a?k(g,d-a):(m||e)(e)};return function(){c=f.now(),b||(b=k(g,d))}};!function(){var b,c={lazyClass:"lazyload",loadedClass:"lazyloaded",loadingClass:"lazyloading",preloadClass:"lazypreload",errorClass:"lazyerror",autosizesClass:"lazyautosizes",srcAttr:"data-src",srcsetAttr:"data-srcset",sizesAttr:"data-sizes",minSize:40,customMedia:{},init:!0,expFactor:1.5,hFac:.8,loadMode:2,loadHidden:!0,ricTimeout:0,throttleDelay:125};d=a.lazySizesConfig||a.lazysizesConfig||{};for(b in c)b in d||(d[b]=c[b]);a.lazySizesConfig=d,k(function(){d.init&&F()})}();var D=function(){var g,l,m,o,p,y,D,F,G,H,I,J,K,L,M=/^img$/i,N=/^iframe$/i,O="onscroll"in a&&!/(gle|ing)bot/.test(navigator.userAgent),P=0,Q=0,R=0,S=-1,T=function(a){R--,a&&a.target&&u(a.target,T),(!a||0>R||!a.target)&&(R=0)},U=function(a,c){var d,f=a,g="hidden"==x(b.body,"visibility")||"hidden"!=x(a.parentNode,"visibility")&&"hidden"!=x(a,"visibility");for(F-=c,I+=c,G-=c,H+=c;g&&(f=f.offsetParent)&&f!=b.body&&f!=e;)g=(x(f,"opacity")||1)>0,g&&"visible"!=x(f,"overflow")&&(d=f.getBoundingClientRect(),g=H>d.left&&G<d.right&&I>d.top-1&&F<d.bottom+1);return g},V=function(){var a,f,h,j,k,m,n,p,q,r=c.elements;if((o=d.loadMode)&&8>R&&(a=r.length)){f=0,S++,null==K&&("expand"in d||(d.expand=e.clientHeight>500&&e.clientWidth>500?500:370),J=d.expand,K=J*d.expFactor),K>Q&&1>R&&S>2&&o>2&&!b.hidden?(Q=K,S=0):Q=o>1&&S>1&&6>R?J:P;for(;a>f;f++)if(r[f]&&!r[f]._lazyRace)if(O)if((p=r[f][i]("data-expand"))&&(m=1*p)||(m=Q),q!==m&&(y=innerWidth+m*L,D=innerHeight+m,n=-1*m,q=m),h=r[f].getBoundingClientRect(),(I=h.bottom)>=n&&(F=h.top)<=D&&(H=h.right)>=n*L&&(G=h.left)<=y&&(I||H||G||F)&&(d.loadHidden||"hidden"!=x(r[f],"visibility"))&&(l&&3>R&&!p&&(3>o||4>S)||U(r[f],m))){if(ba(r[f]),k=!0,R>9)break}else!k&&l&&!j&&4>R&&4>S&&o>2&&(g[0]||d.preloadAfterLoad)&&(g[0]||!p&&(I||H||G||F||"auto"!=r[f][i](d.sizesAttr)))&&(j=g[0]||r[f]);else ba(r[f]);j&&!k&&ba(j)}},W=B(V),X=function(a){s(a.target,d.loadedClass),t(a.target,d.loadingClass),u(a.target,Z),v(a.target,"lazyloaded")},Y=A(X),Z=function(a){Y({target:a.target})},$=function(a,b){try{a.contentWindow.location.replace(b)}catch(c){a.src=b}},_=function(a){var b,c=a[i](d.srcsetAttr);(b=d.customMedia[a[i]("data-media")||a[i]("media")])&&a.setAttribute("media",b),c&&a.setAttribute("srcset",c)},aa=A(function(a,b,c,e,f){var g,h,j,l,o,p;(o=v(a,"lazybeforeunveil",b)).defaultPrevented||(e&&(c?s(a,d.autosizesClass):a.setAttribute("sizes",e)),h=a[i](d.srcsetAttr),g=a[i](d.srcAttr),f&&(j=a.parentNode,l=j&&n.test(j.nodeName||"")),p=b.firesLoad||"src"in a&&(h||g||l),o={target:a},p&&(u(a,T,!0),clearTimeout(m),m=k(T,2500),s(a,d.loadingClass),u(a,Z,!0)),l&&q.call(j.getElementsByTagName("source"),_),h?a.setAttribute("srcset",h):g&&!l&&(N.test(a.nodeName)?$(a,g):a.src=g),f&&(h||l)&&w(a,{src:g})),a._lazyRace&&delete a._lazyRace,t(a,d.lazyClass),z(function(){(!p||a.complete&&a.naturalWidth>1)&&(p?T(o):R--,X(o))},!0)}),ba=function(a){var b,c=M.test(a.nodeName),e=c&&(a[i](d.sizesAttr)||a[i]("sizes")),f="auto"==e;(!f&&l||!c||!a[i]("src")&&!a.srcset||a.complete||r(a,d.errorClass)||!r(a,d.lazyClass))&&(b=v(a,"lazyunveilread").detail,f&&E.updateElem(a,!0,a.offsetWidth),a._lazyRace=!0,R++,aa(a,b,f,e,c))},ca=function(){if(!l){if(f.now()-p<999)return void k(ca,999);var a=C(function(){d.loadMode=3,W()});l=!0,d.loadMode=3,W(),j("scroll",function(){3==d.loadMode&&(d.loadMode=2),a()},!0)}};return{_:function(){p=f.now(),c.elements=b.getElementsByClassName(d.lazyClass),g=b.getElementsByClassName(d.lazyClass+" "+d.preloadClass),L=d.hFac,j("scroll",W,!0),j("resize",W,!0),a.MutationObserver?new MutationObserver(W).observe(e,{childList:!0,subtree:!0,attributes:!0}):(e[h]("DOMNodeInserted",W,!0),e[h]("DOMAttrModified",W,!0),setInterval(W,999)),j("hashchange",W,!0),["focus","mouseover","click","load","transitionend","animationend","webkitAnimationEnd"].forEach(function(a){b[h](a,W,!0)}),/d$|^c/.test(b.readyState)?ca():(j("load",ca),b[h]("DOMContentLoaded",W),k(ca,2e4)),c.elements.length?(V(),z._lsFlush()):W()},checkElems:W,unveil:ba}}(),E=function(){var a,c=A(function(a,b,c,d){var e,f,g;if(a._lazysizesWidth=d,d+="px",a.setAttribute("sizes",d),n.test(b.nodeName||""))for(e=b.getElementsByTagName("source"),f=0,g=e.length;g>f;f++)e[f].setAttribute("sizes",d);c.detail.dataAttr||w(a,c.detail)}),e=function(a,b,d){var e,f=a.parentNode;f&&(d=y(a,f,d),e=v(a,"lazybeforesizes",{width:d,dataAttr:!!b}),e.defaultPrevented||(d=e.detail.width,d&&d!==a._lazysizesWidth&&c(a,f,e,d)))},f=function(){var b,c=a.length;if(c)for(b=0;c>b;b++)e(a[b])},g=C(f);return{_:function(){a=b.getElementsByClassName(d.autosizesClass),j("resize",g)},checkElems:g,updateElem:e}}(),F=function(){F.i||(F.i=!0,E._(),D._())};return c={cfg:d,autoSizer:E,loader:D,init:F,uP:w,aC:s,rC:t,hC:r,fire:v,gW:y,rAF:z}}});
+    // Shared, server-generated URLs for the on-site concierge and AI agents.
+    window.CORD_SITE = @json($cordSite);
+    window.CORD_TOOL_URLS = @json($webmcp);
 </script>
 
-
-
+<script src="{{ asset('assets/frontend/js/project-concierge.js') . '?v=' . filemtime(public_path('assets/frontend/js/project-concierge.js')) }}" defer></script>
 
 <!-- WebMCP: Expose site tools to AI agents -->
 <script>
 if (document.modelContext && document.modelContext.registerTool) {
-    document.modelContext.registerTool({
-        name: "get_services",
-        description: "Get list of digital marketing services offered by CORD Digital",
-        inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
-        execute: async function(params) {
-            var lang = (params && params.lang) || "en";
-            var resp = await fetch("/" + lang + "/categories");
-            return { content: await resp.text() };
-        }
-    });
-    document.modelContext.registerTool({
-        name: "get_articles",
-        description: "Get latest articles and marketing insights from CORD Digital",
-        inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
-        execute: async function(params) {
-            var lang = (params && params.lang) || "en";
-            var resp = await fetch("/" + lang + "/articles");
-            return { content: await resp.text() };
-        }
-    });
-    document.modelContext.registerTool({
-        name: "get_case_studies",
-        description: "Get portfolio case studies from CORD Digital",
-        inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
-        execute: async function(params) {
-            var lang = (params && params.lang) || "en";
-            var resp = await fetch("/" + lang + "/case-study");
-            return { content: await resp.text() };
-        }
-    });
-    document.modelContext.registerTool({
-        name: "contact_form",
-        description: "Get the contact page for CORD Digital agency",
-        inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
-        execute: async function(params) {
-            var lang = (params && params.lang) || "en";
-            var resp = await fetch("/" + lang + "/contact-us");
-            return { content: await resp.text() };
-        }
-    });
+    const toolUrls = window.CORD_TOOL_URLS || {};
+    const registerTool = function (name, description, key) {
+        document.modelContext.registerTool({
+            name: name,
+            description: description,
+            inputSchema: { type: "object", properties: { lang: { type: "string", enum: ["en", "ar"], description: "Language (en or ar)" } } },
+            execute: async function (params) {
+                const lang = (params && params.lang) === "ar" ? "ar" : "en";
+                const resp = await fetch((toolUrls[key] || {})[lang] || "/");
+                return { content: await resp.text() };
+            }
+        });
+    };
+    registerTool("get_services", "Get list of digital marketing services offered by CORD Digital", "services");
+    registerTool("get_articles", "Get latest articles and marketing insights from CORD Digital", "articles");
+    registerTool("get_case_studies", "Get portfolio case studies from CORD Digital", "caseStudies");
+    registerTool("contact_form", "Get the contact page for CORD Digital agency", "contact");
 }
 </script>
 
-
-@vite('resources/js/app.js')
 @stack('js')
 
 </body>

@@ -1,70 +1,34 @@
 @extends('frontend.layouts.master')
 
+{{-- This page lists the services (the same items as the header's Services menu); it was mislabelled 'Advertisements'. --}}
 @section('title')
-    {{ app()->getLocale() == 'ar' ? 'الإعلانات | كورد ديجيتال' : 'Advertisements | Cord Digital' }}
+    {{ app()->getLocale() == 'ar' ? 'خدماتنا | كورد ديجيتال' : 'Our Services | Cord Digital' }}
 @stop
 
 @section('meta')
-    <meta name="description" content="{{ app()->getLocale() == 'ar' ? 'اكتشف أحدث إعلانات وعروض كورد ديجيتال.' : 'Discover the latest advertisements and offers from Cord Digital.' }}">
+    <meta name="description" content="{{ app()->getLocale() == 'ar' ? 'استكشف كل الخدمات التي تقدمها كورد ديجيتال.' : 'Explore every service Cord Digital offers.' }}">
 @stop
 
 @section('content')
-    <!-- BEGIN :: page header section -->
-    <section class="breadcrumb_area_two">
-        <div class="breadcrumb_inner"  style="background-color: #222d3e3d;">
-            <div class="vigo_container_two">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="page_header">
-                            <h1 class="soma">{{ app()->getLocale() == 'ar' ? 'الإعلانات' : 'Advertisements' }}</h1>
-                        </div>
-                        <div class="breadcrumb_text">
-                            <p>
-                                <a class="soma" href="{{ url('/') }}">{{ app()->getLocale() == 'ar' ? 'الصفحة الرئيسية' : 'Home' }}</a> | 
-                                <span class="soma">{{ app()->getLocale() == 'ar' ? 'جميع الإعلانات' : 'All Advertisements' }}</span>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <header class="editorial-hero">
+        <div class="editorial-hero__inner">
+            <span class="editorial-hero__eyebrow"><i></i> {{ app()->getLocale() == 'ar' ? 'خدمات كورد' : 'CORD SERVICES' }}</span>
+            <h1>{{ app()->getLocale() == 'ar' ? 'خدماتنا' : 'Our Services' }}</h1>
+            <p>{{ app()->getLocale() == 'ar' ? 'استكشف كل الخدمات التي تقدمها كورد ديجيتال.' : 'Explore every service Cord Digital offers.' }}</p>
+            <span class="editorial-hero__index">{{ str_pad($offers->count(), 2, '0', STR_PAD_LEFT) }} <b>/</b> {{ app()->getLocale() == 'ar' ? 'خدمات' : 'SERVICES' }}</span>
         </div>
-    </section>
-    <!-- END :: page header section -->
+    </header>
 
-    <!-- BEGIN :: products section -->
-    <section>
-        <div class="container">
-            <div class="row frintr">
-                @foreach($offers as $offer)
-                    <div class="col-md-4 mt-5 col-sm-6 mb-4 soma">
-                        <div class="product-grid gridd">
-                            <div class="product-image">
-                                <a href="{{ app()->getLocale() == 'ar' ? route('front.offer.product.index.ar', $offer->slug_ar) : route('front.offer.product.index', $offer->slug_en) }}" class="image">
-                                    <img class="pic-doorrr" src="{{ $offer->offer_image }}" alt="{{ app()->getLocale() == 'ar' ? $offer->alt_image_ar : $offer->alt_image_en }}">
-                                </a>
-                            </div>
-                            <hr class="mouy">
-                            <div class="product-content">
-                                <h3 class="title">
-                                    <a href="{{ app()->getLocale() == 'ar' ? route('front.offer.product.index.ar', $offer->slug_ar) : route('front.offer.product.index', $offer->slug_en) }}">
-                                        {{ app()->getLocale() == 'ar' ? $offer->name_ar : $offer->name_en }}
-                                    </a>
-                                </h3>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-            
-            {{-- {{ $offers->links() }} --}}
+    <section class="editorial-listing offers-listing" aria-label="{{ app()->getLocale() == 'ar' ? 'جميع الخدمات' : 'All services' }}">
+        <div class="editorial-listing__head"><span>{{ app()->getLocale() == 'ar' ? 'جميع الخدمات' : 'ALL SERVICES' }}</span><i></i><span>{{ $offers->count() }} {{ app()->getLocale() == 'ar' ? 'خدمات' : 'SERVICES' }}</span></div>
+        <div class="editorial-grid">
+            @foreach($offers as $offer)
+                <a class="editorial-card offer-card" href="{{ app()->getLocale() == 'ar' ? route('front.offer.product.index.ar', $offer->slug_ar) : route('front.offer.product.index', $offer->slug_en) }}" title="{{ app()->getLocale() == 'ar' ? $offer->name_ar : $offer->name_en }}">
+                    <div class="editorial-card__media"><img loading="lazy" src="{{ $offer->image }}" alt="{{ app()->getLocale() == 'ar' ? $offer->alt_image_ar : $offer->alt_image_en }}"><span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><i>↗</i></div>
+                    <h2>{{ app()->getLocale() == 'ar' ? $offer->name_ar : $offer->name_en }}</h2>
+                    <span class="editorial-card__read">{{ app()->getLocale() == 'ar' ? 'اكتشف الخدمة' : 'Explore service' }} <b>↗</b></span>
+                </a>
+            @endforeach
         </div>
     </section>
-    <!-- END :: products section -->
 @endsection
-
-@push('js')
-<script src="https://unpkg.com/scrollreveal"></script>
-<script>
-    ScrollReveal().reveal('.soma ', { origin: 'bottom' , delay: 500 });
-</script>
-@endpush

@@ -1,43 +1,25 @@
 @extends('frontend.layouts.master')
 
-@section('title',  'packages' )
+@section('title', app()->getLocale() == 'ar' ? 'الباقات' : 'Packages')
 @section('meta')
-
+    <meta name="description" content="{{ app()->getLocale() == 'ar' ? 'باقات كورد ديجيتال للتسويق عبر مواقع التواصل الاجتماعي وإعلانات جوجل وتحسين محركات البحث وتصميم المواقع والتطبيقات والجرافيك والفيديو والإنتاج الموسيقي. اختر الباقة المناسبة لكل خدمة.' : 'Cord Digital packages for social media, Google Ads, SEO, websites, mobile apps, graphics, video and music production. Pick the right plan for each service.' }}">
 @stop
-@push('styles')
-    <style>
-        /* Add your custom styles here */
-
-        .pricing {
-            .pricing {
-
-    display: -webkit-box !important;
-    display: -ms-flexbox !important;
-    -ms-flex-wrap: wrap;
-    flex-wrap: wrap;
-    -webkit-box-pack: center;
-    -ms-flex-pack: center;
-    justify-content: center;
-    width: 100%;
-    margin: 0 auto 3em;
-}
-        }
-    </style>
-@endpush
 
 @section('content')
 
     <!-- Begin :: Partners section -->
-    <section id="our-board" class="animatedBackground" data-bg-img="images/animated-bg.png">
-    <div class="container">
-        <div class="text-center">
-         <h1 class="new-space">
-         {{ app()->getLocale() == 'ar' ? 'الانظمه' : 'packages' }}
-         </h1>
+    <section class="editorial-hero">
+        <div class="editorial-hero__inner">
+            <span class="editorial-hero__eyebrow"><i></i> {{ app()->getLocale() == 'ar' ? 'خطط واضحة' : 'CLEAR PLANS' }}</span>
+            <h1>{{ app()->getLocale() == 'ar' ? 'الباقات' : 'Packages' }}</h1>
+            <p>{{ app()->getLocale() == 'ar' ? 'اختر الباقة المناسبة لكل خدمة، من التواصل الاجتماعي حتى الإنتاج الموسيقي.' : 'Pick the right plan for each service — from social media to music production.' }}</p>
         </div>
-    </div>
-</section>
-<section>
+    </section>
+{{-- Category chips; polish/pages.js adds a floating section dock that tracks the category in view. --}}
+<section class="pk-chips" data-polish="packages"
+         data-dock-label="{{ app()->getLocale() == 'ar' ? 'أقسام الباقات' : 'Package categories' }}"
+         data-more="{{ app()->getLocale() == 'ar' ? 'اقرأ المزيد' : 'Read more' }}"
+         data-less="{{ app()->getLocale() == 'ar' ? 'عرض أقل' : 'Show less' }}">
     <div class="container packages-btns">
         <div class="row">
 
@@ -150,7 +132,7 @@
                             <img src="https://corddigital.com/images/1419050041photo-camera.png" alt="Graphics &amp; Photography">
                                 <p>
 
-                                     {{ app()->getLocale() == 'ar' ? '    جرافيكس وتصوير      ' : 'Graphics &amp; Photography  ' }}
+                                     {{ app()->getLocale() == 'ar' ? '    جرافيكس وتصوير      ' : 'Graphics & Photography  ' }}
                                      </p>
                             <span> {{ app()->getLocale() == 'ar' ? 'المزيد ' : 'More' }}  </span>
                         </div>
@@ -171,7 +153,7 @@
                             <img src="https://corddigital.com/images/540066326video-player.png" alt="Video &amp; Multimedia">
                                 <p>
 
-                                {{ app()->getLocale() == 'ar' ? '   تصميم الفيديو ' : ' Video &amp; Multimedia     ' }}
+                                {{ app()->getLocale() == 'ar' ? '   تصميم الفيديو ' : ' Video & Multimedia     ' }}
                                 </p>
                             <span> {{ app()->getLocale() == 'ar' ? 'المزيد ' : 'More' }}  </span>
                         </div>
@@ -191,7 +173,7 @@
                         <div class="packages-title">
                             <img src="https://corddigital.com/images/-164-Music-Icon.png" alt="Music Production">
                                 <p>
-                                {{ app()->getLocale() == 'ar' ? '    الانتاج الموسيقي ' : ' Music Production  ' }}
+                                {{ app()->getLocale() == 'ar' ? 'الإنتاج الموسيقي' : ' Music Production  ' }}
                                 </p>
                             <span> {{ app()->getLocale() == 'ar' ? 'المزيد ' : 'More' }}  </span>
                         </div>
@@ -220,14 +202,14 @@
   						 					   						 					         </div>
 
 
-        <div class="owl-carousel owl-packages owl-theme owl-loaded owl-drag">
+        <div class="packages-plans">
 
 
 
 
 
 
-       <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 3385px;"><div class="owl-item active" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+       <div class="pricing pricing-palden item">
 
 
 
@@ -237,16 +219,6 @@
 
      ">
                     <div class="pricing-deco    ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>1
                         </div>
                         <h3 class="pricing-title">
@@ -254,11 +226,10 @@
                         {{ app()->getLocale() == 'ar' ? '     الباقة الاساسية' : 'Basic Package ' }}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   &nbsp;1 &nbsp;
-
-			  {{ app()->getLocale() == 'ar' ? '     تتضمن منصة واحدة  ' : 'Social Media Platform ' }}
-			  </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+			  {{ app()->getLocale() == 'ar' ? 'تتضمن منصة واحدة' : '1 Social Media Platform' }}
+			  </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -293,7 +264,7 @@
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? '  التقرير والدعم الفني.' : 'Reporting &amp; Support'}}
+	    {{ app()->getLocale() == 'ar' ? '  التقرير والدعم الفني.' : 'Reporting & Support'}}
 	    </strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -303,15 +274,15 @@
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? ' 12 منشور مع تصميمات خاصة و 1 GIF (صور متحركة).' : '12&nbsp;&nbsp;Posts With Art Work Including 1 GIF'}}
+	    {{ app()->getLocale() == 'ar' ? ' 12 منشور مع تصميمات خاصة و 1 GIF (صور متحركة).' : '12  Posts With Art Work Including 1 GIF'}}
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="8xq385">
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
 
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan' }}
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan' }}
                         </button>
                 </div>
 
@@ -326,16 +297,6 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco    ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>2
                         </div>
                         <h3 class="pricing-title">
@@ -343,11 +304,11 @@
                         {{ app()->getLocale() == 'ar' ? '    الباقة المتخصصة    ' : 'Professional Package' }}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   2 &nbsp;
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   2 &nbsp;
 
 			  {{ app()->getLocale() == 'ar' ? ' منصات' : 'Social Media Platform  ' }}
-			  </li>
+			  </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -382,7 +343,7 @@
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? ' التقرير والدعم الفني.' : 'Reporting &amp; Support ' }}
+	    {{ app()->getLocale() == 'ar' ? ' التقرير والدعم الفني.' : 'Reporting & Support ' }}
 	</strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -392,15 +353,15 @@
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? ' 18  منشور مع تصميمات خاصة و 2 GIF (صور متحركة).' : '18&nbsp;&nbsp;Posts With Art Work Including 2&nbsp;Gif' }}
+	    {{ app()->getLocale() == 'ar' ? ' 18  منشور مع تصميمات خاصة و 2 GIF (صور متحركة).' : '18  Posts With Art Work Including 2 Gif' }}
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="kgixov">
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
 
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan' }}
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan' }}
                         </button>
                 </div>
 
@@ -410,16 +371,6 @@
 
                 <div class="pricing-item">
                     <div class="pricing-deco recommended   ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>3
                         </div>
                         <h3 class="pricing-title">
@@ -427,8 +378,8 @@
                         {{ app()->getLocale() == 'ar' ? '   الباقة الفائقة  ' : 'Premium Package     ' }}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   &nbsp;3 &nbsp;Social Media Platform   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i> {{ app()->getLocale() == 'ar' ? 'تتضمن 3 منصات' : '3 Social Media Platform' }}</div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -463,7 +414,7 @@
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? '- التقرير والدعم الفني.' : 'Reporting &amp; Support' }}
+	    {{ app()->getLocale() == 'ar' ? '- التقرير والدعم الفني.' : 'Reporting & Support' }}
 	</strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -473,21 +424,21 @@
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? '- 22 منشور مع تصميمات خاصة و 3 GIF (صور متحركة) وفيديو قصير.' : '22&nbsp; Posts With Art Work Including 3&nbsp;Gif and One Short Video' }}
+	    {{ app()->getLocale() == 'ar' ? '- 22 منشور مع تصميمات خاصة و 3 GIF (صور متحركة) وفيديو قصير.' : '22  Posts With Art Work Including 3 Gif and One Short Video' }}
 	    </strong></li>
 </ul>       <p></p>
 
-            </ul>
+            </div>
 
-    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="k5w9h">
+    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
 
-        {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan' }}
+        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan' }}
         </button>
     </div>
 
 
 
-						 					 						 					 											 	 </div></div><div class="owl-item" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+						 					 						 					 											 	 </div><div class="pricing pricing-palden item">
 
 
 
@@ -499,16 +450,6 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco    ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>4
                         </div>
                         <h3 class="pricing-title">
@@ -516,11 +457,11 @@
                         {{ app()->getLocale() == 'ar' ? ' الباقة الملكية ' : 'Royal Package' }}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
 
-		        {{ app()->getLocale() == 'ar' ? '    تتضمن 4 منصات    ' : '&nbsp;4 &nbsp;Social Media Platform   ' }}
-			  </li>
+		        {{ app()->getLocale() == 'ar' ? '    تتضمن 4 منصات    ' : ' 4  Social Media Platform   ' }}
+			  </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -555,7 +496,7 @@
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? '- التقرير والدعم الفني.' : 'Reporting &amp; Support' }}
+	    {{ app()->getLocale() == 'ar' ? '- التقرير والدعم الفني.' : 'Reporting & Support' }}
 	</strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -565,21 +506,21 @@
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? ' 27  منشور مع تصميمات خاصة ، 3 GIF (صور متحركة) ، 2 فيديو قصير ، 1 فيديو رسوم متحركة.' : '27 Posts With Art Work Including 3&nbsp;Gif, 2 Short Video&nbsp;and 1 Motion Graphic' }}
+	    {{ app()->getLocale() == 'ar' ? ' 27  منشور مع تصميمات خاصة ، 3 GIF (صور متحركة) ، 2 فيديو قصير ، 1 فيديو رسوم متحركة.' : '27 Posts With Art Work Including 3 Gif, 2 Short Video and 1 Motion Graphic' }}
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
                     <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
 
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan'}}
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan'}}
                         </button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div></div></div><div class="owl-nav"><button type="button" role="presentation" class="owl-prev disabled" fdprocessedid="p74269"><i class="fas fa-arrow-left"></i></button><button type="button" role="presentation" class="owl-next" fdprocessedid="lmszwf"><i class="fas fa-arrow-right"></i></button></div><div class="owl-dots disabled"></div></div>
+						 					 						 					 											 	 </div></div>
 
          </section>
 
@@ -600,7 +541,7 @@
   						 					   						 					         </div>
 
 
-        <div class="owl-carousel owl-packages owl-theme owl-loaded owl-drag">
+        <div class="packages-plans">
 
 
 
@@ -617,7 +558,7 @@
 
 
 
-       <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: 0.25s; width: 3385px;"><div class="owl-item active" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+       <div class="pricing pricing-palden item">
 
 
 
@@ -629,16 +570,6 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>1
                         </div>
                         <h3 class="pricing-title">
@@ -646,11 +577,11 @@
                         {{ app()->getLocale() == 'ar' ? '    تستات - حملة اعلانات جوجل       ' : 'Testat App - Google Ads '}}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
 
 			  {{ app()->getLocale() == 'ar' ? '   Testat application - حملة اعلانات جوجل | Cord Digital    ' : 'Testat application  - Google Display | Cord Digital    '}}
-			  </li>
+			  </div>
 
                          <p>    </p>
 
@@ -675,11 +606,11 @@
 
 <p>&nbsp;</p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="lqd79">
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
 
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                         </button>
                 </div>
 
@@ -695,16 +626,6 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>2
                         </div>
                         <h3 class="pricing-title">
@@ -712,8 +633,8 @@
                         {{ app()->getLocale() == 'ar' ? '   اعلانات البحث بالكلمة' : 'Google Search Ads '}}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>  {{ app()->getLocale() == 'ar' ? '   اعلانات البحث بالكلمة' : 'Google Search Ads '}} </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>  {{ app()->getLocale() == 'ar' ? '   اعلانات البحث بالكلمة' : 'Google Search Ads '}} </div>
 
                          <p>    </p><p style="text-align:center"><span style="font-family:Arial">
 
@@ -734,11 +655,11 @@
 <ul>
 	<li style="text-align:center"><span style="font-family:Arial">
 
-	    {{ app()->getLocale() == 'ar' ? 'انشاء صفحة هبوط' : 'Create&nbsp;Landing Page '}}
+	    {{ app()->getLocale() == 'ar' ? 'انشاء صفحة هبوط' : 'Create Landing Page '}}
 	    </span></li>
 	<li style="text-align:center"><span style="font-family:Arial">
 
-	    {{ app()->getLocale() == 'ar' ? 'كلمات مفتاحية متعددة' : '&nbsp;Various Keywords Plans&nbsp; '}}
+	    {{ app()->getLocale() == 'ar' ? 'كلمات مفتاحية متعددة' : ' Various Keywords Plans  '}}
 	    </span></li>
 	<li style="text-align:center"><span style="font-family:Arial">
 
@@ -748,10 +669,10 @@
 
 <p>&nbsp;</p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="lqd79">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                         </button>
                 </div>
 
@@ -764,31 +685,21 @@
 
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>3
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? '   اعلانات جوجل المبوبة      ' : 'Google Display Ads      '}}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>  {{ app()->getLocale() == 'ar' ? '   اعلانات جوجل المبوبة      ' : 'Google Display Ads      '}}   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>  {{ app()->getLocale() == 'ar' ? '   اعلانات جوجل المبوبة      ' : 'Google Display Ads      '}}   </div>
 
                          <p>    </p><p>&nbsp;</p>
 
 
                     <p style="text-align:center">
 
-                    {{ app()->getLocale() == 'ar' ? 'إنه خيار استهداف يتيح عرض رسالتك بشكل استراتيجي للعملاء المحتملين' : '&nbsp;Targeting option that lets your msg to be strategically shown to potential customers  '}}
+                    {{ app()->getLocale() == 'ar' ? 'إنه خيار استهداف يتيح عرض رسالتك بشكل استراتيجي للعملاء المحتملين' : ' Targeting option that lets your msg to be strategically shown to potential customers  '}}
                     </p>
 
                     <p style="text-align:center">
@@ -798,33 +709,33 @@
 <ul>
 	<li style="text-align:center">
 
-	    {{ app()->getLocale() == 'ar' ? ' انشاء اعلانات ممولة ' : 'Create Sponsored Ads&nbsp;'}}
+	    {{ app()->getLocale() == 'ar' ? ' انشاء اعلانات ممولة ' : 'Create Sponsored Ads '}}
 	    </li>
 	<li style="text-align:center">
 
-	    {{ app()->getLocale() == 'ar' ? ' انشاء مشاهدات للفيديو ' : 'Create Views&nbsp;'}}
+	    {{ app()->getLocale() == 'ar' ? ' انشاء مشاهدات للفيديو ' : 'Create Views '}}
 	    </li>
 	<li style="text-align:center">
-	    {{ app()->getLocale() == 'ar' ? ' انشاء زيارات لصفحات الهبوط ' : 'Create Landing Page Visits&nbsp;' }}
+	    {{ app()->getLocale() == 'ar' ? ' انشاء زيارات لصفحات الهبوط ' : 'Create Landing Page Visits ' }}
 
 	</li>
 	<li style="text-align:center">
 
-	    {{ app()->getLocale() == 'ar' ? ' انشاء تحميل ابلكشين ' : ' Create App Install&nbsp;' }}
+	    {{ app()->getLocale() == 'ar' ? ' انشاء تحميل ابلكشين ' : ' Create App Install ' }}
 	    <br>
 	&nbsp;</li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="dugams">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                         </button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div><div class="owl-item" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+						 					 						 					 											 	 </div><div class="pricing pricing-palden item">
 
 
 
@@ -836,24 +747,14 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>4
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? '    اعلانات يوتيوب ' : ' Youtube Ads ' }}
                              </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   {{ app()->getLocale() == 'ar' ? '    اعلانات يوتيوب ' : ' Youtube Ads ' }}   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   {{ app()->getLocale() == 'ar' ? '    اعلانات يوتيوب ' : ' Youtube Ads ' }}   </div>
 
                          <p>    </p><p style="text-align:center">
 
@@ -867,38 +768,38 @@
 <ul>
 	<li style="text-align: center;">
 
-	    {{ app()->getLocale() == 'ar' ? ' انشاء مقاطع فيديو  ' : ' Create Videos&nbsp;' }}
+	    {{ app()->getLocale() == 'ar' ? ' انشاء مقاطع فيديو  ' : ' Create Videos ' }}
 	    </li>
 	<li style="text-align: center;">
-	{{ app()->getLocale() == 'ar' ? ' انشاء اعلانات ممولة  ' : ' Create Sponsored Ads&nbsp;' }}
+	{{ app()->getLocale() == 'ar' ? ' انشاء اعلانات ممولة  ' : ' Create Sponsored Ads ' }}
 	</li>
 	<li style="text-align: center;">
 
-	    {{ app()->getLocale() == 'ar' ? '   انشاء مشاهدات للفيديو  ' : ' Create Video Views&nbsp;' }}
+	    {{ app()->getLocale() == 'ar' ? '   انشاء مشاهدات للفيديو  ' : ' Create Video Views ' }}
 
 	    </li>
 	<li style="text-align: center;">
 
-	    {{ app()->getLocale() == 'ar' ? ' انشاء زيارات لصفحات الهبوط ' : ' Create Landing Page Visits&nbsp;' }}
+	    {{ app()->getLocale() == 'ar' ? ' انشاء زيارات لصفحات الهبوط ' : ' Create Landing Page Visits ' }}
 	    </li>
 	<li style="text-align: center;">
 
-	    {{ app()->getLocale() == 'ar' ? 'انشاء تحميل ابلكشين ' : ' Create App Install&nbsp;'}}
+	    {{ app()->getLocale() == 'ar' ? 'انشاء تحميل ابلكشين ' : ' Create App Install '}}
 	    </li>
 </ul>
 
 <p>&nbsp;</p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="a86x1j">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                         </button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div></div></div><div class="owl-nav"><button type="button" role="presentation" class="owl-prev disabled" fdprocessedid="80vepj"><i class="fas fa-arrow-left"></i></button><button type="button" role="presentation" class="owl-next" fdprocessedid="4fmtuu"><i class="fas fa-arrow-right"></i></button></div><div class="owl-dots disabled"></div></div>
+						 					 						 					 											 	 </div></div>
 
         </section>
 
@@ -920,7 +821,7 @@
 
         </div>
 
-        <div class="owl-carousel owl-packages owl-theme owl-loaded owl-drag">
+        <div class="packages-plans">
 
 
 
@@ -937,7 +838,7 @@
 
 
 
-       <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 3385px;"><div class="owl-item active" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+       <div class="pricing pricing-palden item">
 
 
 
@@ -947,16 +848,6 @@
 
      ">
                     <div class="pricing-deco   		    ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>1
                         </div>
                         <h3 class="pricing-title">
@@ -964,11 +855,11 @@
                         {{ app()->getLocale() == 'ar' ? '   الباقة الاساسية ' : 'Basic Package ' }}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-            			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+                    <div class="pricing-feature-list">
+            			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
 
             			  {{ app()->getLocale() == 'ar' ? '       من 6 : 8 كلمات بحثية    ' : 'From 6 : 8 Keywords ' }}
-            			  </li>
+            			  </div>
 
                          <p>    </p><ul>
                 	<li style="text-align:center"><strong>
@@ -1007,10 +898,10 @@
                 	</strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="ipnmej">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                         </button>
                 </div>
 
@@ -1025,27 +916,17 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco   		    ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>2
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? '    الباقة المتخصصة' : 'Professional Package    '}}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
 
 			  {{ app()->getLocale() == 'ar' ? ' من 10 : 12  كلمات بحثية  ' : 'From 10 : 12 Keywords   '}}
-			  </li>
+			  </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -1084,10 +965,10 @@
     	</strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="rop0ii">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
 
                         </button>
                 </div>
@@ -1101,16 +982,6 @@
 
      ">
                     <div class="pricing-deco   		recommended    ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>3
                         </div>
                         <h3 class="pricing-title">
@@ -1118,11 +989,11 @@
                         {{ app()->getLocale() == 'ar' ? ' الباقة الفائقة ' : 'Premium Package '}}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
 			  {{ app()->getLocale() == 'ar' ? '    من 15 : 20 كلمات بحثية    ' : 'From 15 : 20 Keywords  '}}
 
-			  </li>
+			  </div>
 
                          <p>    </p><ul>
                 	<li style="text-align:center"><strong>
@@ -1161,17 +1032,17 @@
     	</strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="t831c">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
 
                         </button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div><div class="owl-item" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+						 					 						 					 											 	 </div><div class="pricing pricing-palden item">
 
 
 
@@ -1183,16 +1054,6 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco   		    ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>4
                         </div>
                         <h3 class="pricing-title">
@@ -1200,11 +1061,11 @@
                         {{ app()->getLocale() == 'ar' ? '   الباقة الملكية      ' : 'Royal Package ' }}
                         </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
 
 			  {{ app()->getLocale() == 'ar' ? '    من 25 : 40 كلمات بحثية    ' : 'From  25 : 40 Keywords  '}}
-			  </li>
+			  </div>
 
                          <p>    </p><ul>
  	<li style="text-align:center"><strong>
@@ -1243,14 +1104,14 @@
     	</strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one"> {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}</button>
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one"> {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}</button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div></div></div><div class="owl-nav"><button type="button" role="presentation" class="owl-prev disabled" fdprocessedid="ocirne"><i class="fas fa-arrow-left"></i></button><button type="button" role="presentation" class="owl-next" fdprocessedid="xqxu3f"><i class="fas fa-arrow-right"></i></button></div><div class="owl-dots disabled"></div></div>
+						 					 						 					 											 	 </div></div>
 
 
 
@@ -1269,7 +1130,7 @@
 
   						 					   						 					         </div>
 
-        <div class="owl-carousel owl-packages owl-theme owl-loaded owl-drag">
+        <div class="packages-plans">
 
 
 
@@ -1286,7 +1147,7 @@
 
 
 
-       <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 3385px;"><div class="owl-item active" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+       <div class="pricing pricing-palden item">
 
 
 
@@ -1296,22 +1157,12 @@
 
      ">
                     <div class="pricing-deco      ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>1
                         </div>
                         <h3 class="pricing-title">   WORDPRESS      </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   WORDPRESS   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   WORDPRESS   </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -1371,10 +1222,10 @@
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="j6agp">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                         </button>
                 </div>
 
@@ -1389,22 +1240,12 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco  recommended    ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>2
                         </div>
                         <h3 class="pricing-title">   NATIVE CODE      </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   NATIVE CODE   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   NATIVE CODE   </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -1464,10 +1305,10 @@
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="cm9moj">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                         </button>
                 </div>
 
@@ -1477,22 +1318,12 @@
 
                 <div class="pricing-item ">
                     <div class="pricing-deco      ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>3
                         </div>
-                        <h3 class="pricing-title">   E-COMMERCE &amp; E-LEARNING      </h3>
+                        <h3 class="pricing-title">{{ app()->getLocale() == 'ar' ? 'التجارة والتعليم الإلكتروني' : 'E-COMMERCE & E-LEARNING' }}</h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   E-COMMERCE &amp; E-LEARNING   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i> {{ app()->getLocale() == 'ar' ? 'التجارة والتعليم الإلكتروني' : 'E-COMMERCE & E-LEARNING' }}</div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -1549,16 +1380,16 @@
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="v5m7wuj">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                         </button>
                 </div>
 
 
 
-				</div></div><div class="owl-item" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+				</div><div class="pricing pricing-palden item">
 
 
 
@@ -1570,22 +1401,12 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco      ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>4
                         </div>
-                        <h3 class="pricing-title">   Landing page      </h3>
+                        <h3 class="pricing-title">{{ app()->getLocale() == 'ar' ? 'صفحة هبوط' : 'Landing page' }}</h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   Landing page   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i> {{ app()->getLocale() == 'ar' ? 'صفحة هبوط' : 'Landing page' }}</div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -1645,16 +1466,16 @@
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
                     <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan  '}}
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan  '}}
                     </button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div></div></div><div class="owl-nav"><button type="button" role="presentation" class="owl-prev disabled" fdprocessedid="01wq1n"><i class="fas fa-arrow-left"></i></button><button type="button" role="presentation" class="owl-next" fdprocessedid="4ced2"><i class="fas fa-arrow-right"></i></button></div><div class="owl-dots disabled"></div></div>
+						 					 						 					 											 	 </div></div>
 
          </section>
 
@@ -1672,7 +1493,7 @@
   						 					   						 					         </div>
 
 
-        <div class="owl-carousel owl-packages owl-theme owl-loaded owl-drag">
+        <div class="packages-plans">
 
 
 
@@ -1687,7 +1508,7 @@
 
 
 
-       <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 1693px;"><div class="owl-item active" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+       <div class="pricing pricing-palden item">
 
 
 
@@ -1697,22 +1518,12 @@
 
      ">
                     <div class="pricing-deco      ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>1
                         </div>
                         <h3 class="pricing-title">   ANDROID      </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   ANDROID   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   ANDROID   </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -1729,7 +1540,7 @@
 	</strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
-	{{ app()->getLocale() == 'ar' ? 'تقنية الاوديو والفيديو ستريمينج ' : 'AUDIO &amp; VIDEO STREAMING'}}
+	{{ app()->getLocale() == 'ar' ? 'تقنية الاوديو والفيديو ستريمينج ' : 'AUDIO & VIDEO STREAMING'}}
 	</strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -1774,11 +1585,11 @@
 	</strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="f5d71a">
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
 
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام ' : 'Choose Plan'}}
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan'}}
                         </button>
                 </div>
 
@@ -1793,22 +1604,12 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco   recommended   ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>2
                         </div>
                         <h3 class="pricing-title">   ANDROID &amp; IOS      </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   ANDROID &amp; IOS   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   ANDROID &amp; IOS   </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -1824,7 +1625,7 @@
 	</strong><br>
 	&nbsp;</li>
 <li style="text-align:center"><strong>
-	{{ app()->getLocale() == 'ar' ? 'تقنية الاوديو والفيديو ستريمينج ' : 'AUDIO &amp; VIDEO STREAMING'}}
+	{{ app()->getLocale() == 'ar' ? 'تقنية الاوديو والفيديو ستريمينج ' : 'AUDIO & VIDEO STREAMING'}}
 	</strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -1869,10 +1670,10 @@
 	</strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="akoh3r">
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام ' : 'Choose Plan'}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan'}}
                         </button>
                 </div>
 
@@ -1885,22 +1686,12 @@
 
      ">
                     <div class="pricing-deco      ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>3
                         </div>
                         <h3 class="pricing-title">   IOS      </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   IOS   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   IOS   </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -1916,7 +1707,7 @@
 	</strong><br>
 	&nbsp;</li>
 <li style="text-align:center"><strong>
-	{{ app()->getLocale() == 'ar' ? 'تقنية الاوديو والفيديو ستريمينج ' : 'AUDIO &amp; VIDEO STREAMING'}}
+	{{ app()->getLocale() == 'ar' ? 'تقنية الاوديو والفيديو ستريمينج ' : 'AUDIO & VIDEO STREAMING'}}
 	</strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -1961,14 +1752,14 @@
 	</strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="96gj2i"> {{ app()->getLocale() == 'ar' ? 'اختار النظام ' : 'Choose Plan'}}</button>
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one"> {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan'}}</button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div></div></div><div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev disabled"><i class="fas fa-arrow-left"></i></button><button type="button" role="presentation" class="owl-next disabled"><i class="fas fa-arrow-right"></i></button></div><div class="owl-dots disabled"></div></div>
+						 					 						 					 											 	 </div></div>
 
          </section>
          <section id="GraphicsPhotography" class="price">
@@ -1977,14 +1768,14 @@
 
 
              <h2>
-             {{ app()->getLocale() == 'ar' ? '    جرافيكس وتصوير ' : 'Graphics &amp; Photography'}}
+             {{ app()->getLocale() == 'ar' ? '    جرافيكس وتصوير ' : 'Graphics & Photography'}}
               </h2>
 
 
   						 					   						 					         </div>
 
 
-        <div class="owl-carousel owl-packages owl-theme owl-loaded owl-drag">
+        <div class="packages-plans">
 
 
 
@@ -1999,7 +1790,7 @@
 
 
 
-       <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 1693px;"><div class="owl-item active" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+       <div class="pricing pricing-palden item">
 
 
 
@@ -2009,27 +1800,17 @@
 
      ">
                     <div class="pricing-deco   ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>1
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? '    التصوير الفوتوغرافي ' : 'Photography'}}
                               </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   {{ app()->getLocale() == 'ar' ? '    التصوير الفوتوغرافي ' : 'Photography'}}   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   {{ app()->getLocale() == 'ar' ? '    التصوير الفوتوغرافي ' : 'Photography'}}   </div>
 
                          <p>    </p><p style="text-align:center">
-                             {{ app()->getLocale() == 'ar' ? ' تصوير منتجات ' : 'Products Photos&nbsp;'}}
+                             {{ app()->getLocale() == 'ar' ? ' تصوير منتجات ' : 'Products Photos '}}
                              </p>
 
 <p style="text-align:center">
@@ -2041,19 +1822,19 @@
 </p>
 
 <p style="text-align:center">
-{{ app()->getLocale() == 'ar' ? ' تصوير ديكورات ' : 'Decore Photos&nbsp;'}}
+{{ app()->getLocale() == 'ar' ? ' تصوير ديكورات ' : 'Decore Photos '}}
 </p>
 
 <p style="text-align:center">
-{{ app()->getLocale() == 'ar' ? 'تصوير اشخاص ' : 'Personal Photos&nbsp;'}}
+{{ app()->getLocale() == 'ar' ? 'تصوير اشخاص ' : 'Personal Photos '}}
 </p>
 
 <p style="text-align:center">&nbsp;</p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="7u54uw">
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan'}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan'}}
                         </button>
                 </div>
 
@@ -2068,65 +1849,55 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco   ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>2
                         </div>
                         <h3 class="pricing-title">
-                        {{ app()->getLocale() == 'ar' ? '    تصميم اللوجو و هوية الشركة' : 'Logo &amp; Corporate Identity '}}
+                        {{ app()->getLocale() == 'ar' ? '    تصميم اللوجو و هوية الشركة' : 'Logo & Corporate Identity '}}
                              </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
-			            {{ app()->getLocale() == 'ar' ? '    تصميم اللوجو و هوية الشركة' : 'Logo &amp; Corporate Identity '}}
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+			            {{ app()->getLocale() == 'ar' ? '    تصميم اللوجو و هوية الشركة' : 'Logo & Corporate Identity '}}
 
-			  </li>
+			  </div>
 
                          <p>    </p><p style="text-align:center">
 
-                             {{ app()->getLocale() == 'ar' ? 'تصميم اللوجو ' : 'Logo&nbsp;'}}
+                             {{ app()->getLocale() == 'ar' ? 'تصميم اللوجو ' : 'Logo '}}
                              </p>
 
 <p style="text-align:center">
-    {{ app()->getLocale() == 'ar' ? 'خريطة التصميم ' : 'Logo Guidelines&nbsp;'}}
+    {{ app()->getLocale() == 'ar' ? 'خريطة التصميم ' : 'Logo Guidelines '}}
     </p>
 
 <p style="text-align:center">
-{{ app()->getLocale() == 'ar' ? 'بروفايل الشركة ' : 'Profile or Portfolio&nbsp;'}}
+{{ app()->getLocale() == 'ar' ? 'بروفايل الشركة ' : 'Profile or Portfolio '}}
 </p>
 
 <p style="text-align:center">
-{{ app()->getLocale() == 'ar' ? 'الكروت الشخصية ' : 'Bussiness Cards&nbsp;'}}
+{{ app()->getLocale() == 'ar' ? 'الكروت الشخصية ' : 'Bussiness Cards '}}
 </p>
 
 <p style="text-align:center">
-{{ app()->getLocale() == 'ar' ? 'الورق الرسمي ' : 'Letterhead&nbsp;'}}
+{{ app()->getLocale() == 'ar' ? 'الورق الرسمي ' : 'Letterhead '}}
 </p>
 
 <p style="text-align:center">
-{{ app()->getLocale() == 'ar' ? 'الاظرف  ' : 'Envelops&nbsp;'}}
+{{ app()->getLocale() == 'ar' ? 'الاظرف  ' : 'Envelops '}}
 </p>
 
 <p style="text-align:center">
-{{ app()->getLocale() == 'ar' ? 'الاظرف  ' : 'Flyers&nbsp;'}}
+{{ app()->getLocale() == 'ar' ? 'الاظرف  ' : 'Flyers '}}
 </p>
 
 <p style="text-align:center">
 {{ app()->getLocale() == 'ar' ? ' غلاف صفحات التواصل الاجتماعي  ' : 'Social Media Pages Covers'}}
 </p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="9fz6d5">
-                    {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan'}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                    {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan'}}
                     </button>
                 </div>
 
@@ -2139,49 +1910,39 @@
 
      ">
                     <div class="pricing-deco   ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>3
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? '   تصميمات التغليف ' : 'Packaging Designs '}}
                              </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   {{ app()->getLocale() == 'ar' ? '   تصميمات التغليف ' : 'Packaging Designs '}}   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   {{ app()->getLocale() == 'ar' ? '   تصميمات التغليف ' : 'Packaging Designs '}}   </div>
 
                          <p>    </p><p style="text-align:center">
-                             {{ app()->getLocale() == 'ar' ? ' علب  ' : 'Boxes&nbsp;'}}
+                             {{ app()->getLocale() == 'ar' ? ' علب  ' : 'Boxes '}}
                              </p>
 
 <p style="text-align:center">
-    {{ app()->getLocale() == 'ar' ? ' اكياس   ' : 'Bags&nbsp;'}}
+    {{ app()->getLocale() == 'ar' ? ' اكياس   ' : 'Bags '}}
     </p>
 
 <p style="text-align:center">
-{{ app()->getLocale() == 'ar' ? ' هدايا دعائية   ' : 'Gift Items&nbsp;'}}
+{{ app()->getLocale() == 'ar' ? ' هدايا دعائية   ' : 'Gift Items '}}
 </p>
 
 <p>&nbsp;</p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="d8u77j">
-                        {{ app()->getLocale() == 'ar' ? ' اختار النظام' : 'Choose Plan'}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan'}}
                         </button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div></div></div><div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev disabled"><i class="fas fa-arrow-left"></i></button><button type="button" role="presentation" class="owl-next disabled"><i class="fas fa-arrow-right"></i></button></div><div class="owl-dots disabled"></div></div>
+						 					 						 					 											 	 </div></div>
 
         </section>
 
@@ -2191,14 +1952,14 @@
 
 
              <h2>
-             {{ app()->getLocale() == 'ar' ? '    تصميم الفيديو ' : 'Video &amp; Multimedia'}}
+             {{ app()->getLocale() == 'ar' ? '    تصميم الفيديو ' : 'Video & Multimedia'}}
               </h2>
 
 
   						 					   						 					         </div>
 
 
-        <div class="owl-carousel owl-packages owl-theme owl-loaded owl-drag">
+        <div class="packages-plans">
 
 
 
@@ -2213,38 +1974,28 @@
 
 
 
-       <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 1693px;"><div class="owl-item active" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+       <div class="pricing pricing-palden item">
 
 
 
 
                 <div class="pricing-item">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>1
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? '    تصوير + مونتاج  ' : 'Photography + Montage'}}
                               </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
 			  {{ app()->getLocale() == 'ar' ? '   Start From 30s  ' : 'Start From 30s '}}
-			    </li>
+			    </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
 
-	    {{ app()->getLocale() == 'ar' ? '  تصوير منتجاتك بالشكل الذي تريده.' : 'Plan &amp; Photograph More Than You Need To'}}
+	    {{ app()->getLocale() == 'ar' ? '  تصوير منتجاتك بالشكل الذي تريده.' : 'Plan & Photograph More Than You Need To'}}
 	    </strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -2278,10 +2029,10 @@
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="gznzje">
-                    {{ app()->getLocale() == 'ar' ? 'اختار النظام' : ' Choose Plan'}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                    {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : ' Choose Plan'}}
                     </button>
                 </div>
 
@@ -2296,26 +2047,16 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>2
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? 'فيديو موشن + تعليق صوتي' : ' Motion Graphic + Voice Over'}}
                               </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
 			  {{ app()->getLocale() == 'ar' ? '' : ' Start From 30s'}}
-			     </li>
+			     </div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -2336,7 +2077,7 @@
 	    </strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
-	    {{ app()->getLocale() == 'ar' ? 'تصميم التحريكات داخل الفيديو.' : 'Create The Animation&nbsp;'}}
+	    {{ app()->getLocale() == 'ar' ? 'تصميم التحريكات داخل الفيديو.' : 'Create The Animation '}}
 	    </strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
@@ -2348,14 +2089,14 @@
 	    </strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
-	    {{ app()->getLocale() == 'ar' ? 'عمل موسيقى خاصة للحفاظ على حقوق الملكية ' : 'Create&nbsp;your exclusive music to protect your copyrights&nbsp;'}}
+	    {{ app()->getLocale() == 'ar' ? 'عمل موسيقى خاصة للحفاظ على حقوق الملكية ' : 'Create your exclusive music to protect your copyrights '}}
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="6wtwe">
-                    {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                    {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan '}}
                     </button>
                 </div>
 
@@ -2368,24 +2109,14 @@
 
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>3
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? '    تصوير فيديو + المونتاج       ' : 'Video Shooting + Montage'}}
                               </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   Start From 10s   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i> {{ app()->getLocale() == 'ar' ? 'تبدأ من 10 ثوانٍ' : 'Start From 10s' }}</div>
 
                          <p>    </p><ul>
 	<li style="text-align:center"><strong>
@@ -2418,20 +2149,20 @@
 	    </strong><br>
 	&nbsp;</li>
 	<li style="text-align:center"><strong>
-	    {{ app()->getLocale() == 'ar' ? 'عمل موسيقى خاصة للحفاظ على حقوق الملكية ' : 'Create&nbsp;your exclusive music to protect your copyrights&nbsp;'}}
+	    {{ app()->getLocale() == 'ar' ? 'عمل موسيقى خاصة للحفاظ على حقوق الملكية ' : 'Create your exclusive music to protect your copyrights '}}
 	    </strong></li>
 </ul>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="8v5lv8">
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan '}}
                     </button>
                 </div>
 
 
 
-						 					 						 					 											 	 </div></div></div></div><div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev disabled"><i class="fas fa-arrow-left"></i></button><button type="button" role="presentation" class="owl-next disabled"><i class="fas fa-arrow-right"></i></button></div><div class="owl-dots disabled"></div></div>
+						 					 						 					 											 	 </div></div>
 
         </section>
 
@@ -2441,14 +2172,14 @@
 
 
              <h2>
-             {{ app()->getLocale() == 'ar' ? '     الانتاج الموسيقي ' : 'Music Production'}}
+             {{ app()->getLocale() == 'ar' ? 'الإنتاج الموسيقي' : 'Music Production'}}
               </h2>
 
 
   						 					   						 					         </div>
 
 
-        <div class="owl-carousel owl-packages owl-theme owl-loaded owl-drag">
+        <div class="packages-plans">
 
 
 
@@ -2463,7 +2194,7 @@
 
 
 
-       <div class="owl-stage-outer"><div class="owl-stage" style="transform: translate3d(0px, 0px, 0px); transition: all; width: 1693px;"><div class="owl-item active" style="width: 1692.44px;"><div class="pricing pricing-palden item">
+       <div class="pricing pricing-palden item">
 
 
 
@@ -2473,26 +2204,16 @@
 
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>1
                         </div>
                         <h3 class="pricing-title">
-                        {{ app()->getLocale() == 'ar' ? '    التأليف والموسيقى التصويرية ' : 'Composing &amp; Soundtrack'}}
+                        {{ app()->getLocale() == 'ar' ? '    التأليف والموسيقى التصويرية ' : 'Composing & Soundtrack'}}
                               </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   Composing &amp; Soundtrack   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i> {{ app()->getLocale() == 'ar' ? 'التأليف والموسيقى التصويرية' : 'Composing & Soundtrack' }}</div>
 
-                         <p>    </p><h2>{{ app()->getLocale() == 'ar' ? '    التأليف والموسيقى التصويرية ' : 'Composing &amp; Soundtrack'}}</h2>
+                         <p>    </p><h4>{{ app()->getLocale() == 'ar' ? '    التأليف والموسيقى التصويرية ' : 'Composing & Soundtrack'}}</h4>
 
 <p>
     {{ app()->getLocale() == 'ar' ? '- حقوق الملكية لأنها قطعة فريدة ' : '- Copyright protection as it is an original piece'}}
@@ -2520,10 +2241,10 @@
 
 <p>&nbsp;</p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="sx5eut">
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan '}}
                         </button>
                 </div>
 
@@ -2538,26 +2259,16 @@
     pricing__item--featured
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>2
                         </div>
                         <h3 class="pricing-title">
                         {{ app()->getLocale() == 'ar' ? '   الكتاب الصوتي      ' : 'Audio Book'}}
                               </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   {{ app()->getLocale() == 'ar' ? '   الكتاب الصوتي      ' : 'Audio Book'}}   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>   {{ app()->getLocale() == 'ar' ? '   الكتاب الصوتي      ' : 'Audio Book'}}   </div>
 
-                         <p>    </p><h2>{{ app()->getLocale() == 'ar' ? '   الكتاب الصوتي      ' : 'Audio Book'}}</h2>
+                         <p>    </p><h4>{{ app()->getLocale() == 'ar' ? '   الكتاب الصوتي      ' : 'Audio Book'}}</h4>
 
 <p>
 {{ app()->getLocale() == 'ar' ? '  - ترجمة كاملة لأي كتاب ' : '- Complete transcription for any book'}}
@@ -2571,10 +2282,10 @@
     {{ app()->getLocale() == 'ar' ? '- سعر مميز' : '- Attractive price'}}
     </p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="hiac5">
-                        {{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">
+                        {{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan '}}
                         </button>
                 </div>
 
@@ -2587,34 +2298,24 @@
 
      ">
                     <div class="pricing-deco  ">
-                        <svg class="pricing-deco-img" enable-background="new 0 0 300 100" height="100px" id="Layer_1" preserveAspectRatio="none" version="1.1" viewBox="0 0 300 100" width="300px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
-                            <path class="deco-layer deco-layer--1" d="M30.913,43.944c0,0,42.911-34.464,87.51-14.191c77.31,35.14,113.304-1.952,146.638-4.729
-	c48.654-4.056,69.94,16.218,69.94,16.218v54.396H30.913V43.944z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--2" d="M-35.667,44.628c0,0,42.91-34.463,87.51-14.191c77.31,35.141,113.304-1.952,146.639-4.729
-	c48.653-4.055,69.939,16.218,69.939,16.218v54.396H-35.667V44.628z" fill="#FFFFFF" opacity="0.6"></path>
-                            <path class="deco-layer deco-layer--3" d="M43.415,98.342c0,0,48.283-68.927,109.133-68.927c65.886,0,97.983,67.914,97.983,67.914v3.716
-	H42.401L43.415,98.342z" fill="#FFFFFF" opacity="0.7"></path>
-                            <path class="deco-layer deco-layer--4" d="M-34.667,62.998c0,0,56-45.667,120.316-27.839C167.484,57.842,197,41.332,232.286,30.428
-	c53.07-16.399,104.047,36.903,104.047,36.903l1.333,36.667l-372-2.954L-34.667,62.998z" fill="#FFFFFF"></path>
-                        </svg>
                         <div class="pricing-price"><span class="pricing-currency"></span>3
                         </div>
                         <h3 class="pricing-title">
-                            {{ app()->getLocale() == 'ar' ? 'اختار النظام' : ' Sonic Branding'}}
+                            {{ app()->getLocale() == 'ar' ? 'الهوية الصوتية' : 'Sonic Branding' }}
                                      </h3>
                     </div>
-                    <ul class="pricing-feature-list">
-			  <li class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
-			  {{ app()->getLocale() == 'ar' ? 'اختار النظام' : ' Sonic Branding'}}   </li>
+                    <div class="pricing-feature-list">
+			  <div class="pricing-feature pricing-feature-check"><i class="fa fa-check"></i>
+			  {{ app()->getLocale() == 'ar' ? 'الهوية الصوتية' : 'Sonic Branding' }}   </div>
 
-                         <p>    </p><h2>{{ app()->getLocale() == 'ar' ? 'اختار النظام' : ' Sonic Branding'}}</h2>
+                         <p>    </p><h4>{{ app()->getLocale() == 'ar' ? 'الهوية الصوتية' : 'Sonic Branding' }}</h4>
 
 <p>
-    {{ app()->getLocale() == 'ar' ? '- زيادة المعرفة بالمنتج' : ' - Increases Familiarity.&nbsp;'}}
+    {{ app()->getLocale() == 'ar' ? '- زيادة المعرفة بالمنتج' : ' - Increases Familiarity. '}}
     </p>
 
 <p>
-    {{ app()->getLocale() == 'ar' ? '- تربط قيم المنتج بالمشتري' : ' - Connects Product Values to Buyers.&nbsp;'}}
+    {{ app()->getLocale() == 'ar' ? '- تربط قيم المنتج بالمشتري' : ' - Connects Product Values to Buyers. '}}
     </p>
 
 <p>
@@ -2633,58 +2334,41 @@
     {{ app()->getLocale() == 'ar' ? '- أسعار مغرية' : '- Attractive price'}}
     </p>       <p></p>
 
-                    </ul>
+                    </div>
 
-                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one" fdprocessedid="9dxah">{{ app()->getLocale() == 'ar' ? 'اختار النظام' : 'Choose Plan '}}
+                    <button type="button" class="btn btn-theme price-btn" data-toggle="modal" data-target="#package-one">{{ app()->getLocale() == 'ar' ? 'اختر الباقة' : 'Choose Plan '}}
                     </button>
                 </div>
 
 
 
-    </div></div></div></div><div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev disabled"><i class="fas fa-arrow-left"></i></button><button type="button" role="presentation" class="owl-next disabled"><i class="fas fa-arrow-right"></i></button></div><div class="owl-dots disabled"></div></div>
+    </div></div>
 
         </section>
     <!-- END :: Partners section -->
 @endsection
 
 @push('js')
-    <script src="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/owl.carousel.min.js"></script>
-
     <script>
-        (function ($) {
-            "use strict";
-            // Latest-news-carousel
-            $(".latest-news-carousel").owlCarousel({
-                autoplay: true,
-                smartSpeed: 2000,
-                center: false,
-                dots: true,
-                loop: true,
-                margin: 25,
-                nav : true,
-                navText : [
-                    '<i class="bi bi-arrow-left"></i>',
-                    '<i class="bi bi-arrow-right"></i>'
-                ],
-                responsiveClass: true,
-                responsive: {
-                    0:{
-                        items:1
-                    },
-                    576:{
-                        items:1
-                    },
-                    768:{
-                        items:2
-                    },
-                    992:{
-                        items:3
-                    },
-                    1200:{
-                        items:4
-                    }
-                }
-            });
-        })(jQuery);
+        // The hard-coded plan lists contain spacer rows (only &nbsp; / empty <strong>), which render as blank
+        // check-marked lines in the cards; hide them so every visible row carries real text.
+        document.querySelectorAll('.pricing-feature-list li, .pricing-feature-list p').forEach(function (row) {
+            if (!row.textContent.replace(/[\s\u00a0\u200b]/g, '') && !row.querySelector('img, svg, video, iframe')) row.hidden = true;
+        });
+        // "Choose Plan" targeted a Bootstrap modal (#package-one) that is not on the page, and Bootstrap's JS
+        // is not loaded, so the buttons did nothing. They now open the contact form with the service and the
+        // plan prefilled in its subject field (the contact page reads ?subject=).
+        document.addEventListener('click', function (event) {
+            var btn = event.target.closest && event.target.closest('.pricing-palden .price-btn, .price .price-btn');
+            if (!btn) return;
+            event.preventDefault();
+            var section = btn.closest('section.price');
+            var item = btn.closest('.pricing-item');
+            var parts = [section && section.querySelector('.packages-title h2'), item && item.querySelector('.pricing-title')]
+                .map(function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; })
+                .filter(Boolean);
+            var url = @json(route(app()->getLocale() == 'ar' ? 'front.contact.us.page.ar' : 'front.contact.us.page'));
+            window.location.href = url + (parts.length ? '?subject=' + encodeURIComponent(parts.join(' — ')) : '');
+        });
     </script>
 @endpush

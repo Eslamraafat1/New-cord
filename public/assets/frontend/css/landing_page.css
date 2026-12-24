@@ -1,10 +1,9 @@
-/* Google Font CDN Link */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+/* WAN contact card. Arabic-only page (html lang=ar dir=rtl); Cairo is loaded by the template. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    font-family: "Cairo", sans-serif;
     
 }
 body {
@@ -240,3 +239,14 @@ body{
 .font-title{
     font-family: "Cairo", sans-serif !important;
 }
+/* RTL page: keep the original composition (contact details on the left, form on the right). */
+[dir="rtl"] .container .content { flex-direction: row-reverse; }
+@media (max-width: 820px) { [dir="rtl"] .container .content { flex-direction: column; } }
+.content .left-side .details .text-one a { color: inherit; text-decoration: none; }
+.content .left-side .details .text-one a:hover, .content .left-side .details a:hover i { color: #0d2645; }
+.right-side .input-box input:focus-visible,
+.right-side .input-box textarea:focus-visible { box-shadow: 0 0 0 2px #0d2645; background: #fff; }
+.form-btn:hover { background: #163a66; }
+.form-btn:focus-visible, .details a:focus-visible { outline: 2px solid #0d2645; outline-offset: 3px; }
+/* the <hr> separator only belongs to the stacked (phone) layout; on desktop it showed as a stray dot */
+@media (min-width: 821px) { .rightt { display: none; } }

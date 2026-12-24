@@ -1,3 +1,4 @@
+{{-- ARCHIVED 2026-12-24: orphan view, no route renders it (moved from resources/views/frontend/pages/leads.blade.php). Not a live page. --}}
 @extends('frontend.layouts.master')
 
 @section('title', 'اعلن معنا')

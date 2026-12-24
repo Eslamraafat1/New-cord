@@ -22,3 +22,259 @@
 @media (prefers-reduced-motion: reduce) {
   [data-three-hero] { display: none; }
 }
+
+/* Hallmark-inspired interaction system */
+:root {
+  --hm-ease: cubic-bezier(.22, 1, .36, 1);
+  --hm-fast: 160ms;
+  --hm-normal: 320ms;
+  --hm-accent: #c3622a;
+}
+
+/* Pointer-reactive layers only make sense on a precise pointer. */
+.pointer-aura {
+  display: none !important;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cord-cursor-ring, .project-gallery-cursor {
+    display: none !important;
+  }
+}
+/* GSAP drives the ring position/scale, so limit CSS transitions to colour. */
+.cord-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--hm-accent);
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity .28s ease, border-color .28s ease, background .28s ease;
+}
+.cord-cursor-ring.is-visible { opacity: .85; }
+.cord-cursor-ring.is-active {
+  border-color: var(--hm-accent);
+  background: rgba(195, 98, 42, .12);
+}
+/* Companion dot: GSAP owns its transform, CSS only fades it. */
+.cord-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hm-accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s ease;
+  will-change: transform;
+}
+.cord-cursor-dot.is-visible { opacity: 1; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cord-cursor-dot { display: none !important; }
+}
+
+.service-tile, .story-card, .journal-card, .insight-card, .project-card,
+.editorial-card, .case-feature-card, .board-card, .client-tile, .offer-item-card {
+  min-width: 0;
+  transition: box-shadow var(--hm-normal) var(--hm-ease), border-color var(--hm-normal) var(--hm-ease);
+}
+
+.journal-card__media, .insight-card__media, .project-card__media {
+  overflow: hidden;
+}
+.journal-card__media img, .insight-card__media img, .project-card__media img {
+  transition: transform 650ms var(--hm-ease);
+}
+
+.service-tile__icon, .service-tile__arrow, .story-card__symbol,
+.journal-card__arrow, .project-card__index {
+  transition: transform var(--hm-normal) var(--hm-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .journal-card:hover .journal-card__media img,
+  .insight-card:hover .insight-card__media img,
+  .project-card:hover .project-card__media img { transform: scale(1.045); }
+  .service-tile:hover .service-tile__icon { transform: translateY(-4px) rotate(-6deg); }
+  .service-tile:hover .service-tile__arrow,
+  .journal-card:hover .journal-card__arrow { transform: translate(3px, -3px); }
+  [dir="rtl"] .service-tile:hover .service-tile__arrow,
+  [dir="rtl"] .journal-card:hover .journal-card__arrow { transform: translate(-3px, -3px); }
+  .story-card:hover .story-card__symbol { transform: rotate(30deg); }
+  .client-tile:hover, .board-card:hover, .offer-item-card:hover {
+    box-shadow: 0 12px 32px rgba(6, 40, 66, .12);
+  }
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--hm-accent);
+  outline-offset: 3px;
+}
+.contact-form :is(input, textarea) { min-width: 0; max-width: 100%; }
+.hero-progress span { width: 100%; }
+.section-sculpture {
+  position: absolute;
+  /* clear of the section index label pinned to the same top corner */
+  inset-inline-end: clamp(260px, 24vw, 400px);
+  top: clamp(40px, 5vw, 72px);
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  opacity: .42;
+  z-index: 0;
+}
+.cord-home :is(.home-services, .home-journal, .home-insights, .home-portfolio) > :is(.section-heading, .services-bento, .journal-grid, .insights-track, .project-gallery-viewport) {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 1199px), (prefers-reduced-motion: reduce) {
+  .section-sculpture { display: none; }
+}
+.section-stage :is(h1, h2, h3), .editorial-hero :is(h1, h2, h3) {
+  overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journal-card__media img, .insight-card__media img, .project-card__media img,
+  .service-tile__icon, .service-tile__arrow, .story-card__symbol,
+  .journal-card__arrow, .project-card__index { transition: none !important; }
+  .logo-marquee__track, .kinetic-ribbon__track { animation: none !important; }
+  .logo-marquee__track { flex-wrap: wrap; }
+}
+
+/* Scroll stacks use opaque surfaces so text on the cards stays legible. */
+@media (min-width: 320px) and (min-height: 460px) and (prefers-reduced-motion: no-preference) {
+  .cord-home :is(.home-services, .home-journal, .home-insights, .home-portfolio),
+  .cord-home .project-gallery-viewport { overflow: visible !important; }
+
+  .cord-home .is-scroll-stack {
+    display: block !important;
+    overflow: visible !important;
+    mask-image: none !important;
+    padding: 0 0 24px !important;
+    scroll-snap-type: none !important;
+    isolation: isolate;
+  }
+  .cord-home .is-scroll-stack > * {
+    position: sticky !important;
+    top: min(var(--stack-top), calc(100dvh - var(--stack-height, 0px) - 16px)) !important;
+    z-index: calc(var(--stack-index) + 1);
+    margin: 0 0 26px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    box-shadow: 0 15px 42px rgba(3, 26, 43, .18);
+  }
+  .cord-home .is-scroll-stack--services > .service-tile {
+    display: grid !important;
+    grid-template-columns: 76px minmax(0, .8fr) minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 20px;
+    min-height: 220px;
+    padding: clamp(24px, 4vw, 58px) !important;
+    background: linear-gradient(135deg, #062842, #103c54) !important;
+    border: 1px solid #ffffff26;
+    border-radius: 22px 22px 58px 22px !important;
+    color: #fff;
+    transition: box-shadow .32s var(--hm-ease) !important;
+  }
+  .cord-home .is-scroll-stack--services > .service-tile:nth-child(even) {
+    background: linear-gradient(135deg, #123b52, #062842) !important;
+  }
+  .is-scroll-stack--services .service-tile :is(h3, p) { color: #fff !important; margin: 0 !important; }
+  .is-scroll-stack--services .service-tile__index { display: none; }
+  .is-scroll-stack--services .service-tile__icon { position: static !important; }
+  .is-scroll-stack--services .service-tile__arrow { position: static !important; }
+
+  .cord-home .is-scroll-stack--journal > .journal-card,
+  .cord-home .is-scroll-stack--insights > .insight-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    grid-template-rows: auto auto auto auto;
+    align-content: center;
+    column-gap: clamp(24px, 4vw, 64px);
+    row-gap: 10px;
+    padding: clamp(18px, 2.5vw, 38px) !important;
+    border-radius: 24px 24px 54px 24px !important;
+    background: #fff !important;
+  }
+  .is-scroll-stack--journal > .journal-card:nth-child(even),
+  .is-scroll-stack--insights > .insight-card:nth-child(even) { background: #f7f2ed !important; }
+  .is-scroll-stack :is(.journal-card__media, .insight-card__media) {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    height: clamp(220px, 25vw, 340px) !important;
+    margin: 0 !important;
+  }
+  .is-scroll-stack :is(.journal-card__meta, .insight-card__meta, h3, p, .journal-card__read, .insight-card__read) {
+    grid-column: 2;
+    margin: 0 !important;
+    min-width: 0;
+  }
+  .cord-home .is-scroll-stack--projects > .project-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr);
+    align-items: center;
+    gap: clamp(20px, 4vw, 60px);
+    padding: clamp(16px, 2.5vw, 36px) !important;
+    background: #062842 !important;
+    border-radius: 24px 24px 54px 24px;
+  }
+  .is-scroll-stack--projects .project-card__media { height: clamp(240px, 29vw, 420px) !important; }
+  .is-scroll-stack--projects .project-card h3 { color: #fff !important; }
+  .cord-home .home-portfolio:has(.is-scroll-stack)::after { display: none; }
+}
+
+@media (max-width: 899px) and (min-height: 460px) and (prefers-reduced-motion: no-preference) {
+  .cord-home .is-scroll-stack > * { margin-bottom: 16px !important; }
+  .cord-home .is-scroll-stack--journal > .journal-card,
+  .cord-home .is-scroll-stack--insights > .insight-card,
+  .cord-home .is-scroll-stack--projects > .project-card {
+    display: block !important;
+    padding: 14px !important;
+    border-radius: 18px 18px 34px 18px !important;
+  }
+  .cord-home .is-scroll-stack :is(.journal-card__media, .insight-card__media, .project-card__media) {
+    height: clamp(120px, 31vw, 210px) !important;
+    margin: 0 0 10px !important;
+  }
+  .cord-home .is-scroll-stack :is(h3, p, .journal-card__meta, .insight-card__meta, .journal-card__read, .insight-card__read) {
+    position: static !important;
+    margin: 0 0 6px !important;
+  }
+  .cord-home .is-scroll-stack :is(h3) { font-size: clamp(19px, 5vw, 25px) !important; line-height: 1.2 !important; }
+  .cord-home .is-scroll-stack :is(p) { font-size: 14px !important; line-height: 1.45 !important; }
+  .cord-home .is-scroll-stack--services > .service-tile {
+    display: block !important;
+    min-height: 0;
+    padding: 22px !important;
+  }
+  .cord-home .is-scroll-stack--services .service-tile__icon { margin-bottom: 10px; }
+}
+
+/* ScrollTrigger pins this viewport while successive cards slide over it. */
+@media (min-width: 320px) and (min-height: 460px) and (prefers-reduced-motion: no-preference) {
+  .cord-home .is-scroll-stack.is-pinned-stack {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: clip !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  .cord-home .is-scroll-stack.is-pinned-stack > * {
+    grid-area: 1 / 1;
+    position: relative !important;
+    top: auto !important;
+    margin: 0 !important;
+    align-self: stretch;
+    transform-origin: 50% 0%;
+    will-change: transform;
+  }
+}

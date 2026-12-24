@@ -1,225 +1,77 @@
 @extends('frontend.layouts.master')
-@push('styles')
-    <style>
-        @media only screen and (max-width: 390px){
-               .latest-news .latest-news-carousel.owl-carousel .owl-nav .owl-prev {
-                position: absolute !important;
-                top: -60px !important;
-                right: 299px;
-             
-            }
-        }
-        @media only screen and (max-width: 375px){
-               .latest-news .latest-news-carousel.owl-carousel .owl-nav .owl-prev {
-              position: absolute !important;
-                top: -60px !important;
-             right: 282px;
-             
-            }
-            
-        }
-        @media only screen and (max-width: 414px){
-               .latest-news .latest-news-carousel.owl-carousel .owl-nav .owl-prev {
-             position: absolute !important;
-            top: -60px !important;
-             right: 334px;
-             
-            }
-            
-        }
-        @media only screen and (max-width: 390px){
-               .latest-news .latest-news-carousel.owl-carousel .owl-nav .owl-prev {
-             position: absolute !important;
-            top: -60px !important;
-             right: 300px;
-             
-            }
-            
-        }
-        @media only screen and (max-width: 393px){
-               .latest-news .latest-news-carousel.owl-carousel .owl-nav .owl-prev {
-             position: absolute !important;
-            top: -60px !important;
-             right: 300px;
-             
-            }
-            
-        }
-        @media only screen and (max-width: 360px){
-               .latest-news .latest-news-carousel.owl-carousel .owl-nav .owl-prev {
-               position: absolute !important;
-                top: -60px !important;
-                right: 259px;
-             
-            }
-            
-        }
-    </style>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/assets/owl.carousel.min.css" rel="stylesheet">
+@section('title', app()->getLocale() == 'ar' ? 'معرض الصور' : 'Gallery')
+@section('meta')
+    <meta name="description" content="{{ app()->getLocale() == 'ar' ? 'لقطات من أعمالنا وكواليس فريق كورد ديجيتال.' : 'Moments from our work and behind the scenes at Cord Digital.' }}">
+@stop
+
+@push('studio-styles')
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-pages.css')) }}">
 @endpush
 
 @section('content')
-    <!-- BEGIN :: page header section -->
-    <section class="breadcrumb_area_two">
-        <div class="breadcrumb_inner"  style="background-color: #222d3e3d;">
-            <div class="vigo_container_two">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="page_header">
-                            <h1 class="soma">معرض الصور</h1>
-                        </div>
-                        <div class="breadcrumb_text soma">
-                            <p class="soma"><a href="{{ url('/') }}">الصفحة الرئيسية</a> | <span> معرض الصور </span></p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+    @php($isAr = app()->getLocale() == 'ar')
+    <section class="editorial-hero">
+        <div class="editorial-hero__inner">
+            <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'من داخل الاستوديو' : 'INSIDE THE STUDIO' }}</span>
+            <h1>{{ $isAr ? 'معرض الصور' : 'Gallery' }}</h1>
+            <p>{{ $isAr ? 'لقطات من أعمالنا وكواليس فريق كورد ديجيتال.' : 'Moments from our work and behind the scenes at Cord Digital.' }}</p>
         </div>
     </section>
-    <!-- END :: page header section -->
 
-    <!-- BEGIN :: galleries section -->
-    <section id="portfolio" class="portfolio_area_two section_padding_two">
-        <div class="vigo_container_two">
-            <div class="row">
-                <div class="col-xl-12 ">
-                    <div class="portfolio-inner-wrapper">
-                        <div class="grid row">
-                            @foreach($galleries as $gallery)
-                                <!-- single image -->
-                                <div class=" grid-item two col-12 col-sm-12 col-md-4  col-lg-4 col-xl-4">
-                                    <div class="">
-                                        <a href="{{ $gallery->galleryVideo }}" title="{{ $gallery->title }}">
-                                            <video src="{{ $gallery->galleryVideo }}" class="haight3 soma  popup-video" alt=""   type="video/mp4" controls>
-                                            </video>
-                                        </a>
-                                        <!--<div class="overlay"></div>-->
-                                        <div class="portfolio_details">
-                                            <a href="{{ $gallery->galleryVideo }}" title="{{ $gallery->title }}" >
-                                                <h5 class="galerry soma">{{ $gallery->title }}</h5>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- single image -->
-                            @endforeach
-                        </div>
-                    </div>
-                    <div class="load_more_portfolio">
-                        {{ $galleries->links() }}
-                    </div>
-                </div>
-
-                <div class="col-md-12">
-                    <div class="container-fluid container-fluidd latest-news py-5">
-                        <div class="container py-5">
-                            <h2 class="mb-4 prod shrka soma">شركاؤنا</h2>
-                            <div class="latest-news-carousel owl-carousel Carsoul" >
-                                @foreach($partners as $partner)
-                                    <div class="latest-news-item">
-                                        <div class="bg-light bokrea" >
-                                            <div class="rounded-top overflow-hidden parternrrr">
-                                                <img
-                                                    src="{{ $partner->partner_image }}"
-                                                    alt="{{ $partner->name }}"
-                                                    class="parternrr wightt "
-                                                />
-                                            </div>
-                                            <div class="d-flex flex-column p-4"></div>
-                                        </div>
-                                    </div>
-                                @endforeach
+    <section class="gallery-stage section-stage reel" aria-label="{{ $isAr ? 'معرض الصور' : 'Gallery' }}">
+        <div class="about-stage-inner">
+            @if($galleries->count())
+                <div class="reel__grid">
+                    @foreach($galleries as $gallery)
+                        <article class="reel__item">
+                            <div class="reel__media">
+                                <span class="reel__num" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                <video src="{{ $gallery->galleryVideo }}" controls preload="metadata" playsinline></video>
                             </div>
-                        </div>
+                            @if($gallery->title)
+                                <h2 class="reel__title">{{ $gallery->title }}</h2>
+                            @endif
+                        </article>
+                    @endforeach
+                </div>
+                <div class="editorial-pagination">{{ $galleries->links() }}</div>
+            @else
+                <div class="polish-empty" role="status">
+                    <span class="polish-empty__mark" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><rect x="20" y="30" width="80" height="60" rx="14" /><path d="M52 48 L72 60 L52 72 Z" /><path d="M20 44 H100" /></svg></span>
+                    <p class="polish-empty__title">{{ $isAr ? 'لا توجد عناصر في المعرض حالياً.' : 'There are no gallery items yet.' }}</p>
+                    <div class="polish-empty__actions">
+                        <a class="polish-btn polish-btn--solid" href="{{ url($isAr ? '/ar/case-study' : '/case-study') }}"><span>{{ $isAr ? 'شاهد أعمالنا' : 'Explore our work' }}</span><i aria-hidden="true">↗</i></a>
+                        <a class="polish-btn polish-btn--line" href="{{ url($isAr ? '/ar' : '/') }}"><span>{{ $isAr ? 'الصفحة الرئيسية' : 'Home' }}</span><i aria-hidden="true">↗</i></a>
                     </div>
                 </div>
-            </div>
+            @endif
         </div>
     </section>
-    <!-- END :: galleries section -->
+
+    @if($partners->count())
+        <section class="board-stage section-stage gallery-partners crew" aria-labelledby="crew-title">
+            <div class="about-stage-inner">
+                <header class="crew__head">
+                    <span class="polish-tag"><i></i>{{ $isAr ? 'القيادة' : 'LEADERSHIP' }}</span>
+                    <h2 id="crew-title">{{ $isAr ? 'شركاؤنا' : 'Our Partners' }}</h2>
+                    <a class="polish-link" href="{{ route($isAr ? 'front.partner.page.ar' : 'front.partner.page') }}"><span>{{ $isAr ? 'الإدارة العليا' : 'Top Management' }}</span><i aria-hidden="true">↗</i></a>
+                </header>
+                <div class="crew__grid">
+                    @foreach($partners as $partner)
+                        <article class="crew__card">
+                            <div class="crew__media">
+                                <img src="{{ $partner->partner_image }}" alt="{{ $isAr ? $partner->alt_text_ar : $partner->alt_text_en }}" loading="lazy" decoding="async">
+                                <span class="crew__num" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            </div>
+                            <div class="crew__body">
+                                <span class="crew__role">{{ $isAr ? $partner->position_ar : $partner->position_en }}</span>
+                                <h3 class="crew__name">{{ $isAr ? $partner->name_ar : $partner->name_en }}</h3>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 @endsection
-
-@push('js')
-    <script src="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/owl.carousel.min.js"></script>
-    <script>
-        (function ($) {
-
-            "use strict";
-            // Latest-news-carousel
-            $(".latest-news-carousel").owlCarousel({
-                autoplay: true,
-                smartSpeed: 2000,
-                center: false,
-                dots: true,
-                loop: true,
-                margin: 25,
-                nav : true,
-                navText : [
-                    '<i class="bi bi-arrow-left"></i>',
-                    '<i class="bi bi-arrow-right"></i>'
-                ],
-                responsiveClass: true,
-                responsive: {
-                    0:{
-                        items:1
-                    },
-                    576:{
-                        items:1
-                    },
-                    768:{
-                        items:2
-                    },
-                    992:{
-                        items:3
-                    },
-                    1200:{
-                        items:4
-                    }
-                }
-            });
-            // What's New carousel
-            $(".whats-carousel").owlCarousel({
-                autoplay: true,
-                smartSpeed: 3000,
-                center: false,
-                dots: true,
-                loop: true,
-                margin: 25,
-                nav : true,
-                navText : [
-                    '<i class="bi bi-arrow-left"></i>',
-                    '<i class="bi bi-arrow-right"></i>'
-                ],
-                responsiveClass: true,
-                responsive: {
-                    0:{
-                        items:1
-                    },
-                    576:{
-                        items:1
-                    },
-                    768:{
-                        items:2
-                    },
-                    992:{
-                        items:2
-                    },
-                    1200:{
-                        items:2
-                    }
-                }
-            });
-
-        })(jQuery);
-
-    </script>
-<script src="https://unpkg.com/scrollreveal"></script>
-<script>
-    ScrollReveal().reveal('.soma ', { origin: 'bottom' , delay: 500  });
-</script>
-@endpush
-

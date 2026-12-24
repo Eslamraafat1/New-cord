@@ -1,26 +1,34 @@
 <!DOCTYPE html>
-<!-- Website - www.codingnepalweb.com -->
-<html lang="en" dir="ltr">
+{{-- WAN (a Cord Digital client) contact card. Standalone page; its content is Arabic only, in both
+     /page/landing-page and /ar/page/landing-page, so it is always lang=ar dir=rtl, canonicalised to the
+     Arabic URL, and has no language switch (there is no English version). --}}
+@php
+    $lpArUrl = preg_replace('#^http://#i', 'https://', route('landing-page.page.ar'));
+    $lpFlash = $errors->any() || session('failed') || session('error') || session('success');
+@endphp
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8" />
-    <title>وان</title>
-    <link rel="canonical" href="{{ preg_replace('#^http://#i', 'https://', url()->current()) }}">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/landing_page.css') }}" />
-    <!-- Fontawesome CDN Link -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
-    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css'>
-    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'>
-     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تواصل معنا | وان</title>
+    <meta name="description" content="تواصل مع وان: العنوان ورقم الهاتف والبريد الإلكتروني، أو أرسل رسالتك مباشرة من خلال النموذج.">
+    <link rel="canonical" href="{{ $lpArUrl }}">
+    <link rel="alternate" hreflang="ar" href="{{ $lpArUrl }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $lpArUrl }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/landing_page.css') . '?v=' . filemtime(public_path('assets/frontend/css/landing_page.css')) }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    @if($lpFlash)
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css" rel="stylesheet">
+    @endif
 </head>
 <body>
 <div class="container">
     <div class="imagee">
         <a href="{{ url('/') }}">
-            <img class="imaego" src="{{ asset('assets/frontend/img/wan-logo.png') }}" alt="">
+            <img class="imaego" src="{{ asset('assets/frontend/img/wan-logo.png') }}" alt="وان" width="180" height="80" decoding="async">
         </a>
     </div>
     <div class="content">
@@ -28,54 +36,48 @@
             <div class="address details">
               <i class="fas fa-map-marker-alt"></i>
               <div class="topic font-title">العنوان</div>
-              <div class="text-one font-title" style="direction: rtl;"> 3561 - سليمان بن عبدالملك بن مروان - حي طويق - 8496</div>
+              <div class="text-one font-title"> 3561 - سليمان بن عبدالملك بن مروان - حي طويق - 8496</div>
             </div>
             
             <div class="phone details">
                 <a href="tel:0112962599" class="phone-2">
                     <i class="fas fa-phone-alt"></i>
                     <div class="topic font-title">التليفون</div>
-                    <div class="text-one number font-title">0112962599</div>
+                    <div class="text-one number font-title" dir="ltr">0112962599</div>
                 </a>
             </div>
             
             <div class="email details">
                 <i class="fas fa-envelope"></i>
                 <div class="topic font-title">الايميل</div>
-                <div class="text-one font-title">info@wan.com.sa</div>
+                <div class="text-one font-title"><a href="mailto:info@wan.com.sa" dir="ltr">info@wan.com.sa</a></div>
             </div>
             
             <div style="display: flex">
                 <div class="details face">
-                    <a href="https://www.facebook.com/profile.php?id=61554500860586" target="_blank">
+                    <a href="https://www.facebook.com/profile.php?id=61554500860586" target="_blank" rel="noopener" aria-label="Facebook">
                         <i class="fa-brands fa-facebook"></i>
                     </a>
                 </div>
 
                 <div class="details face">
-                    <a href="#!" target="_blank">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                </div>
-
-                <div class="details face">
-                    <a href="https://www.instagram.com/wanupvc/" target="_blank">
+                    <a href="https://www.instagram.com/wanupvc/" target="_blank" rel="noopener" aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
                 </div>
 
                 <div class="details face">
-                    <a href="https://twitter.com/wan21477" target="_blank">
-                        <i class="fa-brands fa-x"></i>
+                    <a href="https://twitter.com/wan21477" target="_blank" rel="noopener" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
                     </a>
                 </div>
             </div>
         </div>
         <hr class="rightt">
-        <div class="right-side" style="direction: rtl">
-            <div class="topic-text font-title">تواصل معنا</div>
-            <p class="font-title">إذا كان لديك أي عمل مني أو أي نوع من الاستفسارات المتعلقة بالبرنامج التعليمي الخاص بي، يمكنك أن ترسل لي رسالة من هنا. إنه لمن دواعي سروري أن أساعدك.</p>
-            <form action="{{ route('front.contact.us.store') }}" method="post">
+        <div class="right-side">
+            <h1 class="topic-text font-title">تواصل معنا</h1>
+            <p class="font-title">أرسل لنا استفسارك من خلال النموذج، وسنتواصل معك في أقرب وقت.</p>
+            <form action="{{ route(app()->getLocale() == 'ar' ? 'front.contact.us.store.ar' : 'front.contact.us.store') }}" method="post">
                 @csrf
 
                 <div class="input-box">
@@ -161,21 +163,22 @@
     </div>
 </div>
 
+@if($lpFlash)
 <script src="{{ asset('assets/frontend/dependencies/jquery/jquery.min.js') }}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"></script>
 <script>
     @if($errors->any())
-        toastr.error('@lang('messages.have_some_errors')')
+        toastr.error(@json(__('messages.have_some_errors')));
     @endif
-
-    @if(\Session::has('failed'))
-        toastr.error('{{ \Session::get('failed') }}')
+    {{-- The contact controller flashes 'error' (older code used 'failed'). --}}
+    @if(session('failed') || session('error'))
+        toastr.error(@json(session('failed') ?: session('error')));
     @endif
-
-    @if(\Session::has('success'))
-        toastr.success('{{ \Session::get('success') }}')
+    @if(session('success'))
+        toastr.success(@json(session('success')));
     @endif
 </script>
+@endif
 
 </body>
 </html>

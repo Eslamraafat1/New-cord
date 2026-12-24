@@ -1,80 +1,51 @@
 @extends('frontend.layouts.master')
 
-@section('title', 'التقارير')
+@section('title', app()->getLocale() == 'ar' ? 'التقارير' : 'Reports')
+@section('meta')
+    <meta name="description" content="{{ app()->getLocale() == 'ar' ? 'جميع التقارير والشهادات الصادرة عن كورد ديجيتال.' : 'All reports and certifications published by Cord Digital.' }}">
+@stop
+
+@push('studio-styles')
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-pages.css')) }}">
+@endpush
 
 @section('content')
-    <!-- BEGIN :: page header section -->
-    <section class="breadcrumb_area_two">
-        <div class="breadcrumb_inner"  style="background-color: #222d3e3d;">
-            <div class="vigo_container_two">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="page_header">
-                            <h1>التقارير</h1>
-                        </div>
-                        <div class="breadcrumb_text">
-                            <p><a href="{{ url('/') }}">الصفحة الرئيسية</a> | <span> التقارير </span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    @php($isAr = app()->getLocale() == 'ar')
+    <header class="editorial-hero">
+        <div class="editorial-hero__inner">
+            <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'شهادات وتقارير' : 'CERTIFICATIONS & REPORTS' }}</span>
+            <h1>{{ $isAr ? 'التقارير' : 'Reports' }}</h1>
+            <p>{{ $isAr ? 'جميع التقارير والشهادات الصادرة عن كورد ديجيتال.' : 'All reports and certifications published by Cord Digital.' }}</p>
         </div>
-    </section>
-    <!-- END :: page header section -->
+    </header>
 
-    <!-- BEGIN :: certifications section -->
-    <section id="portfolio" class="portfolio_area_two section_padding_two">
-        <div class="vigo_container_two">
-            <div class="row">
-                <div class="col-xl-10 offset-xl-1 col-lg-10 offset-lg-1">
-                    <div class="section_title_two">
-                        <div class="section_title text-center">
-                            <h2 class="newss" > جميع <span> التقارير </span></h2>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 193 26" class="svg"><path d="M95.3 7.4c3.1 0 5.6 2.5 5.6 5.6s-2.5 5.6-5.6 5.6-5.6-2.5-5.6-5.6 2.5-5.6 5.6-5.6m0-.5c-3.3 0-6.1 2.7-6.1 6.1s2.7 6.1 6.1 6.1 6.1-2.7 6.1-6.1-2.8-6.1-6.1-6.1z"></path><path d="M87.5 7.4c3.1 0 5.6 2.5 5.6 5.6s-2.5 5.6-5.6 5.6-5.6-2.5-5.6-5.6 2.5-5.6 5.6-5.6m0-.5c-3.3 0-6.1 2.7-6.1 6.1s2.7 6.1 6.1 6.1c3.3 0 6.1-2.7 6.1-6.1s-2.8-6.1-6.1-6.1zm15.5.5c3.1 0 5.6 2.5 5.6 5.6s-2.5 5.6-5.6 5.6-5.6-2.5-5.6-5.6 2.5-5.6 5.6-5.6m0-.5c-3.3 0-6.1 2.7-6.1 6.1s2.8 6 6.1 6 6.1-2.7 6.1-6.1-2.7-6-6.1-6z"></path><path d="M109 12.6h84v.5h-84zm-109 0h82v.5H0z"></path></svg>
-
-                        </div>
-                    </div>
+    <section class="editorial-listing certs" aria-label="{{ $isAr ? 'جميع التقارير' : 'All reports' }}">
+        @if($certifications->count())
+            <div class="editorial-listing__head"><span>{{ $isAr ? 'جميع التقارير' : 'ALL REPORTS' }}</span><i></i><span>{{ $certifications->total() }}</span></div>
+            <div class="certs__wall">
+                @foreach($certifications as $certification)
+                    <article class="cert">
+                        <a class="cert__frame" href="{{ $certification->certification_image }}" title="{{ $certification->name }}" data-effect="mfp-move-horizontal">
+                            <span class="cert__seal" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <img loading="lazy" decoding="async" src="{{ $certification->certification_image }}" alt="{{ $certification->name }}">
+                        </a>
+                        <h2 class="cert__name">{{ $certification->name }}</h2>
+                        @if($certification->certification_file)
+                            <a class="cert__link" href="{{ $certification->certification_file }}" target="_blank" rel="noopener"><span>{{ $isAr ? 'تفاصيل التقرير' : 'View report' }}</span><i aria-hidden="true">↗</i></a>
+                        @endif
+                    </article>
+                @endforeach
+            </div>
+            <div class="editorial-pagination">{{ $certifications->links() }}</div>
+        @else
+            <div class="polish-empty" role="status">
+                <span class="polish-empty__mark" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><circle cx="60" cy="60" r="44" /><circle cx="60" cy="60" r="28" /><path d="M60 16 A44 44 0 0 1 104 60" /></svg></span>
+                <p class="polish-empty__title">{{ $isAr ? 'لا توجد تقارير منشورة حالياً.' : 'There are no published reports yet.' }}</p>
+                <div class="polish-empty__actions">
+                    <a class="polish-btn polish-btn--solid" href="{{ url($isAr ? '/ar/case-study' : '/case-study') }}"><span>{{ $isAr ? 'شاهد أعمالنا' : 'Explore our work' }}</span><i aria-hidden="true">↗</i></a>
+                    <a class="polish-btn polish-btn--line" href="{{ url($isAr ? '/ar' : '/') }}"><span>{{ $isAr ? 'الصفحة الرئيسية' : 'Home' }}</span><i aria-hidden="true">↗</i></a>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-xl-12 ">
-                    <div class="portfolio-inner-wrapper">
-                        <div class="row">
-                           @foreach($certifications as $certification)
-                                <!-- single certification -->
-                                <div class="grid-item two col-12 col-sm-12 col-md-4  col-lg-4 col-xl-4">
-                                    <div class="sin-portfolio style-one">
-                                        <a href="{{ $certification->certification_image }}" title="{{ $certification->name }}" data-effect="mfp-move-horizontal">
-                                            <img src="{{ $certification->certification_image }}" alt="">
-                                        </a>
-                                        <div class="overlay"></div>
-                                        <div class="portfolio_details">
-                                            <a href="{{ $certification->certification_image }}" title="{{ $certification->name }}" data-effect="mfp-move-horizontal">
-                                                <h5>{{ $certification->name }}</h5>
-                                            </a>
-                                        </div>
-
-                                    </div>
-                                    <figcaption class="sn_post_detail certfcatee">
-                                        <a href="{{ $certification->certification_file }}" class="continue" target="_blank">تفاصيل التقرير</a>
-                                    </figcaption>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <div class="load_more_portfolio">
-                        {{ $certifications->links() }}
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <div class="infoo">
-                    <h2>لا يوجد بيانات </h2>    
-                    
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endif
     </section>
-    <!-- END :: certifications section -->
 @endsection

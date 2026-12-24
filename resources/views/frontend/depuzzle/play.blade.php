@@ -16,73 +16,41 @@
     @endif
     @vite(['resources/js/depuzzle/app.js'])
 
+@endpush
+
+@section('title', __('depuzzle.title') . ' | ' . (app()->getLocale() === 'ar' ? 'كورد ديجيتال' : 'Cord Digital'))
+@section('meta')
+    <meta name="description" content="{{ __('depuzzle.anniversary_line1') }} {{ __('depuzzle.subtitle') }}">
+@endsection
+
+@push('studio-styles')
     <style>
-        /* Depuzzle page: minimal layout — keep logo + WhatsApp only */
-        /* Hide site chrome except logo + WhatsApp */
-        body #site > header > *:not(.navbar),
-        body #site > header .navbar-toggler,
-        body #site > header .navbar-collapse,
-        body .footer,
-        body .chat .messenger,
-        body .ask-form { display: none !important; }
+        /* Depuzzle campaign page: minimal chrome. Only the brand pill and the language switch stay in
+           the header; the site nav, search, footer, assistant, scroll meter and Messenger are hidden,
+           and the chat slot shows the WhatsApp bubble directly. Loaded through studio-styles so it wins. */
+        .studio-site .cx-header :is(.cx-strip, .cx-nav, .cx-find, .cx-cta, .cx-burger),
+        .studio-site .agency-footer,
+        .studio-site .ask-form,
+        .studio-site .cord-concierge,
+        .studio-site .scroll-meter,
+        .studio-site .chat .full-chat a.messenger,
+        .studio-site .chat .icon-chat-master { display: none !important; }
+        .studio-site .cx-bar,
+        .studio-site .cx-header.is-scrolled .cx-bar { top: 16px; }
+        .studio-site .cx-header.is-hidden .cx-bar { transform: none; }
+        .studio-site .cx-actions { margin-inline-start: auto; }
+        body.studio-site:has(.depuzzle-stage),
+        body.studio-site:has(.depuzzle-stage) #site,
+        body.studio-site:has(.depuzzle-stage) #page-content { background: #041a2d !important; }
 
-        body #site > header,
-        body #site > header .navbar,
-        body #site > header .navbar .container {
-            background: transparent !important;
-            border: 0 !important;
-            box-shadow: none !important;
-            margin: 0 !important;
-        }
-        body #site > header {
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 2147483647 !important;
-            background: transparent !important;
-        }
-        body #site > header .navbar {
-            padding: 1rem 1.5rem !important;
-        }
-        body #site > header .navbar .container {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 0 !important;
-            max-width: 100% !important;
-            flex-wrap: nowrap !important;
-        }
-        body #site > header .navbar .container {
-            justify-content: flex-end !important;
-        }
-        [dir="rtl"] body #site > header .navbar .container {
-            justify-content: flex-start !important;
-        }
-        body #site > header .navbar-brand {
-            margin: 0 !important;
-            padding: 0 !important;
-            display: inline-flex !important; align-items: center;
-        }
-        body #site > header .navbar-brand img {
-            max-height: 64px; width: auto; display: block;
-        }
-
-        @media (max-width: 640px) {
-            body #site > header .navbar { padding: .75rem 1rem !important; }
-            body #site > header .navbar-brand img { max-height: 48px; }
-        }
-
-        /* WhatsApp-only floating icon */
-        body .chat .full-chat { display: block !important; height: auto !important; }
-        body .chat .icon-chat-master { display: none !important; }
-        body .chat .whatsapp {
+        /* WhatsApp-only floating bubble in the chat slot (bottom-start). */
+        .studio-site .chat .full-chat { display: block !important; height: auto !important; overflow: visible !important; }
+        .studio-site .chat .full-chat a.whatsapp {
             display: flex !important; align-items: center; justify-content: center;
-            width: 56px; height: 56px; border-radius: 50%;
-            background: #25d366;
-            box-shadow: 0 6px 20px rgba(37,211,102,.4);
+            width: 56px; height: 56px; border-radius: 50%; margin: 0 !important;
+            background: #25d366 !important; box-shadow: 0 10px 26px -6px rgba(37, 211, 102, .55);
         }
-        body .chat .whatsapp .new-icon-6 { color: #fff; font-size: 1.6rem; }
-
-        body #site > div[style*="position:absolute"] { display: none !important; }
+        .studio-site .chat .whatsapp .new-icon-6 { color: #fff; font-size: 1.6rem; }
     </style>
 @endpush
 
@@ -95,9 +63,9 @@
             : (\Illuminate\Support\Facades\Route::has('front.home') ? route('front.home') : url('/'));
     @endphp
 
-    <div class="depuzzle-anniversary-top" dir="ltr">
-        <div class="depuzzle-anniversary-line1">10+ Years of Driving Business Growth.</div>
-        <div class="depuzzle-anniversary-line2">Celebrating a Decade of Digital Success.</div>
+    <div class="depuzzle-anniversary-top">
+        <div class="depuzzle-anniversary-line1">@lang('depuzzle.anniversary_line1')</div>
+        <div class="depuzzle-anniversary-line2">@lang('depuzzle.anniversary_line2')</div>
     </div>
         <div class="depuzzle-stage-bg">
             <span class="orb orb--1"></span>
@@ -113,6 +81,7 @@
                     <p class="opacity-75">@lang('depuzzle.no_campaign_body')</p>
                 </div>
             @else
+                <h1 class="sr-only">@lang('depuzzle.title')</h1>
                 <div
                     id="depuzzle-app"
                     data-translations='@json(__("depuzzle"))'
@@ -122,19 +91,23 @@
         </div>
     </section>
 
-    <footer class="depuzzle-minifooter" dir="ltr">
+    <div class="depuzzle-minifooter">
         <div class="container text-center">
             <a href="{{ $homeRoute }}" class="depuzzle-visit-btn">
-                Visit our website
-                <span class="depuzzle-visit-arrow">→</span>
+                <span>{{ app()->getLocale() === 'ar' ? 'زُر موقعنا' : 'Visit our website' }}</span>
+                <span class="depuzzle-visit-arrow" aria-hidden="true">→</span>
             </a>
         </div>
-    </footer>
+    </div>
 
     <style>
         .depuzzle-stage {
             position: relative;
-            padding: 1rem 0 2rem;
+            /* clears the fixed brand bar (16px offset + 62px pill) */
+            padding: 104px 0 2rem;
+            /* fills the first screen so the "visit" link sits at its foot */
+            min-height: calc(100svh - 118px);
+            display: flex; flex-direction: column; justify-content: center;
             background:
                 radial-gradient(ellipse at top, #0b3a5f 0%, #062842 55%, #041a2d 100%);
             overflow: hidden;
@@ -142,6 +115,11 @@
         }
         .depuzzle-stage-bg {
             position: absolute; inset: 0; pointer-events: none; z-index: 1;
+        }
+        /* fades the orbs and grid into the mini footer's navy so there is no seam */
+        .depuzzle-stage::after {
+            content: ""; position: absolute; inset: auto 0 0; height: 140px; z-index: 1; pointer-events: none;
+            background: linear-gradient(180deg, rgba(4, 26, 45, 0), #041a2d);
         }
         .depuzzle-stage-bg .orb {
             position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55;
@@ -188,12 +166,23 @@
             .depuzzle-stage-bg .orb { animation: none; }
         }
 
-        /* Mini footer — at the end of the page after scrolling */
-        body, body #site { background: #041a2d !important; }
+        @media (max-width: 1099px) { .depuzzle-stage { padding-top: 92px; } }
+        /* phones: keep the visit link above the row of the fixed WhatsApp bubble (bottom-start) */
+        @media (max-width: 600px) {
+            .depuzzle-stage { min-height: calc(100svh - 170px); }
+            .depuzzle-minifooter { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+        }
+
+        /* Mini footer: continues the stage's navy, separated by a copper hairline */
         .depuzzle-minifooter {
-            background: transparent;
-            padding: 1rem;
+            position: relative;
+            background: #041a2d;
+            padding: 1.75rem 1rem calc(2.5rem + env(safe-area-inset-bottom));
             text-align: center;
+        }
+        .depuzzle-minifooter::before {
+            content: ""; position: absolute; top: 0; left: 50%; width: min(560px, 80%); height: 1px; translate: -50% 0;
+            background: linear-gradient(90deg, transparent, rgba(209, 111, 43, .55), transparent);
         }
 
         /* Top anniversary banner — above the game */
@@ -205,27 +194,28 @@
             line-height: 1.3;
         }
         .depuzzle-anniversary-line1 {
-            font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.35rem);
+            font-family: var(--font-display); font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.35rem);
             background: linear-gradient(135deg, #d16f2b, #d16f2b);
             -webkit-background-clip: text; background-clip: text;
             -webkit-text-fill-color: transparent; color: transparent;
             letter-spacing: .01em;
         }
+        [dir="rtl"] .studio-site .depuzzle-anniversary-line1 { letter-spacing: 0; line-height: 1.6; }
         .depuzzle-anniversary-line2 {
             font-size: clamp(.85rem, 1.8vw, 1rem);
             color: rgba(255,255,255,.75);
             margin-top: .2rem;
         }
         .depuzzle-visit-btn {
-            display: inline-flex; align-items: center; gap: .5rem;
-            padding: .85rem 2rem;
-            background: linear-gradient(135deg, #d16f2b 0%, #d16f2b 100%);
+            display: inline-flex; align-items: center; gap: .9rem;
+            min-height: 54px; padding-block: 7px; padding-inline: 26px 7px;
+            background: #d16f2b;
             color: #fff !important;
-            border-radius: .75rem;
+            border-radius: 999px;
             font-weight: 700; font-size: 1rem;
             text-decoration: none !important;
-            box-shadow: 0 6px 20px rgba(209,111,43,.35);
-            transition: transform .2s ease, box-shadow .2s ease;
+            box-shadow: 0 14px 34px -12px rgba(209,111,43,.6);
+            transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, background-color .3s ease !important;
         }
         .depuzzle-visit-btn:hover {
             transform: translateY(-2px);
@@ -233,10 +223,17 @@
             color: #fff !important;
         }
         .depuzzle-visit-arrow {
-            font-size: 1.2rem; font-weight: 800;
-            transition: transform .2s;
+            display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+            background: #fff; color: #d16f2b;
+            font-size: 1.1rem; font-weight: 800; line-height: 1;
+            transition: transform .3s cubic-bezier(.22,1,.36,1) !important;
         }
+        /* The arrow glyph is not bidi-mirrored: flip it for RTL (scale applies after transform). */
+        [dir="rtl"] .studio-site .depuzzle-visit-arrow { scale: -1 1; }
         .depuzzle-visit-btn:hover .depuzzle-visit-arrow { transform: translateX(4px); }
-        [dir="rtl"] .depuzzle-visit-btn:hover .depuzzle-visit-arrow { transform: translateX(-4px); }
+        @media (prefers-reduced-motion: reduce) {
+            .depuzzle-visit-btn, .depuzzle-visit-arrow { transition: none !important; }
+            .depuzzle-visit-btn:hover, .depuzzle-visit-btn:hover .depuzzle-visit-arrow { transform: none; }
+        }
     </style>
 @endsection

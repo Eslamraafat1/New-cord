@@ -2,9 +2,9 @@
 
 @section('title')
     @if(app()->getLocale() == 'ar')
-        {!! $settings['meta_ar']['ar'] ?? 'Default Arabic Title' !!}
+        {{ $settings['meta_ar']['ar'] ?? 'Default Arabic Title' }}
     @else
-        {!! $settings['meta_en']['en'] ?? 'Default English Title' !!}
+        {{ $settings['meta_en']['en'] ?? 'Default English Title' }}
     @endif
 @stop
 
@@ -21,16 +21,10 @@
 
 
 @push('styles')
-    <!-- External stylesheets -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    {{-- The owl stage translates in LTR on both languages (the carousel runs without rtl:true). --}}
     <style>
         .owl-theme{
         direction: ltr !important;
-}
-
-.owl-home .owl-next{
-        right: 40px;
-        left:unset;
 }
     </style>
 @endpush

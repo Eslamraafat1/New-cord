@@ -14,8 +14,9 @@ class PageController extends Controller
 
     public function index(Request $request)
     {
-        app()->setLocale('ar');
-
+        // Locale is already resolved by LocaleMiddleware from the URL prefix.
+        // Forcing 'ar' here used to render the English /depuzzle route in Arabic
+        // and produced a broken language-switch link (/uzzle).
         $campaign = Campaign::currentlyActive();
         $initialState = null;
 

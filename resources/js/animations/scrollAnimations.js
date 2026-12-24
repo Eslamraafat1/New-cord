@@ -1,6 +1,8 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { afterLoader } from './afterLoader';
+
 gsap.registerPlugin(ScrollTrigger);
 
 /**
@@ -75,35 +77,12 @@ export function initScrollAnimations({ reduced, sign }) {
         });
       }
 
-      // Pinned Horizontal Portfolio Showcase on Wide Desktop
-      const portfolioSection = document.querySelector('.home-portfolio');
-      const gallery = portfolioSection?.querySelector('.project-gallery');
-      if (isWide && portfolioSection && gallery && gallery.children.length > 2) {
-        portfolioSection.classList.add('is-pinned-desktop');
-        const getScrollAmount = () => -(gallery.scrollWidth - portfolioSection.clientWidth + 120);
-        if (getScrollAmount() < -60) {
-          gsap.to(gallery, {
-            x: () => (sign === 1 ? getScrollAmount() : -getScrollAmount()),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: portfolioSection,
-              start: 'top top+=40',
-              end: () => `+=${Math.abs(getScrollAmount()) + 280}`,
-              pin: true,
-              scrub: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => portfolioSection.style.setProperty('--gallery-progress', self.progress),
-            },
-          });
-        }
-      }
-
       // Story Visual: 3D Iris / Curtain Open + Stamp Scrub
       const storyVisual = document.querySelector('.story-visual');
       if (storyVisual) {
         gsap.fromTo(
           storyVisual,
-          { autoAlpha: 0, scale: 0.9, clipPath: 'inset(14% 12% 14% 12% round 40px)', rotateY: sign * -8 },
+          { autoAlpha: 0.8, scale: 0.9, clipPath: 'inset(14% 12% 14% 12% round 40px)', rotateY: sign * -8 },
           {
             autoAlpha: 1,
             scale: 1,
@@ -138,7 +117,7 @@ export function initScrollAnimations({ reduced, sign }) {
       document.querySelectorAll('.contact-editorial__intro').forEach((el) => {
         gsap.fromTo(
           el,
-          { autoAlpha: 0, x: -sign * xShift, y: 36, rotateZ: -sign * 2.5, rotateY: sign * 8, clipPath: 'inset(0 10% 0 0 round 24px)' },
+          { autoAlpha: 0.8, x: -sign * xShift, y: 36, rotateZ: -sign * 2.5, rotateY: sign * 8, clipPath: 'inset(0 10% 0 0 round 24px)' },
           {
             autoAlpha: 1,
             x: 0,
@@ -157,7 +136,7 @@ export function initScrollAnimations({ reduced, sign }) {
       document.querySelectorAll('.contact-form-shell').forEach((el) => {
         gsap.fromTo(
           el,
-          { autoAlpha: 0, x: sign * xShift, y: -20, rotateZ: sign * 2.5, rotateY: -sign * 8, clipPath: 'inset(0 0 0 10% round 24px)' },
+          { autoAlpha: 0.8, x: sign * xShift, y: -20, rotateZ: sign * 2.5, rotateY: -sign * 8, clipPath: 'inset(0 0 0 10% round 24px)' },
           {
             autoAlpha: 1,
             x: 0,
@@ -178,7 +157,7 @@ export function initScrollAnimations({ reduced, sign }) {
       // content remains readable if JS initializes late or a user jumps down.
       const animatedItems = new Set();
       const batchReveal = (selector, from, options = {}) => {
-        const items = gsap.utils.toArray(selector).filter((item) => !animatedItems.has(item));
+        const items = gsap.utils.toArray(selector).filter((item) => !animatedItems.has(item) && !item.parentElement?.classList.contains('is-scroll-stack'));
         if (!items.length) return;
         items.forEach((item) => animatedItems.add(item));
         ScrollTrigger.batch(items, {
@@ -212,24 +191,13 @@ export function initScrollAnimations({ reduced, sign }) {
         clipPath: 'inset(0 0 20% 0 round 26px)', transformOrigin: '50% 100%',
       }, { stagger: { each: isMobile ? 0.13 : 0.17 } });
 
-      batchReveal('.journal-grid .journal-card', {
-        autoAlpha: 0, y: isMobile ? 66 : 96, scale: 0.92, rotateZ: (i) => (i % 2 ? 1 : -1) * 1.1,
-        clipPath: 'inset(0 0 18% 0 round 24px)',
-      }, { stagger: { each: isMobile ? 0.14 : 0.19 }, duration: 1 });
-
-      batchReveal('.insights-track .insight-card', {
-        autoAlpha: 0, x: (i) => (i % 2 ? -sign : sign) * (isMobile ? 52 : 92), y: 34, scale: 0.94,
-        clipPath: 'inset(0 8% 10% 8% round 22px)',
-      }, { stagger: { each: isMobile ? 0.12 : 0.16 } });
-
-      batchReveal('.project-gallery .project-card', {
-        autoAlpha: 0, x: (i) => (i % 2 ? -sign : sign) * (isMobile ? 56 : 104), rotateY: (i) => (i % 2 ? -sign : sign) * 12,
-        scale: 0.9, clipPath: 'inset(0 12% 0 12% round 26px)',
-      }, { stagger: { each: 0.16 }, duration: 1.05 });
-
       batchReveal('.story-stats .story-stat', {
         autoAlpha: 0, y: 72, scale: 0.72, rotateX: -18, transformOrigin: '50% 100%',
       }, { stagger: { each: 0.1 }, duration: 0.75, ease: 'back.out(1.5)' });
+
+      batchReveal('.home-clients .client-mark.client-tile', {
+        autoAlpha: 0, y: 46, scale: 0.86, rotateZ: (i) => (i % 2 ? -sign : sign) * 1.4,
+      }, { stagger: { each: isMobile ? 0.08 : 0.1 }, duration: 0.85, ease: 'power3.out' });
 
       // Homepage chapters each get a different motion signature. The card
       // reveals above stay intact; these animate only their inner details.
@@ -248,76 +216,7 @@ export function initScrollAnimations({ reduced, sign }) {
           });
         });
 
-        // Journal: image shutters lift first, then the date and headline track in.
-        document.querySelectorAll('.journal-card').forEach((card, index) => {
-          const image = card.querySelector('.journal-card__media img');
-          const meta = card.querySelector('.journal-card__meta');
-          const title = card.querySelector('h3');
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: card, start: 'top 88%', once: true },
-            defaults: { ease: 'power3.out' },
-          });
-          if (image) tl.fromTo(image, { clipPath: 'inset(100% 0 0 0)', scale: 1.14 }, {
-            clipPath: 'inset(0% 0 0 0)', scale: 1, duration: 0.95, clearProps: 'clipPath,transform',
-          });
-          if (meta) tl.fromTo(meta, { y: 15, autoAlpha: 0 }, {
-            y: 0, autoAlpha: 1, duration: 0.42, clearProps: 'transform,opacity,visibility',
-          }, '-=0.28');
-          if (title) tl.fromTo(title, { y: 20, autoAlpha: 0 }, {
-            y: 0, autoAlpha: 1, duration: 0.54, clearProps: 'transform,opacity,visibility',
-          }, '-=0.2');
-          if (index % 2) card.dataset.motionSide = 'reverse';
-        });
-
-        // FAQ image breathes against its fixed frame; active answer gets a soft spring.
-        const faqImage = document.querySelector('.faq-editorial__visual img');
-        if (faqImage) gsap.fromTo(faqImage, { scale: 1.18, yPercent: 5 }, {
-          scale: 1, yPercent: -4, ease: 'none',
-          scrollTrigger: { trigger: '.home-faq', start: 'top bottom', end: 'bottom top', scrub: 0.8 },
-        });
-        document.querySelectorAll('.faq-item').forEach((item) => {
-          const question = item.querySelector('.faq-question');
-          const marker = question?.querySelector('span');
-          if (!question || !marker) return;
-          const observer = new MutationObserver(() => {
-            const active = item.classList.contains('active') || question.getAttribute('aria-expanded') === 'true';
-            gsap.to(marker, { rotate: active ? 135 : 0, scale: active ? 1.15 : 1, duration: 0.38, ease: 'back.out(2)' });
-          });
-          observer.observe(item, { attributes: true, attributeFilter: ['class'] });
-          observer.observe(question, { attributes: true, attributeFilter: ['aria-expanded'] });
-        });
-
-        // Marketing insight cards enter as a left-to-right / right-to-left signal wave.
-        document.querySelectorAll('.insight-card').forEach((card, index) => {
-          const media = card.querySelector('.insight-card__media');
-          const body = card.querySelector('.insight-card__meta,h3');
-          if (media) gsap.fromTo(media, {
-            clipPath: index % 2 ? 'inset(0 0 0 100% round 22px)' : 'inset(0 100% 0 0 round 22px)',
-            scale: 1.08,
-          }, {
-            clipPath: 'inset(0 0 0 0 round 22px)', scale: 1, duration: 1.05,
-            ease: 'power4.out', clearProps: 'clipPath,transform',
-            scrollTrigger: { trigger: card, start: 'top 88%', once: true },
-          });
-          if (body) gsap.fromTo(body, { x: (index % 2 ? -1 : 1) * sign * 24, autoAlpha: 0 }, {
-            x: 0, autoAlpha: 1, duration: 0.7, delay: 0.16, ease: 'power3.out',
-            clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: card, start: 'top 88%', once: true },
-          });
-        });
-
-        // Selected work: edge-to-edge crop reveal; the pinned rail remains native and touch-scrollable.
-        document.querySelectorAll('.project-card__media img,.project-card__media video').forEach((media, index) => {
-          gsap.fromTo(media, {
-            clipPath: index % 2 ? 'inset(0 0 0 28% round 26px)' : 'inset(0 28% 0 0 round 26px)',
-            scale: 0.94,
-          }, {
-            clipPath: 'inset(0 0 0 0 round 26px)', scale: 1, duration: 1.1,
-            ease: 'power4.out', clearProps: 'clipPath,transform',
-            scrollTrigger: { trigger: media, start: 'top 86%', once: true },
-          });
-        });
-
-        // Contact: fields cascade into their glass tray; the map resolves from monochrome to color.
+        // Contact: fields cascade into their glass tray.
         document.querySelectorAll('.contact-form label').forEach((field, index) => {
           gsap.fromTo(field, { y: 22, autoAlpha: 0 }, {
             y: 0, autoAlpha: 1, duration: 0.55, delay: index * 0.07, ease: 'power3.out',
@@ -325,53 +224,12 @@ export function initScrollAnimations({ reduced, sign }) {
             scrollTrigger: { trigger: '.contact-form-shell', start: 'top 82%', once: true },
           });
         });
-        const mapShell = document.querySelector('.home-contact .contact-map-shell');
-        if (mapShell) gsap.fromTo(mapShell, { y: 38, autoAlpha: 0, scale: 0.98 }, {
-          y: 0, autoAlpha: 1, scale: 1, duration: 0.9, ease: 'power3.out',
-          clearProps: 'all', scrollTrigger: { trigger: mapShell, start: 'top 94%', once: true },
-        });
       }
 
       batchReveal('.editorial-grid .editorial-card', {
         autoAlpha: 0, y: isMobile ? 82 : 118, scale: 0.9, rotateX: 10,
         clipPath: 'inset(0 0 24% 0 round 28px)', transformOrigin: '50% 100%',
       }, { stagger: { each: isMobile ? 0.12 : 0.16 }, duration: 1 });
-
-      batchReveal('.case-gallery__grid .case-feature-card', {
-        autoAlpha: 0, y: isMobile ? 90 : 130, scale: 0.87, rotateZ: (i) => (i % 2 ? 1 : -1) * 1.8,
-        clipPath: 'inset(0 0 28% 0 round 34px)', transformOrigin: '50% 100%',
-      }, { stagger: { each: 0.19 }, duration: 1.1 });
-
-      batchReveal('.portfolio_area_two .product-grid,.portfolio_area_two .portfolio-item,.portfolio_area_two .sin-portfolio', {
-        autoAlpha: 0, y: isMobile ? 72 : 100, scale: 0.9, rotateX: 9,
-        clipPath: 'inset(0 0 18% 0 round 22px)', transformOrigin: '50% 100%',
-      }, { stagger: { each: 0.12 }, duration: 0.95 });
-
-      batchReveal('.portfolio_area_two .single_post', {
-        autoAlpha: 0, y: isMobile ? 80 : 112, scale: 0.9, rotateX: 11,
-        clipPath: 'inset(0 0 22% 0 round 24px)', transformOrigin: '50% 100%',
-      }, { stagger: { each: 0.14 }, duration: 1.05 });
-
-      // Service detail pages receive their own editorial chapter choreography.
-      batchReveal('.offer-hero__meta,.offer-hero h1,.offer-hero__description,.offer-hero__cta,.offer-hero__side', {
-        autoAlpha: 0, y: isMobile ? 30 : 58, x: (i) => (i % 2 ? -sign : sign) * (isMobile ? 10 : 24),
-        clipPath: 'inset(0 0 18% 0 round 12px)',
-      }, { stagger: { each: isMobile ? 0.08 : 0.12 }, duration: 0.86, start: 'top 96%' });
-
-      batchReveal('.offer-product__visual', {
-        autoAlpha: 0, x: (i) => (i % 2 ? -sign : sign) * (isMobile ? 20 : 58),
-        y: isMobile ? 35 : 0, scale: 0.92, clipPath: 'inset(8% 8% 8% 8% round 30px)',
-      }, { stagger: { each: 0.18 }, duration: 1.05 });
-
-      batchReveal('.offer-product__body', {
-        autoAlpha: 0, x: (i) => (i % 2 ? sign : -sign) * (isMobile ? 16 : 46), y: 32,
-        clipPath: 'inset(0 0 12% 0 round 20px)',
-      }, { stagger: { each: 0.18 }, duration: 0.95 });
-
-      batchReveal('.offer-item-card', {
-        autoAlpha: 0, y: isMobile ? 48 : 72, scale: 0.92, rotateX: 9,
-        clipPath: 'inset(0 0 16% 0 round 20px)', transformOrigin: '50% 100%',
-      }, { stagger: { each: isMobile ? 0.08 : 0.12 }, duration: 0.85 });
 
       batchReveal('.offer-inquiry__intro', {
         autoAlpha: 0, x: -sign * (isMobile ? 20 : 58), y: 28, rotateZ: -sign * 1.2,
@@ -382,45 +240,25 @@ export function initScrollAnimations({ reduced, sign }) {
         clipPath: 'inset(0 0 12% 0 round 28px)',
       }, { duration: 1 });
 
-      batchReveal('.vm-grid .vm-card', {
-        autoAlpha: 0, x: (i) => (i % 2 ? -sign : sign) * (isMobile ? 36 : 76), y: 48,
-        scale: 0.95, clipPath: 'inset(0 8% 0 8% round 28px)',
-      }, { stagger: { each: 0.18 } });
-
-      batchReveal('.creative-accordion-deck .deck-panel', {
-        autoAlpha: 0, x: (i) => (i % 2 ? -sign : sign) * 48, scale: 0.9, rotateY: (i) => (i % 2 ? -sign : sign) * 14,
-      }, { stagger: { each: 0.12 } });
-
-      batchReveal('.about-trends-timeline .about-trend-node,.method-stage .method', {
+      batchReveal('.method-stage .method', {
         autoAlpha: 0, y: isMobile ? 55 : 82, scale: 0.94, clipPath: 'inset(0 0 20% 0 round 18px)',
       }, { stagger: { each: 0.1 } });
 
-      batchReveal('.board-grid .board-card,.clients-mosaic .client-tile', {
+      batchReveal('.clients-mosaic .client-tile', {
         autoAlpha: 0, y: 54, scale: 0.82, rotateY: (i) => (i % 2 ? -1 : 1) * 10,
       }, { stagger: { each: 0.11 }, duration: 0.8, ease: 'back.out(1.25)' });
 
-      // Non-card page sections each use a distinct, lower amplitude reveal.
-      batchReveal('.editorial-hero__inner,.top-banner .banner-caption,.breadcrumb_area_two .breadcrumb_inner,.page__cover--inner', {
+      // Page heroes are in view at load: on a first visit their entrance waits for the
+      // preloader to lift (context.add keeps the tweens inside this matchMedia context).
+      afterLoader(() => context.add(() => batchReveal('.editorial-hero__inner,.breadcrumb_area_two .breadcrumb_inner,.page__cover--inner', {
         autoAlpha: 0, y: 72, scale: 0.96, clipPath: 'inset(0 0 14% 0 round 28px)',
-      }, { duration: 1.1, start: 'top 96%' });
+      }, { duration: 1.1, start: 'top 96%' })));
 
       batchReveal('.story-heading,.section-heading', {
         autoAlpha: 0, y: 50, clipPath: 'inset(0 0 14% 0)',
       }, { duration: 0.9, start: 'top 92%' });
 
-      batchReveal('.faq-editorial__visual,.single-blog-img', {
-        autoAlpha: 0, scale: 0.86, clipPath: 'inset(12% 8% 12% 8% round 30px)',
-      }, { duration: 1.15 });
-
-      batchReveal('.faq-editorial__content,.single-blog-desc,.methodology-section,.about-section', {
-        autoAlpha: 0, x: sign * (isMobile ? 22 : 48), y: 54, clipPath: 'inset(0 0 16% 0 round 24px)',
-      }, { duration: 1 });
-
-      batchReveal('.faq-item', {
-        autoAlpha: 0, y: 38, scale: 0.98, clipPath: 'inset(0 0 12% 0 round 16px)',
-      }, { stagger: { each: 0.08 }, duration: 0.72 });
-
-      batchReveal('.client-mark,.client-ribbon__item', {
+      batchReveal('.client-mark', {
         autoAlpha: 0, y: 34, scale: 0.68, rotateZ: (i) => (i % 2 ? 1 : -1) * 4,
         transformOrigin: '50% 100%',
       }, { stagger: { each: 0.07 }, duration: 0.8, ease: 'back.out(1.65)' });
@@ -433,12 +271,12 @@ export function initScrollAnimations({ reduced, sign }) {
         clipPath: 'inset(0 0 18% 0 round 24px)', transformOrigin: '50% 100%',
       }, { stagger: { each: isMobile ? 0.1 : 0.14 }, duration: 0.95 });
 
-      batchReveal('.portfolio_area_two .section_title_two,.latest-blog-slider .news,.team-member,.service-card,.about-services > *', {
+      batchReveal('.about-services > *', {
         autoAlpha: 0, y: isMobile ? 52 : 82, scale: 0.95,
         clipPath: 'inset(0 0 12% 0 round 20px)',
       }, { stagger: { each: 0.12 }, duration: 0.9 });
 
-      batchReveal('.cs-hero,.cs-overview,.cs-story-section,.case-study-content > *,#page-content > section > .container > .row > div', {
+      batchReveal('#page-content > section > .container > .row > div', {
         autoAlpha: 0, x: (i) => (i % 2 ? -sign : sign) * (isMobile ? 20 : 46), y: 34,
         clipPath: 'inset(0 0 10% 0 round 18px)',
       }, { stagger: { each: 0.09 }, duration: 0.9, start: 'top 93%' });
@@ -447,7 +285,7 @@ export function initScrollAnimations({ reduced, sign }) {
       // copper scanline. These are scroll-linked accents, so the page feels
       // choreographed as one experience instead of a stack of isolated fades.
       const sceneSections = new Set(document.querySelectorAll(
-        '.section-stage,.editorial-hero,.editorial-listing,.case-gallery,.agency-footer,.about-overview-stage,.about-trends-stage,.about-profile-cta,#page-content > section'
+        '.section-stage,.editorial-hero,.editorial-listing,.agency-footer,#page-content > section'
       ));
       sceneSections.forEach((section) => {
         if (!section.querySelector(':scope > .section-scanline')) {
@@ -492,7 +330,7 @@ export function initScrollAnimations({ reduced, sign }) {
       });
 
       const remainingTargets = document.querySelectorAll(
-        '.news1,.grid-item,.case-study,.contact-main,.contact-info,.features-box,.package-card,.methodology-card,.partner-card,.client-card,.agency-footer__lead,.agency-footer__brand,.agency-footer__nav,.agency-footer__offices,.agency-footer__trust,.agency-footer__newsletter,.about-profile-card'
+        '.grid-item,.agency-footer__lead,.agency-footer__brand,.agency-footer__nav,.agency-footer__offices,.agency-footer__trust,.agency-footer__newsletter'
       );
       remainingTargets.forEach((element) => {
         if ([...animatedItems].some((animated) => animated === element || element.contains(animated))) return;
@@ -503,27 +341,8 @@ export function initScrollAnimations({ reduced, sign }) {
         }, { duration: 0.9 });
       });
 
-      // Animated Count-Up Metrics
-      document.querySelectorAll('[data-count-up]').forEach((node) => {
-        const original = node.textContent.trim();
-        const numeric = Number(original.replace(/[^\d.-]/g, ''));
-        if (!Number.isFinite(numeric) || !numeric) return;
-        const suffix = original.replace(/[\d.,\s-]/g, '');
-        const counter = { value: 0 };
-        gsap.to(counter, {
-          value: numeric,
-          duration: 1.9,
-          ease: 'power2.out',
-          snap: { value: 1 },
-          onUpdate: () => {
-            node.textContent = `${Math.round(counter.value).toLocaleString()}${suffix}`;
-          },
-          scrollTrigger: { trigger: node, start: 'top 90%', once: true },
-        });
-      });
-
       // Gentle Media Depth Parallax
-      document.querySelectorAll('.editorial-card__media,.case-feature-card__image,.story-visual__image,.faq-editorial__visual,.journal-card__media,.insight-card__media,.project-card__media,.service-tile__media,.board-card__media,.about-hero__visual').forEach((frame) => {
+      document.querySelectorAll('.editorial-card__media,.story-visual__image').forEach((frame) => {
         gsap.fromTo(
           frame,
           { y: -12 },
@@ -533,17 +352,14 @@ export function initScrollAnimations({ reduced, sign }) {
     }
   );
 
-  // Safety guard: ensure all reveal targets become visible even if user jumps
+  // Safety guard: ensure all reveal targets become visible even if user jumps.
+  // Only elements with an inline opacity can be stuck, so the scan stays cheap;
+  // all reads happen before the single write so no check forces a restyle.
   window.setTimeout(() => {
-    document.querySelectorAll('.cord-home *, #page-content *, .agency-footer *').forEach((el) => {
-      if (getComputedStyle(el).opacity === '0' && el.style.opacity !== '') {
-        gsap.set(el, { clearProps: 'opacity,visibility,transform,clipPath' });
-      }
-    });
+    const stuck = [...document.querySelectorAll('.cord-home [style*="opacity"], #page-content [style*="opacity"], .agency-footer [style*="opacity"]')]
+      .filter((el) => getComputedStyle(el).opacity === '0');
+    if (stuck.length) gsap.set(stuck, { clearProps: 'opacity,visibility,transform,clipPath' });
   }, 2400);
-
-  ScrollTrigger.refresh();
-  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
   return mm;
 }

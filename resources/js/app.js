@@ -1,47 +1,31 @@
-/**
- * First we will load all of this project's JavaScript dependencies which
- * includes Vue and other libraries. It is a great starting point when
- * building robust, powerful web applications using Vue and Laravel.
- */
- 
-import './bootstrap';
 import { initializeCordMotion } from './motion';
-import { createApp } from 'vue';
 
-/**
- * Next, we will create a fresh Vue application instance. You may then begin
- * registering components with the application instance so they are ready
- * to use in your application's views. An example is included for you.
- */
-
-const app = createApp({});
-
-import ExampleComponent from './components/ExampleComponent.vue';
-app.component('example-component', ExampleComponent);
-
-/**
- * The following block of code may be used to automatically register your
- * Vue components. It will recursively scan this directory for the Vue
- * components and automatically register them with their "basename".
- *
- * Eg. ./components/ExampleComponent.vue -> <example-component></example-component>
- */
-
-// Object.entries(import.meta.glob('./**/*.vue', { eager: true })).forEach(([path, definition]) => {
-//     app.component(path.split('/').pop().replace(/\.\w+$/, ''), definition.default);
-// });
-
-/**
- * Finally, we will attach the application instance to a HTML element with
- * an "id" attribute of "app". This element is included with the "auth"
- * scaffolding. Otherwise, you will need to add an element yourself.
- */
-
-if (document.querySelector('#app')) app.mount('#app');
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeCordMotion, { once: true });
-} else {
-    initializeCordMotion();
+// Bootstrap 5 JS, axios and Vue are only needed where a page provides #app (the
+// auth scaffolding layout), so public pages never download or parse them.
+if (document.querySelector('#app')) {
+    Promise.all([
+        import('vue'),
+        import('./components/ExampleComponent.vue'),
+        import('./bootstrap'),
+    ]).then(([{ createApp }, { default: ExampleComponent }]) => {
+        const app = createApp({});
+        app.component('example-component', ExampleComponent);
+        app.mount('#app');
+    });
 }
 
+// Once the entrance states are set, the master layout may reveal arriving content
+// (html.cord-motion), even if a module failed along the way.
+const startMotion = () => {
+    try {
+        initializeCordMotion();
+    } finally {
+        document.documentElement.classList.add('cord-motion');
+    }
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startMotion, { once: true });
+} else {
+    startMotion();
+}

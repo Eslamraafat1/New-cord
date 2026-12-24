@@ -78,8 +78,8 @@ class PagesController extends Controller
         $pageSetting = PageSetting::where('page_name', 'Board')->firstOrFail();
 
         return view('frontend.pages.partner',   [
-            'metaTitleEn' => $news->meta_title_en ?? 'Our Board',
-            'metaTitleAr' => $news->meta_title_ar ?? 'الإدارة',
+            'metaTitleEn' => $pageSetting->meta_title_en ?? 'Our Board',
+            'metaTitleAr' => $pageSetting->meta_title_ar ?? 'الإدارة',
             'metaDescriptionEn' => $partners->first()->meta_description_en ?? 'Default meta description in English',
             'metaDescriptionAr' => $partners->first()->meta_description_ar ?? 'الوصف الافتراضي بالعربية',
         ],  compact( 'partners','metaTitleEn', 'metaTitleAr', 'pageSetting'));

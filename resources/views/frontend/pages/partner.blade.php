@@ -20,32 +20,40 @@
         </div>
     </section>
 
-    <section id="our-board" class="board-stage section-stage">
-        <div class="about-stage-inner">
-            <div class="board-grid">
-                @foreach($partners as $partner)
-                    <article class="board-card spotlight-card" data-tilt-card>
-                        <div class="board-card__media">
-                            <img src="{{ $partner->partner_image }}" alt="{{ app()->getLocale() == 'ar' ? $partner->alt_text_ar : $partner->alt_text_en }}" loading="lazy">
-                        </div>
-                        <div class="board-card__body">
-                            <span class="board-card__role">{{ app()->getLocale() == 'ar' ? $partner->position_ar : $partner->position_en }}</span>
-                            <h2>{{ app()->getLocale() == 'ar' ? $partner->name_ar : $partner->name_en }}</h2>
-                            @if(!empty($partner->slug_ar) || !empty($partner->slug_en))
-                                <span class="board-card__sub">{{ app()->getLocale() == 'ar' ? $partner->slug_ar : $partner->slug_en }}</span>
-                            @endif
-                            <p>{{ app()->getLocale() == 'ar' ? $partner->content_ar : $partner->content_en }}</p>
-                            @if(!empty($partner->linkedin_url))
-                                <a class="board-card__link" href="{{ $partner->linkedin_url }}" rel="nofollow" target="_blank">
-                                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                                    <span>LinkedIn</span>
-                                    <span aria-hidden="true">↗</span>
-                                </a>
-                            @endif
-                        </div>
-                    </article>
-                @endforeach
-            </div>
+    <section id="our-board" class="leaders-stage" data-leaders data-polish="team">
+        <div class="leaders-head">
+            <span class="leaders-head__eyebrow"><i></i>{{ app()->getLocale() == 'ar' ? 'الفريق القيادي' : 'THE PEOPLE BEHIND CORD' }}</span>
+            <span class="leaders-head__count">{{ str_pad(count($partners), 2, '0', STR_PAD_LEFT) }} {{ app()->getLocale() == 'ar' ? 'قادة' : 'LEADERS' }}</span>
         </div>
+        <ol class="leaders-index">
+            @foreach($partners as $partner)
+                @php
+                    $leaderName = app()->getLocale() == 'ar' ? $partner->name_ar : $partner->name_en;
+                    $leaderRole = app()->getLocale() == 'ar' ? $partner->position_ar : $partner->position_en;
+                    $leaderSub = app()->getLocale() == 'ar' ? $partner->slug_ar : $partner->slug_en;
+                @endphp
+                <li class="leader" data-photo="{{ $partner->partner_image }}">
+                    <button type="button" class="leader__row" aria-expanded="false" aria-controls="leader-{{ $partner->id }}">
+                        <span class="leader__num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="leader__name">{{ $leaderName }}</span>
+                        <span class="leader__role">{{ $leaderRole }}</span>
+                        <span class="leader__plus" aria-hidden="true"></span>
+                    </button>
+                    <div class="leader__panel" id="leader-{{ $partner->id }}" role="region">
+                        <div class="leader__panel-inner">
+                            <img class="leader__photo" src="{{ $partner->partner_image }}" alt="{{ app()->getLocale() == 'ar' ? $partner->alt_text_ar : $partner->alt_text_en }}" loading="lazy">
+                            <div class="leader__bio">
+                                {{-- dir=auto: some Arabic fields hold English text; keeps its punctuation at the right end --}}
+                                @if(!empty($leaderSub))<span class="leader__sub" dir="auto">{{ $leaderSub }}</span>@endif
+                                <p dir="auto">{{ app()->getLocale() == 'ar' ? $partner->content_ar : $partner->content_en }}</p>
+                                @if(!empty($partner->linkedin_url))
+                                    <a class="leader__link" href="{{ $partner->linkedin_url }}" rel="nofollow" target="_blank"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn <span aria-hidden="true">↗</span></a>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            @endforeach
+        </ol>
     </section>
 @endsection

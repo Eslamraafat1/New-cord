@@ -56,9 +56,11 @@ foreach ([
     'contact' => '/Contact',
     'contact-us' => '/Contact',
     'contactus' => '/Contact',
+    'products/categories' => '/product/categories',
     'ar/about' => '/ar/About',
     'ar/contact' => '/ar/Contact',
     'ar/contact-us' => '/ar/Contact',
+    'ar/products/categories' => '/ar/product/categories',
 ] as $from => $to) {
     Route::get($from, function () use ($to) {
         return redirect($to, 301);
@@ -192,7 +194,11 @@ Route::get('news/{slug}', [NewsController::class, 'show'])->name('front.news.sho
       Route::get('packages', [PagesController::class, 'package'])->name('frontend.pages.packages');
 
 
- Route::get('articles/شركات-دعاية-واعلان-على-النت', function(){
+ Route::get('online-advertising-companies', function(){
+        return redirect()->to(route('front.marketing_news.show', ['slug' => 'best-digital-marketing-company-in-egypt']), 301);
+    });
+
+  Route::get('articles/شركات-دعاية-واعلان-على-النت', function(){
        return redirect()->to('https://corddigital.com/ar/marketing_news/افضل-شركة-تصميم-مواقع');
    });
     Route::get('articles/شركة-تصميم-مواقع-الكترونية', function(){
@@ -213,6 +219,7 @@ Route::prefix('/ar')->middleware('locale:ar')->group(function () {
 
 
    Route::get('/', [HomeController::class, 'index'])->name('front.home.ar');
+   Route::post('search', [SearchController::class, 'search'])->name('search.ar');
 
    Route::get('case-study', [FrontCaseStudyController::class, 'index'])
        ->name('case.study.ar');
@@ -265,8 +272,8 @@ Route::get('news/{slug}', [NewsController::class, 'show'])->name('front.news.sho
    Route::get('why-your-business-should-invest-in-seo', function(){
        return redirect()->to('https://corddigital.com/ar/marketing_news/why-your-business-should-invest-in-seo');
    });
-   Route::get('online-advertising-companies', [HomeController::class, 'index'], function(){
-       return redirect()->to('https://corddigital.com/ar/marketing_news/best-digital-marketing-company-in-egypt');
+   Route::get('online-advertising-companies', function(){
+       return redirect()->to(route('front.marketing_news.show.ar', ['slug' => 'best-digital-marketing-company-in-egypt']), 301);
    });
 
 

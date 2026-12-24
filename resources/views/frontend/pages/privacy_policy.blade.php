@@ -7,13 +7,8 @@
         : 'Cord Digital privacy policy: how we collect, use and protect your personal data on corddigital.com.' }}">
 @stop
 
-@push('styles')
-<style>
-    .privacy-policy .privacy-body h2 { font-size: 22px; font-weight: 700; color: #062842; margin: 30px 0 10px; }
-    .privacy-policy .privacy-body p, .privacy-policy .privacy-body li { font-size: 16px; line-height: 1.9; color: #333; }
-    .privacy-policy .privacy-body ul { padding-inline-start: 24px; margin-bottom: 14px; }
-    .privacy-policy .privacy-body a { color: #c3622a; }
-</style>
+@push('studio-styles')
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-pages.css')) }}">
 @endpush
 
 @section('content')
@@ -29,11 +24,52 @@
             $html = preg_replace('/\sstyle\s*=\s*(["\'])[^"\']*(?:expression|url\s*\(|javascript:)[^"\']*\1/i', '', $html);
             return $html;
         };
+        // Give every section heading an anchor and collect them for the table of contents.
+        $toc = [];
+        $policyHtml = preg_replace_callback('/<h2([^>]*)>(.*?)<\/h2>/is', function ($m) use (&$toc) {
+            $label = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8')));
+            if ($label === '') {
+                return $m[0];
+            }
+            $num = count($toc) + 1;
+            if (preg_match('/^(\d{1,2})\s*[.)\-–]\s*(.+)$/u', $label, $parts)) {
+                $num = (int) $parts[1];
+                $label = $parts[2];
+            }
+            $id = 'policy-' . (count($toc) + 1);
+            $toc[] = ['id' => $id, 'num' => str_pad($num, 2, '0', STR_PAD_LEFT), 'label' => $label];
+            $attrs = preg_replace('/\sid\s*=\s*("[^"]*"|\'[^\']*\')/i', '', $m[1]);
+            return '<h2' . $attrs . ' id="' . $id . '"><span class="pp-num" aria-hidden="true">' . str_pad($num, 2, '0', STR_PAD_LEFT) . '</span><span class="pp-h">' . e($label) . '</span></h2>';
+        }, $cleanPolicy($policy));
     @endphp
-    <div class="container margin-20 privacy-policy" style="margin-bottom: 60px; {{ $isAr ? 'direction: rtl; text-align: right;' : '' }}">
-        <h1 style="font-size: 34px; font-weight: 700; margin: 30px 0 22px; color: #062842;">{{ $isAr ? 'سياسة الخصوصية' : 'Privacy Policy' }}</h1>
-        <div class="privacy-body" style="max-width: 900px;">
-            {!! $cleanPolicy($policy) !!}
+    <header class="editorial-hero">
+        <div class="editorial-hero__inner">
+            <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'بياناتك في أمان' : 'YOUR DATA, PROTECTED' }}</span>
+            <h1>{{ $isAr ? 'سياسة الخصوصية' : 'Privacy Policy' }}</h1>
+            <p>{{ $isAr ? 'كيف نجمع بياناتك الشخصية ونستخدمها ونحميها على موقع corddigital.com.' : 'How we collect, use and protect your personal data on corddigital.com.' }}</p>
         </div>
+    </header>
+    <div class="pp" data-polish="privacy">
+        @if(count($toc) > 1)
+            <aside class="pp-toc" aria-label="{{ $isAr ? 'محتويات السياسة' : 'Policy contents' }}">
+                <details class="pp-toc__box" open data-pp-toc>
+                    <summary class="pp-toc__summary">
+                        <span class="pp-toc__kicker"><i></i>{{ $isAr ? 'المحتويات' : 'CONTENTS' }}</span>
+                        <span class="pp-toc__count" aria-hidden="true"><bdi dir="ltr">{{ str_pad(count($toc), 2, '0', STR_PAD_LEFT) }}</bdi></span>
+                    </summary>
+                    <ol class="pp-toc__list">
+                        @foreach($toc as $entry)
+                            <li><a href="#{{ $entry['id'] }}" data-pp-link><span aria-hidden="true">{{ $entry['num'] }}</span>{{ $entry['label'] }}</a></li>
+                        @endforeach
+                    </ol>
+                    <div class="pp-toc__meter" aria-hidden="true"><span data-pp-meter></span></div>
+                </details>
+                {{-- Collapse the contents on narrow screens before first paint. --}}
+                <script>if(matchMedia('(max-width: 960px)').matches){var ppToc=document.querySelector('[data-pp-toc]');if(ppToc)ppToc.open=false}</script>
+            </aside>
+        @endif
+        <article class="pp-doc privacy-body">
+            {!! $policyHtml !!}
+        </article>
     </div>
 @endsection

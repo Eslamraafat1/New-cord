@@ -34,6 +34,14 @@
 
     $enUrl = $clean($enUrl);
     $arUrl = $clean($arUrl);
+
+    // Paginated listings: page N points at page N of the other language, matching the
+    // self-referencing canonical (frontend.partials.canonical keeps ?page for page 2+).
+    $page = (int) request()->query('page');
+    if (!isset($hreflang) && $page > 1) {
+        $enUrl = $enUrl ? $enUrl . '?page=' . $page : null;
+        $arUrl = $arUrl ? $arUrl . '?page=' . $page : null;
+    }
 @endphp
 @if($enUrl)
 <link rel="alternate" hreflang="en" href="{{ $enUrl }}" />

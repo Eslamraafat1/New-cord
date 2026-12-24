@@ -33,7 +33,15 @@ class LogoPiece extends Model
     public function getAssetUrlAttribute(): ?string
     {
         if (! $this->asset_path) return null;
+
+        // Older campaign rows were saved with an absolute localhost:8000 URL.
+        // Reuse the current app host so the game images work on any deployment.
+        if (preg_match('#^https?://(?:localhost|127\.0\.0\.1)(?::\d+)?(/.*)$#i', $this->asset_path, $matches)) {
+            return url($matches[1]);
+        }
+
         if (str_starts_with($this->asset_path, 'http')) return $this->asset_path;
+
         return Storage::disk('public')->url($this->asset_path);
     }
 }

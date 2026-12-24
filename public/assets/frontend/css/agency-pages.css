@@ -614,3 +614,25 @@ body#home-version-1 div.phpdebugbar,body#home-version-1 div.phpdebugbar-openhand
 .careers-page .contact-main form.row .form-control::placeholder{color:#60747e!important;opacity:1}
 .careers-page .contact-main form.row select.form-control{color:#425864}
 .careers-page .contact-main form.row input[type=file].form-control{color:#60747e}
+
+/* Keep chapter content on the same responsive grid while backgrounds fill the page. */
+.cord-home .section-stage{
+  --chapter-gutter:max(clamp(20px,5vw,80px),calc((100% - 1360px)/2));
+  --stage-pad:var(--chapter-gutter);
+  box-sizing:border-box;
+  width:100%;
+  padding-inline:var(--chapter-gutter)!important;
+}
+.cord-home .section-stage :is(.story-layout,.story-stats,.services-bento,.journal-grid,.faq-editorial,.insights-track,.contact-editorial,.project-gallery-viewport){
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin-inline:auto;
+}
+.cord-home .logo-marquee{margin-inline:0!important;max-width:100%}
+.cord-home .project-gallery-viewport{max-width:100%;min-width:0}
+.cord-home .is-pinned-desktop .project-gallery-viewport{overflow:hidden}
+.cord-home .contact-map{max-width:100%;width:100%}
+@media(max-width:600px){
+  .cord-home .section-stage{--chapter-gutter:clamp(16px,5vw,24px)}
+}
