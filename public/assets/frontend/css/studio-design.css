@@ -1958,6 +1958,7 @@ html[dir="rtl"] .studio-site .pf-grid--vinyl .pf-card:hover .pf-card__disc, html
 .studio-site .pf-grid--index .pf-card { grid-template-columns: clamp(70px, 9vw, 140px) minmax(0, 1fr) 120px; }
 .studio-site .pf-grid--index .pf-card__meta time { white-space: nowrap; }
 .studio-site .pf-grid--devices .pf-card__media img { object-position: 50% 0; }
+@media (max-width: 760px) { .studio-site .pf-grid--index .pf-card { grid-template-columns: 64px minmax(0, 1fr); } }
 @media (max-width: 760px) { .studio-site .pf-grid--billboard .pf-card { height: auto; } .studio-site .pf-grid--billboard .pf-card__media { position: relative; } }
 /* Wall: a curated hang with mixed formats */
 .studio-site .pf-grid--wall .pf-card__media { aspect-ratio: 4 / 5; }
@@ -2666,6 +2667,10 @@ html[dir="rtl"] .studio-site #contact .contact-form .contact-field--phone input:
 @media (max-width: 760px) {
   .studio-site :is(#contact .contact-form-shell__header, .offer-inquiry__topline, .offer-hero__bottom) { font-size: 10px; }
   /* 16px fields stop iOS Safari from zooming the page on focus */
+  html body.studio-site :is(#page-content, .agency-footer, .ask-form) :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="submit"], [type="button"]), textarea, select) { font-size: 16px !important; }
+}
+/* The same for tablets, where fields are typed into by touch. */
+@media (max-width: 1366px) and (pointer: coarse) {
   html body.studio-site :is(#page-content, .agency-footer, .ask-form) :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="submit"], [type="button"]), textarea, select) { font-size: 16px !important; }
 }
 

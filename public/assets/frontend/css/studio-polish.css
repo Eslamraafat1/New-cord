@@ -275,3 +275,6 @@ html.pk-measure .studio-site .pricing.pricing-palden { align-items: flex-start !
   .studio-site .agency-footer__nav a { padding-block: 5px; }
   .studio-site .agency-footer__offices .cf-line a { padding-block: 5px; }
 }
+
+/* English project names inside the Arabic list: cut the end of the line, not its first letter. */
+[dir="rtl"] .studio-site .pf-grid--index .pf-card__desc { unicode-bidi: plaintext; text-align: right; }
