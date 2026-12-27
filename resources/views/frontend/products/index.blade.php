@@ -6,7 +6,7 @@
     @php
         $loc = app()->getLocale();
     @endphp
-    <header class="editorial-hero">
+    <header class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <a class="story-hero__back" href="{{ route($loc == 'ar' ? 'front.product_categories.list.ar' : 'front.product_categories.list') }}"><span aria-hidden="true">{{ $loc == 'ar' ? '→' : '←' }}</span> {{ $loc == 'ar' ? 'كل الأقسام' : 'All categories' }}</a>
             <span class="editorial-hero__eyebrow"><i></i> {{ $loc == 'ar' ? 'المنتجات' : 'PRODUCTS' }}</span>

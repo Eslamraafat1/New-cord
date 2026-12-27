@@ -4,11 +4,11 @@
 @php
     $darkSheets = [];
     foreach (glob(public_path('assets/frontend/css/*.dark.css')) as $sheet) {
-        $darkSheets[basename($sheet, '.dark.css')] = filemtime($sheet);
+        $darkSheets[basename($sheet, '.dark.css')] = substr(md5_file($sheet), 0, 10);
     }
 @endphp
 <meta name="theme-color" content="#041b2d">
-<link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-night.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-night.css')) }}">
+<link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-night.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/studio-night.css')), 0, 10) }}">
 <script>
 (function (d) {
     var root = d.documentElement, base = @json(asset('assets/frontend/css')) + '/', sheets = @json($darkSheets), KEY = 'cord-theme', loaded = false, busy = false;

@@ -2,6 +2,33 @@
     root * /app/public
     encode zstd gzip
 
+    # Serve the lighter WebP copy of a JPG/PNG when the browser accepts it (as public/.htaccess does).
+    @images path_regexp \.(?i:jpe?g|png)$
+    header @images Vary Accept
+    @webp {
+        path_regexp \.(?i:jpe?g|png)$
+        header Accept *image/webp*
+        file {path}.webp
+    }
+    rewrite @webp {path}.webp
+
+    # Files whose URL changes with their content never need to be asked for again.
+    @versioned {
+        path /build/assets/* /assets/*
+        expression `{path}.startsWith('/build/assets/') || {query}.startsWith('v=')`
+    }
+    header @versioned Cache-Control "public, max-age=31536000, s-maxage=31536000, immutable"
+
+    @fonts path *.woff2 *.woff *.ttf
+    header @fonts Cache-Control "public, max-age=31536000, s-maxage=31536000, immutable"
+
+    # Uploads and other images: a week in the browser, refreshed in the background.
+    @media {
+        path /storage/* /images/* /assets/*
+        path_regexp \.(?i:jpe?g|png|webp|gif|svg|ico)$
+    }
+    header @media Cache-Control "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=2592000"
+
     php_server {
         try_files {path} index.php
     }

@@ -460,3 +460,17 @@
 .studio-site .chat .icon-chat-master { border-style: solid; color: #fff; line-height: 1; font-size: 20px; cursor: pointer; }
 .studio-site .chat .icon-chat-master:focus-visible { outline: 2px solid var(--studio-copper, #c3622a); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .studio-site .skip-link { transition: none; } }
+
+/* Smallest phones: every header button stays inside the screen. */
+@media (max-width: 350px) {
+  .studio-site .cx-bar { gap: 5px; }
+  .studio-site .cx-actions { gap: 5px; }
+  .studio-site .cx-brand { padding: 0 10px; }
+  .studio-site .cx-brand img { max-width: 80px; }
+  .studio-site .cx-find, .studio-site .cx-header.is-scrolled .cx-find,
+  .studio-site .cx-lang, .studio-site .cx-header.is-scrolled .cx-lang,
+  .studio-site .cx-cta, .studio-site .cx-header.is-scrolled .cx-cta,
+  .studio-site .cx-burger { width: 40px; height: 40px; }
+  .studio-site .cx-strip__clocks { gap: 5px; }
+  .studio-site .cx-clock__wire { display: none; }
+}

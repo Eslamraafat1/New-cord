@@ -3,12 +3,12 @@
 @section('title', $product->name ?: (app()->getLocale() == 'ar' ? 'المنتجات' : 'Products'))
 
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-pages.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/polish-pages.css')), 0, 10) }}">
 @endpush
 
 @section('content')
     @php($isAr = app()->getLocale() == 'ar')
-    <header class="editorial-hero">
+    <header class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <a class="story-hero__back" href="{{ route($isAr ? 'front.products.list.ar' : 'front.products.list', $product->category_id ?? $category->id) }}"><span aria-hidden="true">{{ $isAr ? '→' : '←' }}</span> {{ $isAr ? 'كل المنتجات' : 'All products' }}</a>
             <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'المنتجات' : 'PRODUCTS' }}</span>

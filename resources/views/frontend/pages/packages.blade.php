@@ -8,7 +8,7 @@
 @section('content')
 
     <!-- Begin :: Partners section -->
-    <section class="editorial-hero">
+    <section class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow"><i></i> {{ app()->getLocale() == 'ar' ? 'خطط واضحة' : 'CLEAR PLANS' }}</span>
             <h1>{{ app()->getLocale() == 'ar' ? 'الباقات' : 'Packages' }}</h1>

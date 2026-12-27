@@ -13,7 +13,7 @@
 @stop
 
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/about-page.css') . '?v=' . filemtime(public_path('assets/frontend/css/about-page.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/about-page.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/about-page.css')), 0, 10) }}">
 @endpush
 
 @section('content')

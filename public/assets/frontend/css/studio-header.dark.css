@@ -88,4 +88,7 @@ to{box-shadow:0 0 0 6px rgba(195,98,42,.18)}}
 .studio-site #page-content:focus{outline:none}
 .studio-site .chat .icon-chat-master{border-style:solid;color:#fff}
 .studio-site .chat .icon-chat-master:focus-visible{outline:2px solid var(--studio-copper-dl,var(--studio-copper, #c3622a));outline-offset:3px}
+@media (max-width: 350px){
+.studio-site .cx-brand{padding:0 10px}
+.studio-site .cx-brand img{max-width:80px}}
 

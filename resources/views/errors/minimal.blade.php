@@ -37,10 +37,8 @@
     <meta name="theme-color" content="#041b2d">
     <title>{{ $errCode }} · {{ $errTitle }} | Cord Digital</title>
     <link rel="icon" href="https://corddigital.com/images/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     {{-- Non-blocking: the page is fully styled with system fonts until the brand fonts arrive --}}
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="{{ asset('assets/frontend/css/cord-fonts.css') }}" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         :root {
             --ink: #062842; --deep: #041b2d; --blue: #12435b; --copper: #c3622a; --peach: #f0ae80; --paper: #f3f1ed;

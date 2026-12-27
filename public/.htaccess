@@ -89,6 +89,23 @@
     </FilesMatch>
 </IfModule>
 
+# --- Files whose URL changes with their content (?v=hash, Vite build) and fonts: keep for a year ---
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /^v=/ || %{REQUEST_URI} =~ m#/build/assets/#"
+    </FilesMatch>
+    <FilesMatch "\.woff2?$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# --- Compress text responses ---
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+    </IfModule>
+</IfModule>
+
 # --- Security headers ---
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"

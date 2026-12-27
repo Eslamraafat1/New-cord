@@ -29,7 +29,7 @@
         : route('front.offer.product.index.ar', ['slug' => $offer->slug_ar]) }}
 @stop
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-service.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-service.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-service.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/polish-service.css')), 0, 10) }}">
 @endpush
 @section('content')
 <main class="offer-page svc" data-offer-page data-svc>

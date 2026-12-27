@@ -20,7 +20,7 @@
 @stop
 
 @section('content')
-    <header class="editorial-hero">
+    <header class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'من أعمالنا' : 'FROM OUR WORK' }}</span>
             <h1>{{ $isAr ? 'جميع المقالات' : 'All Articles' }}</h1>

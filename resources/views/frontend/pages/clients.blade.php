@@ -12,7 +12,7 @@
 @stop
 
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-pages.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/polish-pages.css')), 0, 10) }}">
 @endpush
 
 @section('content')
@@ -22,7 +22,7 @@
         // Three marquee rows, each a third of the wall (at least one logo per row).
         $clientRows = $clientCount ? collect($clients)->chunk((int) max(1, ceil($clientCount / 3))) : collect();
     @endphp
-    <section class="editorial-hero">
+    <section class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'شركاء النجاح' : 'IN GOOD COMPANY' }}</span>
             <h1>{{ $isAr ? 'عملاؤنا' : 'Our Clients' }}</h1>

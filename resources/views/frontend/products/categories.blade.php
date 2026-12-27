@@ -18,7 +18,7 @@
 @stop
 
 @section('content')
-    <header class="editorial-hero">
+    <header class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'الأقسام' : 'CATEGORIES' }}</span>
             <h1>{{ $isAr ? 'سابقة الأعمال' : 'Our Portfolio' }}</h1>

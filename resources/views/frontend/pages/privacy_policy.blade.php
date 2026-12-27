@@ -8,7 +8,7 @@
 @stop
 
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-pages.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/polish-pages.css')), 0, 10) }}">
 @endpush
 
 @section('content')
@@ -42,7 +42,7 @@
             return '<h2' . $attrs . ' id="' . $id . '"><span class="pp-num" aria-hidden="true">' . str_pad($num, 2, '0', STR_PAD_LEFT) . '</span><span class="pp-h">' . e($label) . '</span></h2>';
         }, $cleanPolicy($policy));
     @endphp
-    <header class="editorial-hero">
+    <header class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'بياناتك في أمان' : 'YOUR DATA, PROTECTED' }}</span>
             <h1>{{ $isAr ? 'سياسة الخصوصية' : 'Privacy Policy' }}</h1>

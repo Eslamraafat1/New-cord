@@ -44,7 +44,7 @@
 
 @section('content')
 <main class="careers-page cf-page" data-cf-page>
-    <section class="careers-hero">
+    <section class="careers-hero kh">
         <div class="careers-hero__orbit" aria-hidden="true"></div>
         <span class="careers-hero__eyebrow"><i></i> {{ $ar ? 'انضم إلى كورد ديجيتال' : 'CAREERS AT CORD DIGITAL' }}</span>
         <h1>{{ $ar ? 'مساحة لطموحك. أثر يتجاوز الحدود.' : 'Bring your ambition. Make work that travels.' }}</h1>

@@ -55,7 +55,7 @@
 @stop
 
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/case-study.css') . '?v=' . filemtime(public_path('assets/frontend/css/case-study.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/case-study.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/case-study.css')), 0, 10) }}">
 @endpush
 
 @section('content')

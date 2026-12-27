@@ -34,7 +34,7 @@
 
 @section('content')
     <main class="studio-contact cf-page" data-cf-page>
-        <div class="studio-contact__header">
+        <div class="studio-contact__header kh">
             <span class="studio-kicker"><i></i>{{ $ar ? 'كورد ديجيتال' : 'CORD DIGITAL' }}</span>
             <h1>{{ $ar ? 'تواصل معنا' : 'Contact Us' }}</h1>
             <p class="cf-hero__lead">{{ $ar ? 'لنبني شيئًا يستحق أن يُرى' : 'Good things start with a conversation' }}</p>

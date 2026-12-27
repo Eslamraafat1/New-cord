@@ -6,12 +6,12 @@
 @stop
 
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/polish-pages.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/polish-pages.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/polish-pages.css')), 0, 10) }}">
 @endpush
 
 @section('content')
     @php($isAr = app()->getLocale() == 'ar')
-    <section class="editorial-hero">
+    <section class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow"><i></i> {{ $isAr ? 'من داخل الاستوديو' : 'INSIDE THE STUDIO' }}</span>
             <h1>{{ $isAr ? 'معرض الصور' : 'Gallery' }}</h1>

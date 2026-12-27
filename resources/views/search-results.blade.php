@@ -139,7 +139,7 @@
 @section('language-toggle-url'){{ route($isAr ? 'front.home' : 'front.home.ar') }}@endsection
 
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/search-results.css') . '?v=' . filemtime(public_path('assets/frontend/css/search-results.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/search-results.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/search-results.css')), 0, 10) }}">
 @endpush
 
 @section('content')

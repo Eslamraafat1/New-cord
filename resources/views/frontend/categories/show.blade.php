@@ -50,7 +50,7 @@
         $startIndex = ($articles->currentPage() - 1) * $articles->perPage();
     @endphp
 
-    <header class="editorial-hero">
+    <header class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow">{{ $isAr ? 'كورد ديجيتال' : 'CORD DIGITAL' }} <i></i> {{ $isAr ? 'من أعمالنا' : 'Selected work' }}</span>
             <h1>{{ $categoryName }}</h1>

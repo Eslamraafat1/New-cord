@@ -57,11 +57,11 @@
     <!-- Fav Icon -->
     <!--<link rel="shortcut icon" type="image/png" href="{{ isset($settings['fav_image']) ? asset( $settings['fav_image']) : '' }}">-->
    <link href="https://corddigital.com/images/favicon.png" rel="icon">
-    <!-- Fonts: one request for all families used by the theme -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    {{-- Fonts are served from this site; the faces of the first screen load with the page. --}}
+    @foreach(app()->getLocale() === 'ar' ? ['alexandria-arabic', 'ibm-plex-sans-arabic-arabic-400', 'ibm-plex-sans-arabic-arabic-500', 'ibm-plex-sans-arabic-arabic-700'] : ['bricolage-grotesque-latin', 'inter-latin'] as $face)
+    <link rel="preload" as="font" type="font/woff2" href="{{ asset('assets/frontend/fonts/cord/' . $face . '.woff2') }}" crossorigin>
+    @endforeach
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/cord-fonts.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/cord-fonts.css')), 0, 10) }}">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     @php
         // Page-specific legacy libraries load only where their markup exists. The packages
@@ -73,9 +73,9 @@
         $hasFlash = (isset($errors) && $errors->any()) || session('failed') || session('error') || session('success');
     @endphp
 
-    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/bootstrap/css/bootstrap.min.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/all.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/ltr-new.css') . '?v=' . filemtime(public_path('assets/frontend/css/ltr-new.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/dependencies/bootstrap/css/bootstrap.min.css') . '?v=' . substr(md5_file(public_path('assets/frontend/dependencies/bootstrap/css/bootstrap.min.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/all.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/all.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/ltr-new.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/ltr-new.css')), 0, 10) }}" type="text/css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @if($hasFlash)
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css">
@@ -88,27 +88,27 @@
 @endif
 
     @if($usesOwl)
-        <link rel="stylesheet" href="{{ asset('assets/owl.carousel.min.css') }}">
-        <link rel="stylesheet" href="{{ asset('assets/owl.theme.default.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/owl.carousel.min.css') . '?v=' . substr(md5_file(public_path('assets/owl.carousel.min.css')), 0, 10) }}">
+        <link rel="stylesheet" href="{{ asset('assets/owl.theme.default.min.css') . '?v=' . substr(md5_file(public_path('assets/owl.theme.default.min.css')), 0, 10) }}">
     @endif
     @if(app()->getLocale() == 'ar')
-        <link rel="stylesheet" href="{{ asset('assets/frontend/css/rtl.css') }}" type="text/css">
+        <link rel="stylesheet" href="{{ asset('assets/frontend/css/rtl.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/rtl.css')), 0, 10) }}" type="text/css">
     @endif
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/creative-overrides.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-system.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/project-concierge.css') . '?v=' . filemtime(public_path('assets/frontend/css/project-concierge.css')) }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-motion.css') . '?v=' . filemtime(public_path('assets/frontend/css/agency-motion.css')) }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-pages.css') . '?v=' . filemtime(public_path('assets/frontend/css/agency-pages.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/creative-overrides.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/creative-overrides.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-system.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/agency-system.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/project-concierge.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/project-concierge.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-motion.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/agency-motion.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/agency-pages.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/agency-pages.css')), 0, 10) }}" type="text/css">
     @vite('resources/css/app.css')
  @stack('styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-design.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-design.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-design.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/studio-design.css')), 0, 10) }}" type="text/css">
     @if($usesPortfolioDetail)
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/portfolio-detail.css') . '?v=' . filemtime(public_path('assets/frontend/css/portfolio-detail.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/portfolio-detail.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/portfolio-detail.css')), 0, 10) }}" type="text/css">
     @endif
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-touches.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-touches.css')) }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-header.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-header.css')) }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/cord-forms.css') . '?v=' . filemtime(public_path('assets/frontend/css/cord-forms.css')) }}" type="text/css">
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-polish.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-polish.css')) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-touches.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/studio-touches.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-header.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/studio-header.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/cord-forms.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/cord-forms.css')), 0, 10) }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-polish.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/studio-polish.css')), 0, 10) }}" type="text/css">
     {{-- Page-scoped stylesheets that must win over studio-design.css (push from the page template). --}}
     @stack('studio-styles')
     @include('frontend.partials.theme-head')
@@ -351,11 +351,11 @@
      flash messages still need it, so other pages ship no jQuery at all.
      New code must stay framework-free. --}}
 @if($usesOwl || $hasFlash)
-    <script src="{{ asset('assets/frontend/dependencies/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/frontend/dependencies/jquery/jquery.min.js') . '?v=' . substr(md5_file(public_path('assets/frontend/dependencies/jquery/jquery.min.js')), 0, 10) }}"></script>
 @endif
 @if($usesOwl)
-    <script src="{{ asset('assets/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('assets/main.js') . '?v=' . filemtime(public_path('assets/main.js')) }}"></script>
+    <script src="{{ asset('assets/owl.carousel.min.js') . '?v=' . substr(md5_file(public_path('assets/owl.carousel.min.js')), 0, 10) }}"></script>
+    <script src="{{ asset('assets/main.js') . '?v=' . substr(md5_file(public_path('assets/main.js')), 0, 10) }}"></script>
 @endif
 @if($hasFlash)
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"></script>
@@ -391,11 +391,10 @@
 
         // Native lazy loading for legacy data-src images (replaces lazysizes and its
         // document-wide MutationObserver). The browser fetches on-screen lazy images
-        // as soon as it lays the page out; only the first one (the home hero slide)
-        // is fetched eagerly. Nothing is measured, so parsing never forces a layout.
-        document.querySelectorAll('img.lazyload[data-src]').forEach(function (img, i) {
-            img.loading = i ? 'lazy' : 'eager';
-            if (!i) img.fetchPriority = 'high';
+        // as soon as it lays the page out; the first home hero slide carries a real
+        // src in the markup, so it starts even earlier. Nothing is measured, so parsing never forces a layout.
+        document.querySelectorAll('img.lazyload[data-src]').forEach(function (img) {
+            img.loading = 'lazy';
             img.decoding = 'async';
             img.src = img.getAttribute('data-src');
             img.classList.remove('lazyload');
@@ -445,7 +444,7 @@
     window.CORD_TOOL_URLS = @json($webmcp);
 </script>
 
-<script src="{{ asset('assets/frontend/js/project-concierge.js') . '?v=' . filemtime(public_path('assets/frontend/js/project-concierge.js')) }}" defer></script>
+<script src="{{ asset('assets/frontend/js/project-concierge.js') . '?v=' . substr(md5_file(public_path('assets/frontend/js/project-concierge.js')), 0, 10) }}" defer></script>
 
 <!-- WebMCP: Expose site tools to AI agents -->
 <script>

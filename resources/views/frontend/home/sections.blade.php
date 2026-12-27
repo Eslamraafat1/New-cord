@@ -15,7 +15,7 @@
                     $heroNextTitle = $heroAr ? $heroNext->title_ar : $heroNext->title_en;
                 @endphp
                 <article class="item hero-slide" data-hero-slide aria-roledescription="{{ $heroAr ? 'شريحة' : 'slide' }}" aria-label="{{ $heroPad($loop->iteration) }} / {{ $heroPad($loop->count) }}">
-                    <img class="lazyload hero-slide__image" data-src="{{ $slider->slider_background_image }}" alt="{{ $heroAr ? $slider->alt_image_ar : $slider->alt_image_en }}">
+                    <img @if($loop->first) class="hero-slide__image" src="{{ $slider->slider_background_image }}" fetchpriority="high" @else class="lazyload hero-slide__image" data-src="{{ $slider->slider_background_image }}" @endif alt="{{ $heroAr ? $slider->alt_image_ar : $slider->alt_image_en }}">
                     <div class="hero-slide__veil" aria-hidden="true"></div>
                     <div class="hero-slide__texture" aria-hidden="true"></div>
                     <div class="hero-slide__index" aria-hidden="true">{{ $heroPad($loop->iteration) }} <i></i> {{ $heroPad($loop->count) }}</div>

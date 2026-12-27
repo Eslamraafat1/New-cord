@@ -17,7 +17,7 @@
 
 @section('content')
 
-    <section class="editorial-hero">
+    <section class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow"><i></i> {{ app()->getLocale() == 'ar' ? 'كيف نعمل' : 'HOW WE WORK' }}</span>
             <h1>{{ app()->getLocale() == 'ar' ? 'منهجيتنا' : 'Our Methodology' }}</h1>

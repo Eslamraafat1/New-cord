@@ -10,7 +10,7 @@
 @stop
 
 @section('content')
-    <header class="editorial-hero">
+    <header class="editorial-hero kh">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow"><i></i> {{ app()->getLocale() == 'ar' ? 'خدمات كورد' : 'CORD SERVICES' }}</span>
             <h1>{{ app()->getLocale() == 'ar' ? 'خدماتنا' : 'Our Services' }}</h1>

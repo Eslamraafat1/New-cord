@@ -269,3 +269,9 @@ html.pk-measure .studio-site .pricing.pricing-palden { align-items: flex-start !
 @media (max-width: 999px) {
   .studio-site .method-stage { padding: clamp(64px, 10vw, 110px) var(--studio-gutter, 20px) !important; }
 }
+
+/* Footer links: comfortable to tap on phones and tablets. */
+@media (max-width: 1024px) {
+  .studio-site .agency-footer__nav a { padding-block: 5px; }
+  .studio-site .agency-footer__offices .cf-line a { padding-block: 5px; }
+}

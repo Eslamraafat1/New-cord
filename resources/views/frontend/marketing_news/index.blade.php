@@ -9,7 +9,7 @@
 @stop
 
 @section('content')
-    <header class="editorial-hero editorial-hero--insights">
+    <header class="editorial-hero kh editorial-hero--insights">
         <div class="editorial-hero__inner">
             <span class="editorial-hero__eyebrow">{{ app()->getLocale() == 'ar' ? 'رؤى التسويق' : 'IDEAS IN MOTION' }} <i></i> {{ app()->getLocale() == 'ar' ? 'دليل التسويق' : 'The marketing desk' }}</span>
             <h1>{{ app()->getLocale() == 'ar' ? 'أخبار التسويق' : 'Marketing News' }}</h1>

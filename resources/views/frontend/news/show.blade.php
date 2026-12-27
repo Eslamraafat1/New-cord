@@ -5,7 +5,7 @@
 @endpush
 
 @push('studio-styles')
-    <link rel="stylesheet" href="{{ asset('assets/frontend/css/story-read.css') . '?v=' . filemtime(public_path('assets/frontend/css/story-read.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/frontend/css/story-read.css') . '?v=' . substr(md5_file(public_path('assets/frontend/css/story-read.css')), 0, 10) }}">
 @endpush
 
 
