@@ -2546,6 +2546,8 @@ html[dir="rtl"] body.studio-site :is(.eyebrow, [class*="eyebrow"], [class*="kick
   .about-profile-btn > i, .leader__link > span, .cx-strip__links span, .agency-footer__contact > span,
   .agency-footer__text-link > span, .agency-footer__form button > span, .studio-contact__details a > span,
   .studio-contact__form button > span, .offer-item-card > a > i) { display: inline-block; scale: -1 1; }
+/* The hero arrow sits in a filled circle: keep it centred like the LTR version */
+[dir="rtl"] .studio-site .hero-slide__button > i:is(*, #rtl-a) { display: grid; place-items: center; }
 /* LTR-isolated phone links keep their arrow at the trailing edge, so it keeps pointing outward */
 [dir="rtl"] .studio-site :is(.contact-editorial__links, .studio-contact__details) a[dir="ltr"] > span { scale: none; }
 [dir="rtl"] .studio-site .studio-contact__detail a[dir="ltr"] { text-align: right; }
