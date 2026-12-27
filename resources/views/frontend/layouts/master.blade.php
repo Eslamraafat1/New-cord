@@ -111,6 +111,7 @@
     <link rel="stylesheet" href="{{ asset('assets/frontend/css/studio-polish.css') . '?v=' . filemtime(public_path('assets/frontend/css/studio-polish.css')) }}" type="text/css">
     {{-- Page-scoped stylesheets that must win over studio-design.css (push from the page template). --}}
     @stack('studio-styles')
+    @include('frontend.partials.theme-head')
     @include('frontend.partials.seo-meta')
     @yield('schema')
     {{-- Module scripts are deferred: declaring the bundle here starts its download
@@ -152,6 +153,7 @@
                 <span class="cx-strip__find-text" aria-hidden="true">{{ $hdrAr ? 'ابحث في الموقع…' : 'Search the site…' }}</span>
                 <kbd aria-hidden="true">/</kbd>
             </button>
+            @include('frontend.partials.theme-toggle', ['themeCompact' => true])
             <span class="cx-strip__partner"><img src="https://corddigital.com/images/google-partner2.png" width="100" height="100" class="site-partner-ribbon" id="prntnr" alt="{{ $hdrAr ? 'شريك جوجل' : 'Google Partner' }}" loading="lazy" decoding="async"></span>
         </div>
     </div>
@@ -231,6 +233,7 @@
             <button class="cx-find" type="button" data-cx-find aria-haspopup="dialog" aria-controls="cx-finder" aria-keyshortcuts="/" aria-label="{{ $hdrAr ? 'ابحث في الموقع' : 'Search the site' }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
             </button>
+            @include('frontend.partials.theme-toggle')
             <a id="language-toggle" class="cx-lang" hreflang="{{ $hdrAr ? 'en' : 'ar' }}" title="{{ $hdrAr ? 'English' : 'عربي' }}" href="@hasSection('language-toggle-url'){!! trim($__env->yieldContent('language-toggle-url')) !!}@else{{ \App\Support\LocaleUrl::alternate() }}@endif"><span>{{ $hdrAr ? 'EN' : 'ع' }}</span></a>
             <a class="cx-cta magnetic-link" href="{{ route($hdrAr ? 'front.contact.us.page.ar' : 'front.contact.us.page') }}">
                 <span class="cx-roll" data-text="{{ $hdrAr ? 'اتصل بنا' : 'Contact Us' }}">{{ $hdrAr ? 'اتصل بنا' : 'Contact Us' }}</span>
