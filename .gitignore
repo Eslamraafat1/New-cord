@@ -9,6 +9,7 @@
 /vendor/
 /node_modules/
 /public/build/
+/public/studio-build/
 /public/hot
 /public/.sucuriquarantine/
 

@@ -10,14 +10,14 @@ class PackageCategoryController extends Controller
 {
     public function index(Request $request)
     {
-        $packageCategories = PackageCategory::paginate(10);
+        $packageCategories = PackageCategory::paginate(50);
 
         return view('dashboard.package_categories.index', compact('packageCategories'));
     }
 
     public function create()
     {
-        return view('dashboard.package_categories.create');
+        return view('dashboard.package_categories.create', ['packageCategory' => new PackageCategory(['is_published' => true])]);
     }
 
     public function store(Request $request)
@@ -30,7 +30,7 @@ class PackageCategoryController extends Controller
             'description_ar' => 'nullable|string',
         ]);
 
-        $data = $request->all();
+        $data = ['is_published' => $request->boolean('is_published')] + $request->only('name_en', 'name_ar', 'description_en', 'description_ar');
 
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('package_categories', 'public');
@@ -57,7 +57,7 @@ class PackageCategoryController extends Controller
             'description_ar' => 'nullable|string',
         ]);
 
-        $data = $request->all();
+        $data = ['is_published' => $request->boolean('is_published')] + $request->only('name_en', 'name_ar', 'description_en', 'description_ar');
 
         if ($request->hasFile('image')) {
             if ($packageCategory->image && \Storage::disk('public')->exists($packageCategory->image)) {

@@ -29,6 +29,9 @@ class MarketingNews extends Model
         'slug_ar',       // Include this
         'meta_description_en', // Include this
         'meta_description_ar', // Include this
+        'canonical_en',
+        'canonical_ar',
+        'created_at',
     ];
 
     public function category()

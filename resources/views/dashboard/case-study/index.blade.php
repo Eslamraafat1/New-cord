@@ -23,6 +23,7 @@
 
                         @include('dashboard.components.alert.success-alert')
 
+                        @include('dashboard.components.search', ['found' => $caseStudies])
                         <div class="table-responsive">
                             <table class="table table-hover">
                                 <thead>

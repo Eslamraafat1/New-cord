@@ -25,7 +25,7 @@
                 @endforeach
             </select>
         </div>
-        <div class="col-md-3 mb-3">
+        <div class="col-md-3 mb-3" hidden>
             <label class="form-label">Bonus URL</label>
             <input type="url" name="bonus_url" class="form-control"
                    value="{{ old('bonus_url', $payload['url'] ?? '') }}">
@@ -51,7 +51,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-3 mb-3">
+        <div class="col-md-3 mb-3" hidden>
             <label class="form-label">Sort order</label>
             <input type="number" name="sort_order" class="form-control" min="0" max="255"
                    value="{{ old('sort_order', $piece->sort_order ?? 0) }}">

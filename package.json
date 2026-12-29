@@ -3,7 +3,8 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build",
+        "build": "vite build && npm run build:studio",
+        "build:studio": "vite build --config vite.studio.config.js",
         "theme": "node tools/build-dark-theme.mjs"
     },
     "devDependencies": {

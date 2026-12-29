@@ -30,6 +30,9 @@ class News extends Model
         'meta_description_ar',
         'category_id',
         'is_published',
+        'canonical_en',
+        'canonical_ar',
+        'created_at',
     ];
 
     protected $casts = [

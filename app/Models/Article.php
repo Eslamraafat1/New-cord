@@ -28,6 +28,8 @@ class Article extends Model implements HasMedia
         'slug_ar',
         'meta_description_en',
         'meta_description_ar',
+        'keyword_en',
+        'keyword_ar',
         'category_id',
         'is_published',
     ];

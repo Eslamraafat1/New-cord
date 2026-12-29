@@ -287,12 +287,14 @@ Route::get('news/{slug}', [NewsController::class, 'show'])->name('front.news.sho
 
 
 
+Route::middleware(['auth', 'admin.language', 'admin.search'])->group(function () {
     Route::resource('faqs', FaqController::class);
     Route::get('faqs-section', [FaqController::class,'editSection'])->name('faqs.editSection');
     Route::POST('faqs-section', [FaqController::class,'updateSection'])->name('faqs.updateSection');
+});
 
 
-Route::prefix('dashboard/case-study')->name('dashboard.case-study.')->middleware('auth')->group(function () {
+Route::prefix('dashboard/case-study')->name('dashboard.case-study.')->middleware(['auth', 'admin.language', 'admin.search'])->group(function () {
     Route::get('/', [DashboardCaseStudyController::class, 'index'])->name('index');
     Route::get('/create', [DashboardCaseStudyController::class, 'create'])->name('create');
     Route::post('/store', [DashboardCaseStudyController::class, 'store'])->name('store');

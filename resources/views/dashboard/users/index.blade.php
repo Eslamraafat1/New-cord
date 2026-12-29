@@ -39,6 +39,7 @@
                             </div>
                             <div class="card-content">
                                 <div class="card-body">
+                                    @include('dashboard.components.search', ['found' => $users])
                                     <table class="table table-responsive-md text-center">
                                         <thead>
                                         <tr>

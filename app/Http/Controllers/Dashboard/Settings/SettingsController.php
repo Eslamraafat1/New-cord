@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Dashboard\Settings;
 
 use App\Http\Controllers\Controller;
 use App\Repositories\Settings\SettingRepository;
+use App\Support\SiteDetails;
+use App\Support\SiteParts;
+use App\Support\SocialLinks;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Storage;
@@ -20,6 +23,11 @@ class SettingsController extends Controller
     public function index()
     {
         $setting = $this->setting->list();
+        $setting['footer_text'] ??= ['en' => SiteDetails::footerText('en'), 'ar' => SiteDetails::footerText('ar')];
+
+        if (($setting['fav_image'] ?? '') === SiteParts::UNUSED_TAB_ICON) {
+            $setting['fav_image'] = SiteParts::TAB_ICON;
+        }
 
         return view('dashboard.settings.index', compact('setting'));
     }
@@ -55,6 +63,12 @@ class SettingsController extends Controller
                 }
                 $data[$listKey] = $rows;
             }
+        }
+
+        // Social accounts beyond the eight that have their own setting
+        unset($data['has_social_extra']);
+        if ($request->has('has_social_extra')) {
+            $data['social_extra'] = SocialLinks::clean((array) $request->input('social_extra', []));
         }
 
         // Handle images

@@ -38,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
         $settings = app(SettingRepository::class)->list();
 
         View::share(['settings' => $settings]);
+        \App\Support\SiteParts::translate();
         
         view()->composer(['frontend.layouts.master', 'frontend.offers.products'], function ($view) {
 

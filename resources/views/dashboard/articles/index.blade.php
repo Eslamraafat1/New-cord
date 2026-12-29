@@ -26,6 +26,7 @@
                             </div>
                             <div class="card-content">
                                 <div class="card-body">
+                                    @include('dashboard.components.search', ['found' => $articles])
                                     <table class="table table-responsive-md text-center">
                                         <thead>
                                             <tr>

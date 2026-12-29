@@ -18,7 +18,11 @@ class PackageCategory extends Model
         'image',
         'description_en',
         'description_ar',
+        'source',
+        'is_published',
     ];
+
+    protected $casts = ['is_published' => 'boolean'];
 
     /*
     |--------------------------------------------------------------------------
@@ -56,7 +60,8 @@ class PackageCategory extends Model
 
     public function getImageUrlAttribute()
     {
-        return $this->image ? asset('storage/' . $this->image) : null;
+        // The first ones came with a full address.
+        return ! $this->image || str_starts_with($this->image, 'http') ? $this->image : asset('storage/' . $this->image);
     }
 
     /*

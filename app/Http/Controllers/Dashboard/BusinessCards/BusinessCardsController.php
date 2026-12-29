@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Dashboard\BusinessCards;
 
 use App\Http\Controllers\Controller;
 use App\Models\BusinessCard;
+use App\Support\FreeSlug;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -60,15 +61,7 @@ class BusinessCardsController extends Controller
         }
         $data['websites'] = $websites;
 
-        // Generate slug from name
-        $baseSlug = Str::slug($data['name']);
-        $slug = $baseSlug;
-        $i = 1;
-        while (BusinessCard::where('slug', $slug)->exists()) {
-            $slug = $baseSlug . '-' . $i;
-            $i++;
-        }
-        $data['slug'] = $slug;
+        $data['slug'] = FreeSlug::make('business_cards', 'slug', $data['name']);
 
         if ($request->hasFile('photo')) {
             $file = $request->file('photo');
@@ -136,16 +129,9 @@ class BusinessCardsController extends Controller
         }
         $data['websites'] = $websites;
 
-        // Update slug if name changed
-        if ($card->name !== $data['name']) {
-            $baseSlug = Str::slug($data['name']);
-            $slug = $baseSlug;
-            $i = 1;
-            while (BusinessCard::where('slug', $slug)->where('id', '!=', $card->id)->exists()) {
-                $slug = $baseSlug . '-' . $i;
-                $i++;
-            }
-            $data['slug'] = $slug;
+        // The address stays when the name changes: printed QR codes point to it.
+        if (! $card->slug) {
+            $data['slug'] = FreeSlug::make('business_cards', 'slug', $data['name']);
         }
 
         if ($request->hasFile('photo')) {

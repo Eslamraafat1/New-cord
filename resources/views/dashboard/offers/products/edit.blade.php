@@ -45,7 +45,7 @@
                                             </div>
 
                                             <div class="row">
-                                                <div class="col-md-6">
+                                                <div class="col-md-6" hidden>
                                                     <div class="form-group">
                                                         <label for="name_en">@lang('system.name_en')</label>
                                                         <input type="text" name="name_en" id="name_en" class="form-control @error('name_en') is-invalid @enderror" value="{{ old('name_en', $product->name_en) }}">
@@ -55,7 +55,7 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-md-6">
+                                                <div class="col-md-6" hidden>
                                                     <div class="form-group">
                                                         <label for="name_ar">@lang('system.name_ar')</label>
                                                         <input type="text" name="name_ar" id="name_ar" class="form-control @error('name_ar') is-invalid @enderror" value="{{ old('name_ar', $product->name_ar) }}">
@@ -89,7 +89,7 @@
                                             </div>
 
                                             <div class="row">
-                                                <div class="col-md-6">
+                                                <div class="col-md-6" hidden>
                                                     <div class="form-group">
                                                         <label for="meta_title_en">@lang('system.meta_title') (EN)</label>
                                                         <input type="text" name="meta_title_en" id="meta_title_en" value="{{ old('meta_title_en', $product->meta_title_en) }}" class="form-control @error('meta_title_en') is-invalid @enderror" />
@@ -99,7 +99,7 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-md-6">
+                                                <div class="col-md-6" hidden>
                                                     <div class="form-group">
                                                         <label for="meta_title_ar">@lang('system.meta_title') (AR)</label>
                                                         <input type="text" name="meta_title_ar" id="meta_title_ar" value="{{ old('meta_title_ar', $product->meta_title_ar) }}" class="form-control @error('meta_title_ar') is-invalid @enderror" />

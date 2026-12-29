@@ -1,124 +1,55 @@
 @extends('dashboard.layouts.master')
 
-@section('title', 'Dashboard')
+@section('title', 'Home')
 
 @section('content')
     <div class="main-content">
-        <div class="content-wrapper"><!--Statistics cards Starts-->
-            <div class="row">
-                <div class="col-xl-3 col-lg-6 col-md-6 col-12">
-                    <div class="card gradient-blackberry">
-                        <div class="card-content">
-                            <div class="card-body pt-2 pb-0">
-                                <div class="media">
-                                    <div class="media-body white text-left">
-                                        <h3 class="font-large-1 mb-0">{{ \DB::table('users')->where('hidden', 2)->count() }}</h3>
-                                        <span>@lang('system.all-admins')</span>
-                                    </div>
-                                    <div class="media-right white text-right">
-                                        <i class="icon-pie-chart font-large-1"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="Widget-line-chart" class="height-75 WidgetlineChart WidgetlineChartshadow mb-2">
-                            </div>
-                        </div>
-                    </div>
+        <div class="content-wrapper home">
+            <div class="home-hero">
+                <div>
+                    <h1>Hello, <bdi>{{ auth()->user()->name }}</bdi></h1>
+                    <p>Want to change a word on the site? Open the page and click it.</p>
                 </div>
-
-                <div class="col-xl-3 col-lg-6 col-md-6 col-12">
-                    <div class="card gradient-ibiza-sunset">
-                        <div class="card-content">
-                            <div class="card-body pt-2 pb-0">
-                                <div class="media">
-                                    <div class="media-body white text-left">
-                                        <h3 class="font-large-1 mb-0">{{ DB::table('categories')->count() }}</h3>
-                                        <span>Categories</span>
-                                    </div>
-                                    <div class="media-right white text-right">
-                                        <i class="icon-bulb font-large-1"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="Widget-line-chart1" class="height-75 WidgetlineChart WidgetlineChartshadow mb-2">
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl-3 col-lg-6 col-md-6 col-12">
-                    <div class="card gradient-green-tea">
-                        <div class="card-content">
-                            <div class="card-body pt-2 pb-0">
-                                <div class="media">
-                                    <div class="media-body white text-left">
-                                        <h3 class="font-large-1 mb-0">{{ DB::table('galleries')->count() }}</h3>
-                                        <span>Videos</span>
-                                    </div>
-                                    <div class="media-right white text-right">
-                                        <i class="icon-graph font-large-1"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="Widget-line-chart2" class="height-75 WidgetlineChart WidgetlineChartshadow mb-2">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl-3 col-lg-6 col-md-6 col-12">
-                    <div class="card gradient-pomegranate">
-                        <div class="card-content">
-                            <div class="card-body pt-2 pb-0">
-                                <div class="media">
-                                    <div class="media-body white text-left">
-                                        <h3 class="font-large-1 mb-0">{{ DB::table('articles')->count() }}</h3>
-                                        <span>Articles</span>
-                                    </div>
-                                    <div class="media-right white text-right">
-                                        <i class="icon-wallet font-large-1"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="Widget-line-chart3" class="height-75 WidgetlineChart WidgetlineChartshadow mb-2">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <a class="btn btn-primary" href="{{ route('studio.home') }}#/editor">Edit on the page</a>
             </div>
-            <!--Statistics cards Ends-->
-            <div class="report-container">
-                <div class="report-header">
-                    <h1 class="recent-Articles">Recent Histories</h1>
-                    <a href="{{ route('articles.index') }}" class="view">All Histories</a>
-                </div>
 
-                <div class="report-body">
-    <div class="report-topic-heading">
-        <h3 class="t-op"># ID</h3>
-        <h3 class="t-op">Article</h3>
-        <h3 class="t-op">Date</h3>
-        <h3 class="t-op">Status</h3>
-    </div>
+            <ul class="tiles">
+                @foreach($counts as $item)
+                    <li><a href="{{ $item['url'] }}">
+                        <i class="fa fa-{{ $item['icon'] }}" aria-hidden="true"></i>
+                        <strong>{{ $item['count'] }}</strong>
+                        <span>{{ $item['label'] }}</span>
+                    </a></li>
+                @endforeach
+                <li><a href="{{ route('studio.home') }}#/changes">
+                    <i class="fa fa-history" aria-hidden="true"></i>
+                    <strong>{{ $edits->live }}</strong>
+                    <span>Edited texts</span>
+                    @if($edits->drafts)<span><b>{{ $edits->drafts }}</b> <span>waiting as drafts</span></span>@endif
+                </a></li>
+            </ul>
 
-    <div class="items">
-    @foreach($articles as $article)
-    <div class="item1">
-        <h3 class="t-op-nextlvl">{{ $article->id }}</h3>
-        <h3 class="t-op-nextlvl">{{ $article->title }}</h3>
-        <h3 class="t-op-nextlvl">{{ $article->created_at->format('d/m/Y') }}</h3>
-        <h3 class="t-op-nextlvl label-tag {{ $article->is_published ? 'bg-success' : 'bg-danger' }}">
-            {{ $article->is_published ? 'Published' : 'Not Published' }}
-        </h3>
-    </div>
-@endforeach
-
-    </div>
-</div>
-
-                    </div>
-                </div>
+            <div class="home-inbox">
+                @foreach($inbox as $box)
+                    <section class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">{{ $box['label'] }}</h2>
+                            <a href="{{ route($box['route'] . '.index') }}">View all</a>
+                        </div>
+                        <p class="home-note"><b>{{ $box['month'] }}</b> <span>in the last 30 days</span></p>
+                        <ul>
+                            @forelse($box['latest'] as $row)
+                                <li><a href="{{ route($box['route'] . '.show', $row->id) }}">
+                                    <b dir="auto">{{ $row->name ?: 'No name' }}</b>
+                                    <time>{{ $row->created_at ? \Illuminate\Support\Carbon::parse($row->created_at)->locale(app('translator')->getLocale())->diffForHumans() : '' }}</time>
+                                    <span dir="auto">{{ \Illuminate\Support\Str::limit(strip_tags((string) $row->message), 110) }}</span>
+                                </a></li>
+                            @empty
+                                <li class="home-note">Nothing yet.</li>
+                            @endforelse
+                        </ul>
+                    </section>
+                @endforeach
             </div>
         </div>
     </div>

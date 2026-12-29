@@ -24,6 +24,7 @@
 
                             <div class="card-content">
                                 <div class="card-body">
+                                    @include('dashboard.components.search', ['found' => $marketingNews])
                                     <table class="table table-responsive-md text-center">
                                         <thead>
                                             <tr>

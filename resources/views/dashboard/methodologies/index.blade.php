@@ -38,6 +38,7 @@
 
                             <div class="card-content">
                                 <div class="card-body">
+                                    @include('dashboard.components.search', ['found' => $methodologies])
                                     <table class="table table-responsive-md text-center">
                                         <thead>
                                             <tr>
@@ -60,8 +61,8 @@
                                                     </td>
                                                     <td>{{ $methodology->title_en }}</td>
                                                     <td>{{ $methodology->title_ar }}</td>
-                                                    <td>{{ Str::limit($methodology->description_en, 50) }}</td>
-                                                    <td>{{ Str::limit($methodology->description_ar, 50) }}</td>
+                                                    <td>{{ \App\Support\PlainText::preview($methodology->description_en) }}</td>
+                                                    <td>{{ \App\Support\PlainText::preview($methodology->description_ar) }}</td>
                                                     <td>
                                                         @if($methodology->is_published)
                                                             <span class="badge badge-success">Published</span>

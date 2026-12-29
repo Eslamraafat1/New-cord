@@ -23,6 +23,7 @@
 
                             <div class="card-content">
                                 <div class="card-body">
+                                    @include('dashboard.components.search', ['found' => $partners])
                                     <table class="table table-responsive-md text-center">
                                         <thead>
                                             <tr>
@@ -49,8 +50,8 @@
                                                     <td>{{ $partner->name_en }}</td>
                                                     <td>{{ $partner->position_ar }}</td>
                                                     <td>{{ $partner->position_en }}</td>
-                                                    <td>{{ Str::limit($partner->content_ar, 50) }}</td>
-                                                    <td>{{ Str::limit($partner->content_en, 50) }}</td>
+                                                    <td>{{ \App\Support\PlainText::preview($partner->content_ar) }}</td>
+                                                    <td>{{ \App\Support\PlainText::preview($partner->content_en) }}</td>
                                                     <td><a href="{{ $partner->linkedin_url }}" target="_blank">LinkedIn</a></td>
                                                     <td>
                                                         <a href="{{ route('partners.edit', $partner->id) }}" class="btn btn-info">

@@ -209,11 +209,11 @@
                                                 </div>
 
                                                 <!-- Category Field -->
-                                                <div class="col-md-6">
+                                                <div class="col-md-6" @if(count($categories) < 2) hidden @endif>
                                                     <div class="form-group">
                                                         <label for="category_id">@lang('system.category')</label>
                                                         <select name="category_id" id="category_id" class="form-control @error('category_id') is-invalid @enderror">
-                                                            <option value="">@lang('system.select-category')</option>
+                                                            @if(count($categories) > 1)<option value="">@lang('system.select-category')</option>@endif
                                                             @foreach($categories as $category)
                                                                 <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
                                                                     {{ $category->name_en }}

@@ -21,12 +21,17 @@ class Package extends Model
         'header_content_ar',
         'features_en',
         'features_ar',
+        'source',
+        'is_published',
+        'is_featured',
     ];
 
     protected $casts = [
         'features_en' => 'array',
         'features_ar' => 'array',
         'category_id' => 'integer',
+        'is_published' => 'boolean',
+        'is_featured' => 'boolean',
     ];
 
     /*

@@ -1,3 +1,4 @@
+{{-- A list the user can lengthen: $key, $title, $add (button wording), $legacy (older single settings to start from) --}}
 @php
     $field = $key . '_items';
     $items = $setting[$field] ?? null;
@@ -11,50 +12,26 @@
         }
     }
     $items = array_values($items);
+    $rows = $items + ['__INDEX__' => []]; // the last one is the empty row that "add" copies
 @endphp
-
-<div class="items-card" data-items-card data-next-index="{{ count($items) }}">
-    <div class="items-card__head">
-        <div>
-            <h5 class="items-card__title"><i class="fa {{ $icon ?? 'fa-list' }}"></i> {{ $title }}</h5>
-            <small class="items-card__hint">{{ $hint ?? 'Add as many points as you need. Each one shows as a separate bullet on the About page.' }}</small>
-        </div>
-        <button type="button" class="btn-add-item" data-add><i class="fa fa-plus"></i> Add {{ $title }}</button>
-    </div>
-
+<fieldset class="set-block" data-list data-next="{{ count($items) }}">
+    <legend>{{ $title }}</legend>
     <input type="hidden" name="has_{{ $field }}" value="1">
-
-    <div class="items-list" data-list>
-        @foreach($items as $i => $item)
-            <div class="item-row" data-row>
-                <span class="item-row__num"></span>
-                <div class="item-row__field">
-                    <label>English</label>
-                    <textarea rows="2" class="form-control rich-editor" name="{{ $field }}[{{ $i }}][en]" placeholder="{{ $title }} (EN)">{{ $item['en'] ?? '' }}</textarea>
+    <ol class="set-shift">
+        @foreach($rows as $i => $item)
+            @if($i === '__INDEX__')</ol><template>@endif
+            <li>
+                <div class="set-duo">
+                    @foreach($sides as $side => $sideName)
+                        <div class="set-side-field">
+                            <span aria-hidden="true">{{ $side === 'ar' ? 'ع' : 'EN' }}</span>
+                            <textarea class="set-in" rows="3" name="{{ $field }}[{{ $i }}][{{ $side }}]" dir="{{ $side === 'ar' ? 'rtl' : 'ltr' }}" aria-label="{{ $title }} ({{ $sideName }})" data-rich data-find="{{ $title }} ({{ $sideName }})">{{ $item[$side] ?? '' }}</textarea>
+                        </div>
+                    @endforeach
                 </div>
-                <div class="item-row__field">
-                    <label>العربية</label>
-                    <textarea rows="2" class="form-control rich-editor" dir="rtl" name="{{ $field }}[{{ $i }}][ar]" placeholder="{{ $title }} (AR)">{{ $item['ar'] ?? '' }}</textarea>
-                </div>
-                <button type="button" class="btn-remove-item" data-remove title="Remove"><i class="fa fa-trash"></i></button>
-            </div>
+                <button type="button" class="set-remove" data-remove title="{{ $t('Remove', 'شيل') }}" aria-label="{{ $t('Remove', 'شيل') }}"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+            </li>
+            @if($i === '__INDEX__')</template>@endif
         @endforeach
-    </div>
-
-    <p class="items-empty" data-empty @if(count($items)) style="display:none" @endif>Nothing here yet. Click "Add {{ $title }}" to create the first one.</p>
-
-    <template data-template>
-        <div class="item-row" data-row>
-            <span class="item-row__num"></span>
-            <div class="item-row__field">
-                <label>English</label>
-                <textarea rows="2" class="form-control rich-editor" name="{{ $field }}[__INDEX__][en]" placeholder="{{ $title }} (EN)"></textarea>
-            </div>
-            <div class="item-row__field">
-                <label>العربية</label>
-                <textarea rows="2" class="form-control rich-editor" dir="rtl" name="{{ $field }}[__INDEX__][ar]" placeholder="{{ $title }} (AR)"></textarea>
-            </div>
-            <button type="button" class="btn-remove-item" data-remove title="Remove"><i class="fa fa-trash"></i></button>
-        </div>
-    </template>
-</div>
+    <button type="button" class="btn btn-secondary" data-add><i class="fa fa-plus" aria-hidden="true"></i> {{ $add }}</button>
+</fieldset>

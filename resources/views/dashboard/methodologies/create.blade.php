@@ -14,8 +14,8 @@
     z-index: 1040 !important; /* Ensure overlay is below the modal */
 }
 
-@endpush
 </style>
+@endpush
 @section('content')
 
     <div class="main-content">
@@ -112,7 +112,7 @@
                                                 </div>
                                            
     <!-- Slug EN -->
-    <div class="col-md-6">
+    <div class="col-md-6" hidden>
         <div class="form-group">
             <label for="slug_en">@lang('system.slug') (EN)</label>
             <input type="text" name="slug_en" id="slug_en" value="{{ old('slug_en', $methodology->slug_en ?? '') }}" class="form-control @error('slug_en') is-invalid @enderror" />
@@ -123,7 +123,7 @@
     </div>
 
     <!-- Slug AR -->
-    <div class="col-md-6">
+    <div class="col-md-6" hidden>
         <div class="form-group">
             <label for="slug_ar">@lang('system.slug') (AR)</label>
             <input type="text" name="slug_ar" id="slug_ar" value="{{ old('slug_ar', $methodology->slug_ar ?? '') }}" class="form-control @error('slug_ar') is-invalid @enderror" />
@@ -134,7 +134,7 @@
     </div>
 
     <!-- Meta Description EN -->
-    <div class="col-md-6">
+    <div class="col-md-6" hidden>
         <div class="form-group">
             <label for="meta_description_en">@lang('system.meta_description') (EN)</label>
             <textarea name="meta_description_en" id="meta_description_en" class="form-control @error('meta_description_en') is-invalid @enderror">{{ old('meta_description_en', $methodology->meta_description_en ?? '') }}</textarea>
@@ -145,7 +145,7 @@
     </div>
 
     <!-- Meta Description AR -->
-    <div class="col-md-6">
+    <div class="col-md-6" hidden>
         <div class="form-group">
             <label for="meta_description_ar">@lang('system.meta_description') (AR)</label>
             <textarea name="meta_description_ar" id="meta_description_ar" class="form-control @error('meta_description_ar') is-invalid @enderror">{{ old('meta_description_ar', $methodology->meta_description_ar ?? '') }}</textarea>

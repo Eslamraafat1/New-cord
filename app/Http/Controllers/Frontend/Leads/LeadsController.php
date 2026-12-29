@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend\Leads;
 
 use App\Http\Controllers\Controller;
+use App\Support\SiteParts;
 use App\Http\Requests\Leads\LeadRequest;
 use App\Http\Requests\Leads\LeadsRequest;
 use App\Repositories\Leads\LeadsRepository;
@@ -48,9 +49,9 @@ class LeadsController extends Controller
     $data['name'] = $data['name'] ?? 'Anonymous';  // Set a default name if not provided
 
     if( !$this->leadsRepository->create($data) )
-        return redirect()->back()->with('error', "لم نتمكن من التعامل مع طلبك ، يرجى المحاولة مرة أخرى في وقت لاحق");
+        return redirect()->back()->with('error', SiteParts::message('error'));
 
-    return redirect()->route('front.home')->with('success', 'تم إرسال الرسالة بنجاح');
+    return redirect()->route(app()->getLocale() === 'ar' ? 'front.home.ar' : 'front.home')->with('success', SiteParts::message('success'));
 }
 public function create(array $data)
 {

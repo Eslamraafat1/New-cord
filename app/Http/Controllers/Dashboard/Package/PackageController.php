@@ -11,70 +11,53 @@ class PackageController extends Controller
 {
     public function index()
     {
-        $packages = Package::with('category')->paginate(10);
+        $packages = Package::with('category')->orderBy('category_id')->orderBy('number')->orderBy('id')->paginate(50);
         return view('dashboard.packages.index', compact('packages'));
     }
-   
+
     public function create()
     {
-        $categories = PackageCategory::all();
-        return view('dashboard.packages.create', compact('categories'));
+        return view('dashboard.packages.create', ['package' => new Package(['is_published' => true]), 'categories' => PackageCategory::all()]);
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'category_id' => 'required|exists:package_categories,id',
-            'number' => 'required|integer|unique:packages',
-            'title_en' => 'required|string|max:255',
-            'title_ar' => 'required|string|max:255',
-            'header_content_en' => 'required|string',
-            'header_content_ar' => 'required|string',
-            'features_en' => 'required|array',
-            'features_ar' => 'required|array',
-            'features_en.*' => 'string|max:255',
-            'features_ar.*' => 'string|max:255',
-        ]);
-
-        $data = $request->all();
-        $data['features_en'] = json_encode($request->features_en); // Store features as JSON
-        $data['features_ar'] = json_encode($request->features_ar); // Store features as JSON
-
-        Package::create($data);
+        Package::create($this->data($request));
 
         return redirect()->route('dashboard.packages.index')->with('success', 'Package created successfully.');
     }
 
     public function edit(Package $package)
     {
-        $categories = PackageCategory::all();
-        $package->features_en = json_decode($package->features_en, true);
-        $package->features_ar = json_decode($package->features_ar, true);
-        return view('dashboard.packages.edit', compact('package', 'categories'));
+        return view('dashboard.packages.edit', ['package' => $package, 'categories' => PackageCategory::all()]);
     }
 
     public function update(Request $request, Package $package)
     {
-        $request->validate([
-            'category_id' => 'required|exists:package_categories,id',
-            'number' => 'required|integer|unique:packages,number,' . $package->id,
-            'title_en' => 'required|string|max:255',
-            'title_ar' => 'required|string|max:255',
-            'header_content_en' => 'required|string',
-            'header_content_ar' => 'required|string',
-            'features_en' => 'required|array',
-            'features_ar' => 'required|array',
-            'features_en.*' => 'string|max:255',
-            'features_ar.*' => 'string|max:255',
-        ]);
-
-        $data = $request->all();
-        $data['features_en'] = json_encode($request->features_en);
-        $data['features_ar'] = json_encode($request->features_ar);
-
-        $package->update($data);
+        $package->update($this->data($request));
 
         return redirect()->route('dashboard.packages.index')->with('success', 'Package updated successfully.');
+    }
+
+    private function data(Request $request): array
+    {
+        $data = $request->validate([
+            'category_id' => 'required|exists:package_categories,id',
+            'number' => 'required|integer|min:0',
+            'title_en' => 'required|string|max:191',
+            'title_ar' => 'required|string|max:191',
+            'header_content_en' => 'nullable|string',
+            'header_content_ar' => 'nullable|string',
+            'features_en' => 'nullable|string',
+            'features_ar' => 'nullable|string',
+        ]);
+        foreach (['en', 'ar'] as $lang) {
+            $data["header_content_$lang"] ??= '';
+            // One feature on each line
+            $data["features_$lang"] = array_values(array_filter(array_map('trim', preg_split('/\R/u', $data["features_$lang"] ?? '')), 'strlen'));
+        }
+
+        return $data + ['is_published' => $request->boolean('is_published'), 'is_featured' => $request->boolean('is_featured')];
     }
 
     public function destroy(Package $package)

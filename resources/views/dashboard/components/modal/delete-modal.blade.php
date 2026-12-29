@@ -5,14 +5,14 @@
             {{ method_field('DELETE') }}
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title"> مسح {{ $delete_title }}</h5>
+                    <h5 class="modal-title"><span>Delete</span> <span>{{ $delete_title }}</span></h5>
                 </div>
                 <div class="modal-body">
-                    <p>هل أنت متأكد أنك تريد حذف  !</p>
+                    <p>Are you sure you want to delete this?</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">غلق</button>
-                    <button type="submit" class="btn btn-danger">مسح</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Delete</button>
                 </div>
             </div>
         </form>

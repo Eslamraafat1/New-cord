@@ -16,6 +16,7 @@
                                 @if(session('success'))
                                     <div class="alert alert-success">{{ session('success') }}</div>
                                 @endif
+                                @include('dashboard.components.search', ['found' => $cards])
                                 <div class="table-responsive">
                                     <table class="table table-bordered">
                                         <thead>

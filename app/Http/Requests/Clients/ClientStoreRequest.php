@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Clients;
 
+use App\Support\FreeSlug;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ClientStoreRequest extends FormRequest
@@ -9,6 +10,15 @@ class ClientStoreRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    /** The client's name is what the site shows for the logo; the form no longer asks for it twice. */
+    protected function prepareForValidation(): void
+    {
+        foreach (['en', 'ar'] as $lang) {
+            $this->merge(["alt_image_$lang" => $this->input("name_$lang")]);
+            $this->filled("slug_$lang") || $this->merge(["slug_$lang" => FreeSlug::make('clients', "slug_$lang", $this->input("name_$lang"))]);
+        }
     }
 
     public function rules(): array

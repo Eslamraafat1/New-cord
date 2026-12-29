@@ -39,8 +39,9 @@ class NewsController extends Controller
 
         $data['slug_en'] = $request->input('slug_en') ?? Str::slug($data['title_en']);
         $data['slug_ar'] = $request->input('slug_ar') ?? Str::slug($data['title_ar'], '-');
-        $data['canonical_en'] = $request->input('canonical_en') ?: config('app.url') . '/news/' . rawurlencode($data['slug_en']);
-        $data['canonical_ar'] = $request->input('canonical_ar') ?: config('app.url') . '/ar/news/' . rawurlencode($data['slug_ar']);
+        // Left empty, the page points to its own address.
+        $data['canonical_en'] = $request->input('canonical_en');
+        $data['canonical_ar'] = $request->input('canonical_ar');
 
 
         if ($request->hasFile('image')) {
@@ -75,6 +76,8 @@ class NewsController extends Controller
         'image' => 'nullable|image|max:2048',
         'slug_en' => 'required|string|max:255',
         'slug_ar' => 'required|string|max:255',
+        'meta_title_en' => 'nullable|string|max:255',
+        'meta_title_ar' => 'nullable|string|max:255',
         'meta_description_en' => 'nullable|string|max:255',
         'meta_description_ar' => 'nullable|string|max:255',
         'alt_image_en' => 'nullable|string|max:255',
@@ -104,9 +107,12 @@ $data['is_published'] = $request->input('is_published', 0);
         $data['image'] = $request->file('image')->store('news', 'public');
     }
 
-    // Keep canonical URLs in sync with the slugs
-    $data['canonical_en'] = $request->input('canonical_en') ?: config('app.url') . '/news/' . rawurlencode($data['slug_en']);
-    $data['canonical_ar'] = $request->input('canonical_ar') ?: config('app.url') . '/ar/news/' . rawurlencode($data['slug_ar']);
+    // Left empty, the page points to its own address. A new address drops the canonical of the old one.
+    foreach (['en', 'ar'] as $lang) {
+        $canonical = $request->input("canonical_$lang");
+        $moved = $data["slug_$lang"] !== $news->{"slug_$lang"} && $canonical === $news->{"canonical_$lang"};
+        $data["canonical_$lang"] = $moved ? null : $canonical;
+    }
 
     // Update the news item with validated data
     $news->update($data);

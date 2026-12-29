@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend\ContactUs;
 
 use App\Http\Controllers\Controller;
+use App\Support\SiteParts;
 use App\Http\Requests\ContactUs\ContactUsRequest;
 use App\Repositories\ContactUs\ContactUsRepository;
 use Illuminate\Contracts\Foundation\Application;
@@ -52,9 +53,9 @@ class ContactUsController extends Controller
         }
     
         if( !$this->contactUs->create($data) )
-            return redirect()->back()->with('error', "لم نتمكن من التعامل مع طلبك ، يرجى المحاولة مرة أخرى في وقت لاحق");
+            return redirect()->back()->with('error', SiteParts::message('error'));
     
-        return redirect()->back()->with('success', 'تم إرسال الرسالة بنجاح');
+        return redirect()->back()->with('success', SiteParts::message('success'));
     }
     
 

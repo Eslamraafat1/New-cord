@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend\Reservation;
 
 use App\Http\Controllers\Controller;
+use App\Support\SiteParts;
 use App\Http\Requests\Reservations\ReservationsRequest;
 use App\Models\Hotel;
 use App\Repositories\Reservations\ReservationsRepository;
@@ -23,8 +24,8 @@ class ReservationsController extends Controller
     public function store(ReservationsRequest $request)
     {
         if( !app(ReservationsRepository::class)->create( $request->validated() ) )
-            return redirect()->back()->with('error', "لم نتمكن من التعامل مع طلبك ، يرجى المحاولة مرة أخرى في وقت لاحق");
+            return redirect()->back()->with('error', SiteParts::message('error'));
 
-        return redirect()->back()->with('success', 'تم إرسال الرسالة بنجاح');
+        return redirect()->back()->with('success', SiteParts::message('success'));
     }
 }

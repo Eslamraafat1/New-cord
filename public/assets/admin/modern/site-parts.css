@@ -1,0 +1,33 @@
+/* Menu and design. Uses settings.css; only what that screen does not have is here. */
+.part-list { list-style: none; display: grid; gap: 8px; }
+.set-hint + .part-list { margin-top: 12px !important; }
+.part-list + .btn { margin-top: 14px; }
+.part-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.part-row.is-added { background: #fff8f3; }
+.part-row:has(.part-on input:not(:checked)) { background: var(--ground); }
+.part-row:has(.part-on input:not(:checked)) .part-name { color: var(--soft); text-decoration: line-through; }
+.part-row.is-moved { outline: 3px solid #e59a68; outline-offset: 1px; }
+.part-move { display: grid; grid-template-columns: 1fr 1fr; }
+.part-move button { width: 40px; height: 44px; border: 0; border-radius: 9px; background: none; color: var(--ink); }
+.part-move button:hover:not(:disabled) { background: var(--tint); }
+.part-move button:disabled { color: #a9b7c0; }
+.part-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.part-name small { display: block; color: var(--soft); font-size: 13px; font-weight: 400; }
+.set .part-on, .set .part-back { display: flex; align-items: center; gap: 7px; min-height: 44px; margin: 0; cursor: pointer; }
+.part-on input, .part-back input { width: 20px; height: 20px; accent-color: var(--accent); }
+.set .set-image .part-back input { position: static; width: 20px; height: 20px; opacity: 1; }
+.part-text + .part-text { margin-top: 12px; }
+.part-file { display: grid; gap: 6px; }
+.part-file input[type=file] { max-width: 100%; }
+.set .part-color { display: flex; align-items: center; gap: 14px; margin: 0; padding: 7px 0; cursor: pointer; }
+.part-color input { flex: none; width: 62px; height: 44px; padding: 3px; border: 1px solid #b9c6ce; border-radius: 11px; background: #fff; cursor: pointer; }
+.part-reset { justify-self: start; }
+.set textarea.part-code { max-height: none; font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
+.part-look { padding: 22px; border-radius: 16px; background: var(--p-paper); }
+.part-look > div { padding: 26px; border-radius: 14px; border-bottom: 10px solid var(--p-deep); background: linear-gradient(120deg, var(--p-navy) 55%, var(--p-blue)); color: #fff; }
+.part-look b { color: var(--p-light); font-size: 22px; }
+.part-look span { display: inline-block; margin-top: 12px; padding: 9px 22px; border-radius: 99px; background: var(--p-accent); }
+@media (max-width: 767px) {
+    .part-row { grid-template-columns: auto 1fr auto; }
+    .part-row:has(.part-fields) .part-fields { grid-column: 1 / -1; grid-row: 2; }
+}

@@ -73,6 +73,9 @@ class OfferProductsController extends Controller
     }
     $data['items'] = $items;
     $data['offer_id'] = $offer->id;
+    // The site shows the service's own name.
+    $data['name_en'] ??= $offer->name_en;
+    $data['name_ar'] ??= $offer->name_ar;
 
     try {
         $offerProduct = OfferProduct::create($data);

@@ -28,7 +28,8 @@ class PageSettingsController extends Controller
     }
     public function index()
     {
-        $pageSettings = PageSetting::all();
+        // Two old rows repeat "news" and "marketingnews", and no page reads them.
+        $pageSettings = PageSetting::whereNotIn('page_name', ['cord news', 'marketing_news'])->get();
         return view('dashboard.page_settings.index', compact('pageSettings'));
     }
 

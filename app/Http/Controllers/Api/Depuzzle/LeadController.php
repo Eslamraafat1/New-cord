@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Depuzzle;
 
 use App\Http\Controllers\Controller;
+use App\Support\SiteParts;
 use App\Mail\Depuzzle\LeadSubmitted;
 use App\Models\Depuzzle\GameSession;
 use App\Models\Depuzzle\Lead;
@@ -48,9 +49,7 @@ class LeadController extends Controller
             'reward_piece_id' => $gameSession->accepted_piece_id,
         ]);
 
-        $notifyEmail = config('mail.depuzzle_notify')
-            ?? env('DEPUZZLE_NOTIFY_EMAIL')
-            ?? config('mail.from.address');
+        $notifyEmail = SiteParts::saved()['email_to'] ?? SiteParts::mailbox();
 
         if ($notifyEmail) {
             try {

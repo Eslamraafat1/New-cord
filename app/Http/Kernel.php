@@ -23,6 +23,7 @@ class Kernel extends HttpKernel
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
         \App\Http\Middleware\LocaleMiddleware::class,
         \App\Http\Middleware\MarkdownForAgents::class,
+        \App\Http\Middleware\StudioTextLayer::class,
 
     ];
     protected $routeMiddleware = [
@@ -72,6 +73,8 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'admin.language' => \App\Http\Middleware\AdminLanguage::class,
+        'admin.search' => \App\Http\Middleware\AdminSearch::class,
         'set_local_arabic' => \App\Http\Middleware\SetLocalArabic::class,
     ];
 }

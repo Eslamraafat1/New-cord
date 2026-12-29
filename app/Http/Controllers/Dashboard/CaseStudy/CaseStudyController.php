@@ -115,11 +115,7 @@ class CaseStudyController extends Controller
             'is_ongoing' => 'nullable|boolean',
         ]);
 
-        $data['slug_en'] = Str::slug($data['title_en']);
-        $data['slug_ar'] = Str::slug($data['title_ar'], '-', null);
-        if (empty($data['slug_ar'])) {
-            $data['slug_ar'] = str_replace(' ', '-', $data['title_ar']);
-        }
+        // The address stays as it is, so links to the page keep working when its title changes.
         $data['is_published'] = $request->has('is_published') ? 1 : 0;
         $data['is_ongoing'] = $request->has('is_ongoing') ? 1 : 0;
         $data['display_order'] = $data['display_order'] ?? 0;

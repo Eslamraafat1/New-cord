@@ -24,6 +24,7 @@
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
+    @include('dashboard.components.search', ['found' => $campaigns])
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover mb-0">

@@ -38,8 +38,9 @@ class MarketingNewsController extends Controller
 
         $data['slug_en'] = $request->input('slug_en') ?? Str::slug($data['title_en']);
         $data['slug_ar'] = $request->input('slug_ar') ?? Str::slug($data['title_ar'], '-');
-        $data['canonical_en'] = $request->input('canonical_en') ?: config('app.url') . '/marketing_news/' . rawurlencode($data['slug_en']);
-        $data['canonical_ar'] = $request->input('canonical_ar') ?: config('app.url') . '/ar/marketing_news/' . rawurlencode($data['slug_ar']);
+        // Left empty, the page points to its own address.
+        $data['canonical_en'] = $request->input('canonical_en');
+        $data['canonical_ar'] = $request->input('canonical_ar');
 
 
         if ($request->hasFile('image')) {
@@ -69,8 +70,12 @@ class MarketingNewsController extends Controller
             $data['created_at'] = Carbon::createFromFormat('Y-m-d\TH:i', $request->input('created_at'))->format('Y-m-d H:i:s');
         }
 
-        $data['canonical_en'] = $request->input('canonical_en') ?: config('app.url') . '/marketing_news/' . rawurlencode($data['slug_en']);
-        $data['canonical_ar'] = $request->input('canonical_ar') ?: config('app.url') . '/ar/marketing_news/' . rawurlencode($data['slug_ar']);
+        // Left empty, the page points to its own address. A new address drops the canonical of the old one.
+        foreach (['en', 'ar'] as $lang) {
+            $canonical = $request->input("canonical_$lang");
+            $moved = $data["slug_$lang"] !== $marketingNews->{"slug_$lang"} && $canonical === $marketingNews->{"canonical_$lang"};
+            $data["canonical_$lang"] = $moved ? null : $canonical;
+        }
 
         if ($request->hasFile('image')) {
             if ($marketingNews->image) {

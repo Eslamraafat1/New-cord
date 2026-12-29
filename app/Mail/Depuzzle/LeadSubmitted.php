@@ -3,6 +3,7 @@
 namespace App\Mail\Depuzzle;
 
 use App\Models\Depuzzle\Lead;
+use App\Support\SiteParts;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -18,7 +19,7 @@ class LeadSubmitted extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'De-Puzzle: New lead — ' . $this->lead->full_name,
+            subject: str_replace('{name}', $this->lead->full_name, SiteParts::email('De-Puzzle: New lead — {name}')),
         );
     }
 

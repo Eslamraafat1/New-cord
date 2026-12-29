@@ -32,32 +32,32 @@
         <input type="file" id="image" class="form-control" name="image">
         <img src="{{ $client->client_image_url }}" alt="{{ $client->name_en }}" style="width: 75px; height: 50px;" class="mt-2">
     </div>
-    <div class="form-group">
+    <div class="form-group" hidden>
     <label for="alt_image_ar">Alt Image (Arabic)</label>
     <input type="text" id="alt_image_ar" class="form-control" name="alt_image_ar" value="{{ old('alt_image_ar', $client->alt_image_ar ?? '') }}">
 </div>
 
-<div class="form-group">
+<div class="form-group" hidden>
     <label for="alt_image_en">Alt Image (English)</label>
     <input type="text" id="alt_image_en" class="form-control" name="alt_image_en" value="{{ old('alt_image_en', $client->alt_image_en ?? '') }}">
 </div>
 
-<div class="form-group">
+<div class="form-group" hidden>
     <label for="slug_ar">Slug (Arabic)</label>
-    <input type="text" id="slug_ar" class="form-control" name="slug_ar" value="{{ old('slug_ar', $client->slug_ar ?? '') }}" required>
+    <input type="text" id="slug_ar" class="form-control" name="slug_ar" value="{{ old('slug_ar', $client->slug_ar ?? '') }}">
 </div>
 
-<div class="form-group">
+<div class="form-group" hidden>
     <label for="slug_en">Slug (English)</label>
-    <input type="text" id="slug_en" class="form-control" name="slug_en" value="{{ old('slug_en', $client->slug_en ?? '') }}" required>
+    <input type="text" id="slug_en" class="form-control" name="slug_en" value="{{ old('slug_en', $client->slug_en ?? '') }}">
 </div>
 
-<div class="form-group">
+<div class="form-group" hidden>
     <label for="meta_description_ar">Meta Description (Arabic)</label>
     <textarea id="meta_description_ar" class="form-control" name="meta_description_ar">{{ old('meta_description_ar', $client->meta_description_ar ?? '') }}</textarea>
 </div>
 
-<div class="form-group">
+<div class="form-group" hidden>
     <label for="meta_description_en">Meta Description (English)</label>
     <textarea id="meta_description_en" class="form-control" name="meta_description_en">{{ old('meta_description_en', $client->meta_description_en ?? '') }}</textarea>
 </div>

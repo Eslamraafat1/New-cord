@@ -5,9 +5,8 @@
 @section('content')
     <div class="container" style="width: 75%; right:0; margin-right:40px;">
         <h1 class="text-center my-12">Manage Page Settings</h1>
-        <div class="d-flex justify-content-end mb-4">
-            <a href="{{ route('page-settings.create') }}" class="btn btn-success">Create New Page Setting</a>
-        </div>
+        @include('dashboard.components.alert.success-alert')
+        @include('dashboard.components.search', ['found' => $pageSettings])
         <div class="table-responsive">
             <table class="table table-bordered table-hover">
                 <thead>

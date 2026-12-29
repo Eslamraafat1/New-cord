@@ -12,12 +12,12 @@
 
     <div class="row">
         <div class="col-md-6 mb-3">
-            <label class="form-label">Name (English)</label>
+            <label class="form-label">Name in the dashboard (English)</label>
             <input type="text" name="name_en" class="form-control" required
                    value="{{ old('name_en', $campaign->name_en ?? $campaign->name ?? '') }}">
         </div>
         <div class="col-md-6 mb-3">
-            <label class="form-label">الاسم (عربي)</label>
+            <label class="form-label">Name in the dashboard (Arabic)</label>
             <input type="text" name="name_ar" class="form-control" required dir="rtl"
                    value="{{ old('name_ar', $campaign->name_ar ?? $campaign->name ?? '') }}">
         </div>

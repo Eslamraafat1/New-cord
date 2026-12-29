@@ -150,6 +150,7 @@
                 </div>
 
                 <!-- Table -->
+                @include('dashboard.components.search', ['found' => $faqs])
                 @if($faqs->count() > 0)
                     <table class="faq-table">
                         <thead>
@@ -198,18 +199,20 @@
 @push('js')
 <!-- SweetAlert2 for Delete Confirmation -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@php($arabic = app('translator')->getLocale() === 'ar')
 <script>
 document.querySelectorAll('.delete-form').forEach(function(form){
     form.addEventListener('submit', function(e){
         e.preventDefault();
         Swal.fire({
-            title: 'Are you sure?',
-            text: "You won't be able to revert this!",
+            title: @json($arabic ? 'متأكد؟' : 'Are you sure?'),
+            text: @json($arabic ? 'السؤال هيتمسح ومش هينفع يرجع.' : 'You won\'t be able to revert this!'),
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#ef4444',
             cancelButtonColor: '#6b7280',
-            confirmButtonText: 'Yes, delete it!'
+            cancelButtonText: @json($arabic ? 'إلغاء' : 'Cancel'),
+            confirmButtonText: @json($arabic ? 'أيوه، امسحه' : 'Yes, delete it!')
         }).then((result) => {
             if(result.isConfirmed){
                 form.submit();

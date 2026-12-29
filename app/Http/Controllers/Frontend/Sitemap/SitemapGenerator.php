@@ -11,6 +11,7 @@ use App\Models\PageSetting;
 use App\Models\Package;
 use App\Models\MarketingNews;
 use App\Models\CaseStudy;
+use App\Models\Offer;
 
 
 class SitemapGenerator extends Controller
@@ -124,6 +125,19 @@ class SitemapGenerator extends Controller
         
         // Add Offers
         $this->addUrlToSitemap(route('front.offers.index'));
+        foreach (Offer::whereNotNull('slug_en')->where('slug_en', '!=', '')->get(['id', 'slug_en', 'updated_at']) as $service) {
+            $this->addUrlToSitemap(route('front.offer.product.index', ['slug' => $service->slug_en]), optional($service->updated_at)->toAtomString());
+        }
+
+        // Portfolio sections
+        foreach (Category::whereNotNull('slug_en')->where('slug_en', '!=', '')->get(['id', 'slug_en', 'slug_ar', 'updated_at']) as $category) {
+            $this->addUrlToSitemap(url('portfolio/' . rawurlencode($category->slug_en)), optional($category->updated_at)->toAtomString());
+        }
+
+        // Main pages
+        foreach (['news', 'our-team', 'clients', 'methodology', 'careers'] as $page) {
+            $this->addUrlToSitemap(url($page));
+        }
         
         
         // Add marketing_news

@@ -19,6 +19,8 @@
 
                             <div class="card-content">
                                 <div class="card-body">
+                                    @include('dashboard.components.alert.success-alert')
+                                    @include('dashboard.components.search', ['found' => $clients])
                                     <table class="table table-responsive-md text-center">
                                         <thead>
                                             <tr>

@@ -45,6 +45,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+# Dashboard language: English unless Arabic was chosen. Remembered in this browser.
+Route::get('language/{lang}', fn (string $lang) => redirect()->back(fallback: route('admin.home'))
+    ->withCookie(cookie()->forever(\App\Http\Middleware\AdminLanguage::COOKIE, $lang)))
+    ->whereIn('lang', ['en', 'ar'])->name('admin.language');
+
 # Login routes.
 Route::get('login', [LoginController::class, 'showLoginForm'])->name('admin.login');
 Route::post('login', [LoginController::class, 'login'])->name('admin.login');
@@ -65,7 +70,7 @@ Route::group(['middleware' => ['auth']], function () {
     // })->name('admin.home');
     // Route::put  ('categoriesblog', 'CategoriesblogController::class@update');
 
-    Route::get('/', [ArticlesController::class, 'dashboard'])->name('admin.home');
+    Route::get('/', \App\Http\Controllers\Dashboard\OverviewController::class)->name('admin.home');
 
     # Admins routes.
     Route::resource('users', UsersController::class)->except('show');
@@ -158,6 +163,10 @@ Route::put('marketing-news/{slug}', [\App\Http\Controllers\Dashboard\Marketingne
     Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::post('settings', [SettingsController::class, 'store'])->name('settings.store');
 
+    # Menu, fixed links, colours and texts of the site.
+    Route::get('site-parts', [\App\Http\Controllers\Dashboard\Settings\SitePartsController::class, 'index'])->name('site-parts.index');
+    Route::post('site-parts', [\App\Http\Controllers\Dashboard\Settings\SitePartsController::class, 'store'])->name('site-parts.store');
+
     #page Setting's routes.page-settings.create
     Route::get('/page-settings', [PageSettingsController::class, 'index'])->name('page_settings.index');
     Route::get('/page-settings/create', [PageSettingsController::class, 'index'])->name('page-settings.create');
@@ -166,7 +175,7 @@ Route::put('marketing-news/{slug}', [\App\Http\Controllers\Dashboard\Marketingne
     // Route::put('/page-settings/{pageSetting}', [PageSettingsController::class, 'update'])->name('page_settings.update');
 });
 
-Route::prefix('dashboard')->name('page-settings.')->group(function () {
+Route::prefix('dashboard')->name('page-settings.')->middleware('auth')->group(function () {
   Route::get('/page-settings', [PageSettingsController::class, 'index'])->name('index');
   Route::get('/page-settings/create', [PageSettingsController::class, 'create'])->name('create');
   Route::post('/page-settings', [PageSettingsController::class, 'store'])->name('store');

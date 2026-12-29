@@ -23,7 +23,7 @@ class Handler extends ExceptionHandler
         });
 
         $this->renderable(function (Throwable $e, $request) {
-            if ($request->is('admin*', 'dashboard*', 'login', 'home', 'api/*', 'card*') || $request->expectsJson()) {
+            if ($request->is('admin*', 'dashboard*', 'login', 'home', 'api/*', 'card*', 'faqs*') || $request->expectsJson()) {
                 return null;
             }
 

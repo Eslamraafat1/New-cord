@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Dashboard\Methodology;
 use App\Http\Controllers\Controller;
 
 use App\Models\Methodology;
+use App\Support\FreeSlug;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -25,6 +26,10 @@ class MethodologyController extends Controller
 
     public function store(Request $request)
 {
+    foreach (['en', 'ar'] as $lang) {
+        $request->filled("slug_$lang") || $request->merge(["slug_$lang" => FreeSlug::make('methodologies', "slug_$lang", $request->input("title_$lang"))]);
+    }
+
     // Validate the incoming request data
     $request->validate([
         'title_en' => 'required|string|max:255',
@@ -83,7 +88,7 @@ class MethodologyController extends Controller
     ]);
 
     // Update fields
-    $methodology->update($request->except('image'));
+    $methodology->update(['is_published' => $request->boolean('is_published')] + $request->except('image'));
 
     // Handle the image upload
     if ($request->hasFile('image')) {

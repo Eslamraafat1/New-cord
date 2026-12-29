@@ -24,6 +24,7 @@
 
                             <div class="card-content">
                                 <div class="card-body">
+                                    @include('dashboard.components.search', ['found' => $categories])
                                     <table class="table table-responsive-md text-center">
                                         <thead>
                                             <tr>
@@ -41,8 +42,8 @@
                                                     <td>{{ $category->id }}</td>
                                                     <td>{{ $category->name_en }}</td>
                                                     <td>{{ $category->name_ar }}</td>
-                                                    <td>{{ Str::limit($category->description_en, 50) }}</td>
-                                                    <td>{{ Str::limit($category->description_ar, 50) }}</td>
+                                                    <td>{{ \App\Support\PlainText::preview($category->description_en) }}</td>
+                                                    <td>{{ \App\Support\PlainText::preview($category->description_ar) }}</td>
                                                     <td>
                                                         <a href="{{ route('news-categories.edit', $category->id) }}" class="btn btn-raised btn-info btn-min-width mr-1">
                                                             <i class="fa fa-pencil"></i>
