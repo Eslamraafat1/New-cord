@@ -20,3 +20,7 @@ php artisan serve
 ```
 
 Deployment notes: [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md)
+
+---
+
+Built by [Eslam Raafat](https://new-portfolio-ashy-xi.vercel.app), freelance frontend developer in Egypt.
